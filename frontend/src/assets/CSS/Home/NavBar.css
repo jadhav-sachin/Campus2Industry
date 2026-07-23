@@ -1,0 +1,71 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Navbar */
+
+.custom-navbar{
+
+    background:#070b2d;
+    padding:18px 0;
+}
+
+.logo{
+
+    height:80px;
+}
+
+.nav-links a{
+
+    color:white !important;
+    margin:0 10px;
+    font-weight:500;
+    position:relative;
+}
+
+.nav-links a:hover{
+
+    color:#7B61FF !important;
+}
+
+.nav-links .active{
+
+    color:#7B61FF !important;
+}
+
+.nav-links .active::after{
+
+    content:"";
+    position:absolute;
+    width:70%;
+    height:3px;
+    background:#7B61FF;
+    bottom:-8px;
+    left:15%;
+    border-radius:5px;
+}
+
+/* Buttons */
+
+.login-btn{
+
+    padding:10px 25px;
+    border-radius:10px;
+    font-weight:500;
+}
+
+.register-btn{
+
+    background:linear-gradient(90deg,#5A31FF,#7A5CFF);
+    border:none;
+    padding:10px 25px;
+    border-radius:10px;
+}
+
+.register-btn:hover{
+
+    background:linear-gradient(90deg,#4d24ef,#6a4cf5);
+}

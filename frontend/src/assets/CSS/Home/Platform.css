@@ -1,0 +1,156 @@
+body{
+    background:#fafbff;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.section-title h2{
+    font-size:42px;
+    font-weight:700;
+    color:#172554;
+}
+
+.section-title span{
+    color:#6c4cff;
+}
+
+.underline{
+    width:70px;
+    height:4px;
+    background:#6c4cff;
+    border-radius:10px;
+    margin-top:12px;
+    margin-bottom:30px;
+}
+
+.platform-card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.platform-card:hover{
+    transform:translateY(-8px);
+}
+
+.top-box{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+}
+
+.icon-circle{
+    width:68px;
+    height:68px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    flex-shrink:0;
+}
+
+.top-box h4{
+    font-size:26px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+.top-box p{
+    color:#6b7280;
+    font-size:16px;
+    line-height:1.7;
+}
+
+.platform-card ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.platform-card li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:18px 0;
+    color:#374151;
+    font-size:17px;
+}
+
+.check{
+    color:#9b7bff;
+}
+
+.feature-title span{
+    color:#6c4cff;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.feature-title h2{
+    margin-top:10px;
+    font-size:42px;
+    font-weight:700;
+    color:#172554;
+}
+
+.feature-title h2 span{
+    color:#6c4cff;
+}
+
+.feature-card{
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    transition: .3s;
+    height: 100%;
+    display: flex;
+
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-right:20px;
+    flex-shrink:0;
+}
+
+.feature-card h5{
+    font-weight:700;
+    color:#1f2937;
+    margin-bottom:8px;
+    font-size:22px;
+}
+
+.feature-card p{
+    color:#6b7280;
+    line-height:1.7;
+    font-size:16px;
+}
+
+@media(max-width:992px){
+
+.section-title h2,
+.feature-title h2{
+    font-size:32px;
+}
+
+.top-box h4{
+    font-size:22px;
+}
+
+.feature-card h5{
+    font-size:20px;
+}
+
+}

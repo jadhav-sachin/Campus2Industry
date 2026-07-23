@@ -1,0 +1,197 @@
+.hero{
+
+    padding:40px 0 70px;
+    background:white;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Purple Circle */
+
+.hero::before{
+
+    content:"";
+    position:absolute;
+
+    width:650px;
+    height:650px;
+
+    background:radial-gradient(circle,
+    rgba(118,91,255,.22) 0%,
+    rgba(118,91,255,.10) 45%,
+    rgba(118,91,255,0) 80%);
+
+    border-radius:50%;
+
+    right:-150px;
+    top:20px;
+
+    z-index:0;
+}
+
+/* Left Side */
+
+.tag{
+
+    display:inline-block;
+
+    background:#efeaff;
+
+    color:#6d52ff;
+
+    padding:10px 20px;
+
+    border-radius:25px;
+
+    font-size:15px;
+
+    font-weight:600;
+}
+
+.hero h2{
+
+    font-size:45px;
+
+    font-weight:400;
+
+    margin-top:25px;
+
+    line-height:1.2;
+
+    color:#111;
+}
+
+.hero h2 span{
+
+    color:#6d52ff;
+}
+
+.hero p{
+
+    color:#666;
+
+    margin-top:25px;
+
+    line-height:30px;
+
+    font-size:17px;
+
+    max-width:550px;
+}
+
+/* Buttons */
+
+.buttons{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-top:35px;
+}
+
+.start-btn{
+
+    background:#6d52ff !important;
+
+    border:none !important;
+
+    padding:13px 30px;
+
+    border-radius:12px;
+}
+
+.feature-btn{
+
+    border:1px solid #ddd !important;
+
+    padding:13px 28px;
+
+    border-radius:12px !important;
+}
+
+/* Hero Image */
+
+.hero-img{
+
+    width:100%;
+
+    max-width:580px;
+
+    position:relative;
+
+    z-index:2;
+}
+
+/* Cards */
+
+.count-card{
+
+    border:none !important;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    /* transition:.3s; */
+
+    padding:10px;
+
+}
+
+.count-card:hover{
+
+    transform:translateY(-6px);
+}
+
+.count-card h3{
+
+    color:#6d52ff;
+    
+
+    font-size:32px;
+
+    font-weight:700;
+}
+
+.count-card p{
+
+    margin:0;
+
+    color:#666;
+}
+
+/* Mobile */
+
+@media(max-width:992px){
+
+.hero{
+
+text-align:center;
+
+}
+
+.buttons{
+
+justify-content:center;
+
+}
+
+.hero h1{
+
+font-size:45px;
+
+}
+
+.hero-img{
+
+margin-top:50px;
+
+}
+
+h1{
+    font-size: 20px;
+}
+}
