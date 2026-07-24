@@ -1,0 +1,77 @@
+.about-card,
+.personal-card{
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    padding: 15px;
+}
+
+.section-title{
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.about-text{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.info-box{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.info-icon{
+    width:55px;
+    height:55px;
+    background:#f2f0ff;
+    color:#5d4fff;
+    padding:15px;
+    border-radius:15px;
+    font-size:24px;
+}
+
+.info-box h6{
+    margin:0;
+    font-weight:600;
+}
+
+.info-box p{
+    margin:5px 0 0;
+    color:#666;
+}
+
+.detail-box{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:20px 0;
+    border-bottom:1px solid #ececec;
+}
+
+.detail-box:last-child{
+    border-bottom:none;
+}
+
+.detail-icon{
+    width:60px;
+    height:60px;
+    background:#f2f0ff;
+    color:#5d4fff;
+    padding:16px;
+    border-radius:50%;
+    font-size:26px;
+}
+
+.detail-box h6{
+    margin:0;
+    font-weight:600;
+}
+
+.detail-box p{
+    margin:5px 0 0;
+    color:#666;
+}

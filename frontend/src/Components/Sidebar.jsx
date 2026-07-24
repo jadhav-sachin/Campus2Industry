@@ -188,7 +188,7 @@ const userMenu = {
 const SideBar = ({ isOpen, toggleSidebar }) => {
     const location = useLocation();
     const role = location.pathname.split("/")[1];
-    const menu = userMenu[role] || [];
+    const menu = userMenu[role] || StudentMenu;
     return (
         <>
             <aside className={`sidebar ${isOpen ? "open" : "collapsed"}`}>
