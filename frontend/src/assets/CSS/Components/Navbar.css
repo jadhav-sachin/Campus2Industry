@@ -1,0 +1,59 @@
+.navbar {
+    height: 65px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+    background: linear-gradient(180deg, #05050A 0%, #111235 48%, #312E80 100%) !important;
+    color: white;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Reduced gap slightly for tight screens */
+    width: auto; 
+    max-width: 60%;
+}
+
+.menu-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: white;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.brand-name {
+    display: inline-block;
+    max-height: 32px;
+    max-width: 100%;
+    object-fit: contain;
+
+}
+
+.search-bar {
+    max-width: 550px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white; 
+    white-space: nowrap; 
+}
+
+.navbar-right svg {
+    color: white;
+    flex-shrink: 0; 
+}
+
+@media (max-width: 360px) {
+    .navbar-right span {
+        display: none;
+    }
+}
