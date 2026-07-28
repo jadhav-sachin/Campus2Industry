@@ -1,0 +1,116 @@
+/* Layout Background */
+.dashboard-page-container {
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  display: flex;
+}
+
+
+
+/* Header Banner */
+.welcome-banner-card {
+  background: linear-gradient(90deg, #e0e7ff 0%, #ede9fe 100%);
+  border-radius: 16px;
+}
+
+.avatar-circle-lg {
+  width: 75px;
+  height: 75px;
+}
+
+/* Stat Cards Colors */
+.stat-card-purple {
+  background-color: #ede9fe;
+}
+
+.stat-card-blue {
+  background-color: #dbeafe;
+}
+
+.stat-card-green {
+  background-color: #d1fae5;
+}
+
+.stat-card-yellow {
+  background-color: #fef3c7;
+}
+
+.stat-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.icon-purple {
+  background-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+.icon-blue {
+  background-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.icon-green {
+  background-color: #a7f3d0;
+  color: #047857;
+}
+
+.icon-yellow {
+  background-color: #fde68a;
+  color: #b45309;
+}
+
+/* Project Cards */
+.company-logo-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-tag {
+  background-color: #eff6ff;
+  color: #3b82f6;
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.continue-btn {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.continue-btn:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Activity Items */
+.activity-icon-bg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}

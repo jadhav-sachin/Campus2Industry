@@ -1,0 +1,29 @@
+.section-header{
+    margin-bottom:20px;
+}
+
+.project-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    padding:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-5px);
+}
+
+.project-card h5{
+    font-weight:bold;
+}
+
+.project-card p{
+    color:gray;
+    margin:15px 0;
+}
+
+button{
+    background-color: rgb(72, 5, 135);
+}

@@ -1,0 +1,106 @@
+/* Container Background */
+.login-container {
+  background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+  min-height: 100vh;
+  padding: 50px;
+  /* Leaves ~50px margin around all sides */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card: Takes up available height and full width */
+.login-card {
+  width: 100%;
+  max-width: 1400px;
+  /* Controls max stretch on wide desktop screens */
+  min-height: calc(100vh - 100px);
+  /* Makes the card fill vertical space relative to 50px padding */
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Ensure child row fills the card height */
+.login-card .row {
+  min-height: calc(100vh - 100px);
+}
+
+/* Left Panel Styling */
+.left-panel {
+  background: linear-gradient(135deg, #111538 0%, #3a3295 100%);
+}
+
+.left-panel h1 {
+  line-height: 1.2;
+}
+
+.left-panel .subtitle {
+  color: #f8c56d;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.illustration-img {
+  max-width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+/* Form Controls & Inputs */
+.form-control {
+  height: 46px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  border-color: #3a3295;
+  box-shadow: 0 0 0 0.25rem rgba(58, 50, 149, 0.15);
+}
+
+/* Buttons */
+.btn-login {
+  background-color: #111538;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-login:hover {
+  background-color: #3a3295;
+  transform: translateY(-1px);
+}
+
+.social-btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+  .left-panel {
+    text-align: center;
+    padding: 30px 20px !important;
+  }
+
+  .left-footer {
+    text-align: center !important;
+    margin-top: 15px;
+  }
+
+  .illustration-img {
+    max-height: 180px;
+  }
+
+  .login-container {
+    padding: 15px;
+    /* Shrinks padding on mobile so content isn't squeezed */
+  }
+
+  .login-card,
+  .login-card .row {
+    min-height: auto;
+  }
+}

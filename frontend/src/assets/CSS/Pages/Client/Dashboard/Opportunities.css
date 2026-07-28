@@ -1,0 +1,29 @@
+.opportunity-card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.opportunity-card:hover{
+    transform:translateY(-5px);
+}
+
+.opportunity-card h5{
+    font-weight:600;
+}
+
+.opportunity-card p{
+    color:gray;
+}
+
+.opportunity-details{
+    display:flex;
+    justify-content:space-between;
+    margin:20px 0;
+    color:#555;
+}
+
+.opportunity-card button{
+    width:100%;
+}

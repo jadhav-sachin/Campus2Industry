@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Outlet } from "react-router-dom";
-import Sidebar from '../Components/Sidebar'
-import Navbar from '../Components/Navbar'
+import Sidebar from '../components/Sidebar'
+import Navbar from '../components/Navbar'
+import "../assets/CSS/layouts/DashBoardlayout.css"
 
 const DashBoardLayout = () => {
     const [isOpen, setIsOpen] = useState(true);
@@ -12,7 +13,7 @@ const DashBoardLayout = () => {
                 isOpen={isOpen}
                 toggleSidebar={() => setIsOpen(!isOpen)}
             />
-            <div className="dashboard-layout">
+            <div className="dashboard-layout d-flex w-100 position-relative">
                 <Sidebar
                     isOpen={isOpen}
                     toggleSidebar={() => setIsOpen(!isOpen)}

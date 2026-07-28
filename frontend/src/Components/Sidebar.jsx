@@ -2,10 +2,12 @@ import React from 'react'
 import { NavLink } from "react-router-dom"
 import getSidebarMenu from '../config/sidebarMenu';
 import "../assets/css/Components/Sidebar.css"
-
+import { useLocation } from 'react-router-dom';
 const Sidebar = ({ isOpen, toggleSidebar }) => {
-    const menu = getSidebarMenu("student");
-
+    const {pathname} = useLocation();
+    const role = pathname.split("/")[1] || [];
+    const menu = getSidebarMenu(role);
+    
     const handleNavigation = () => {
         if (window.innerWidth <= 991 && toggleSidebar) {
             toggleSidebar();

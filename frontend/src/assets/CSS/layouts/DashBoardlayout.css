@@ -1,31 +1,37 @@
-.dashboard-layout{
-    display:flex;
-    padding-top:65px;
-    position:relative;
+/* Core Structural Wrapper */
+.dashboard-layout {
+    display: flex;
+    position: relative;
+    /* FIX: Force container to fit exactly inside the remaining viewport height below navbar */
+    height: calc(100vh - 65px); 
+    width: 100vw;
+    overflow: hidden; /* Blocks outer window page body from tracking scrollbars */
 }
 
-.dashboard-content{
-    flex:1;
-    padding:25px;
-    background:#f7f8fa;
-    min-height:100vh;
-    transition:.3s;
+/* THE SCROLLABLE WINDOW ONLY */
+.dashboard-content {
+    flex: 1;
+    padding: 25px;
+    background: #f7f8fa;
+    /* FIX: Force content area to fill 100% of the parent box and isolate scrolling here */
+    height: 100%; 
+    overflow-y: auto; 
+    transition: .3s;
+    -webkit-overflow-scrolling: touch; /* Ensures smooth acceleration physics on mobile browsers */
 }
 
-.sidebar-overlay{
-    position:fixed;
-    top:65px;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.4);
-    z-index:998;
+.sidebar-overlay {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 65px);
+    background: rgba(0, 0, 0, .4);
+    z-index: 998;
 }
 
-@media (max-width:991px){
-
-.dashboard-content{
-    padding:15px;
-}
-
+@media (max-width: 991px) {
+    .dashboard-content {
+        padding: 15px;
+    }
 }

@@ -4,3 +4,4 @@ frontend/src/layouts/AuthLayout.jsx
 frontend/src/layouts/PublicLayout.jsx
 frontend/src/services/
 
+frontend/src/pages/admin
