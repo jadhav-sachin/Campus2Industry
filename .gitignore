@@ -3,6 +3,6 @@ frontend/node_modules/
 frontend/src/layouts/AuthLayout.jsx
 frontend/src/layouts/PublicLayout.jsx
 frontend/src/services/
-admin_dashboard
-backend
+admin_dashboard/
+backend/
 frontend/src/pages/admin
