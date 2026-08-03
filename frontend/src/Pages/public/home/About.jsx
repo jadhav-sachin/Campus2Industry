@@ -48,7 +48,8 @@ const About = () => {
 
             {/* About */}
 
-            <section className="about">
+            <section id="About">
+                <section className="about">
 
                 <Container>
 
@@ -67,7 +68,7 @@ const About = () => {
                                 Empowering Future
                                 <br />
 
-                                
+
                                 <span className="Leaders"> Leaders </span>
 
                                 Today
@@ -77,7 +78,7 @@ const About = () => {
                             <p>
 
                                 C2I is a unified platform that connects students, mentors, and <br />
-                                companies to build skills, share knowledge, and create <br />  real-world 
+                                companies to build skills, share knowledge, and create <br />  real-world
                                 impact together.
 
                             </p>
@@ -86,7 +87,7 @@ const About = () => {
 
                         <Col lg={7}>
 
-                            <Row>
+                            {/* <Row>
 
                                 <Col md={6}>
 
@@ -152,14 +153,65 @@ const About = () => {
 
                                 </Col>
 
-                            </Row>
+                            </Row> */}
+                            <Row className="h-100">
 
+                                <Col md={6} className="mb-4 d-flex">
+
+                                    <Card className="about-card w-100">
+
+                                        <Card.Body>
+                                            <div className="icon">🎯</div>
+
+                                            <h4>
+                                                Our Mission
+                                            </h4>
+
+                                            <p>
+                                                Empower students with practical
+                                                skills, mentorship and industry
+                                                exposure.
+                                            </p>
+
+                                        </Card.Body>
+
+                                    </Card>
+
+                                </Col>
+
+
+                                <Col md={6} className="mb-4 d-flex">
+
+                                    <Card className="about-card w-100">
+
+                                        <Card.Body>
+
+                                            <div className="icon">🌎</div>
+
+                                            <h4>
+                                                Our Vision
+                                            </h4>
+
+                                            <p>
+                                                Build a collaborative ecosystem
+                                                connecting colleges with the
+                                                professional world.
+                                            </p>
+
+                                        </Card.Body>
+
+                                    </Card>
+
+                                </Col>
+
+                            </Row>
                         </Col>
 
                     </Row>
 
                 </Container>
 
+            </section>
             </section>
 
         </>

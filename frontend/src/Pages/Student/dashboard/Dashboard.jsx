@@ -13,7 +13,7 @@ const Dashboard = () => {
             <WelcomeBanner student={student} />
             <StatsCards stats={stats} />
             {/* <DashboardProjects projects={projects} /> */}
-            <div style={{marginTop:'2%',position:'sticky',top:'70px',zIndex:"100",padding:"16pxm 0"}}>
+            <div>
                 <Projects />
             </div>
         </>

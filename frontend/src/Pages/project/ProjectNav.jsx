@@ -1,5 +1,5 @@
 import Nav from "react-bootstrap/Nav";
-import "../../assets/css/components/common/ProjectNav.css";
+import "./ProjectNav.css";
 
 const NavTabs = ({ tabs, activeTab, onTabChange }) => {
   return (

@@ -97,6 +97,7 @@ body{
 
 .feature-title h2 span{
     color:#6c4cff;
+    font-size: 45px;
 }
 
 .feature-card{
@@ -152,5 +153,9 @@ body{
 .feature-card h5{
     font-size:20px;
 }
-
+.feature-title h2 .Accelerate {
+    font-size: 40px !important;
+    color: #6f42c1;
+    font-weight: 800;
+}
 }

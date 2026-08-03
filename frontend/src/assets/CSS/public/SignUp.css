@@ -29,6 +29,7 @@
 /* Left Form Box */
 .login-box {
   background: #ffffff;
+  border-radius: 100px;
 }
 
 /* Right Panel: Background applied directly to column to guarantee 100% height coverage */

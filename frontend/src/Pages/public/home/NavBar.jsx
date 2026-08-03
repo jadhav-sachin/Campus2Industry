@@ -1,17 +1,27 @@
 import Container from "react-bootstrap/Container";
-import { Link } from 'react-router-dom'
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import Button from "react-bootstrap/Button";
+import { Link } from "react-router-dom";
+
 import "../../../assets/CSS/Public/Home/NavBar.css";
-// import logo from "../assets/Images/Logo.png";
+import logo from "../../../assets/images/CommonImages/ProjectFinalLogo.png";
 
 const NavBar = () => {
   return (
-    <Navbar expand="lg" className="custom-navbar">
+    <Navbar
+      expand="lg"
+      className="custom-navbar"
+      sticky="top"
+    >
       <Container>
-        <Navbar.Brand href="#">
-          <img src="logoab" alt="Logo" className="logo" />
+
+        <Navbar.Brand href="#Home">
+          <img
+            src={logo}
+            alt="Campus2Industry Logo"
+            className="logo"
+          />
         </Navbar.Brand>
 
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -20,23 +30,23 @@ const NavBar = () => {
 
           <Nav className="mx-auto nav-links">
 
-            <Nav.Link href="#" className="active">
+            <Nav.Link href="#Home">
               Home
             </Nav.Link>
 
-            <Nav.Link href="#">
+            <Nav.Link href="#About">
               About Us
             </Nav.Link>
 
-            <Nav.Link href="#">
+            <Nav.Link href="#Features">
               Features
             </Nav.Link>
 
-            <Nav.Link href="#">
+            <Nav.Link href="#HowItWorks">
               How It Works
             </Nav.Link>
 
-            <Nav.Link href="#">
+            <Nav.Link href="#ContactUs">
               Contact Us
             </Nav.Link>
 

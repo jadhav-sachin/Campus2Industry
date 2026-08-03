@@ -1,4 +1,7 @@
+import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
+import SelectionPage from "./SelectionPage";
+
 import {
   Container,
   Row,
@@ -10,6 +13,7 @@ import {
 } from "react-bootstrap";
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaEye, FaEyeSlash } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 import "../../assets/CSS/Public/SignUp.css";
 
@@ -19,6 +23,8 @@ function Signup() {
     password: "",
     rememberMe: false,
   });
+
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -36,8 +42,8 @@ function Signup() {
   };
 
   return (
-    <Container fluid className="login-page">
-      <Card className="signup-card border-0">
+    <Container fluid className="login-page d-flex justify-content-center align-items-center min-vh-100 py-4">
+  <Card className="signup-card border-0 w-100" style={{ maxWidth: "900px" }}>
         <Row className="g-0">
           
           {/* Left Form Column */}
@@ -93,7 +99,8 @@ function Signup() {
               <Button
                 variant="dark"
                 type="submit"
-                className="w-100 mb-4"
+                className="w-100 mb-4" 
+                onClick={() => navigate("/SelectionPage")}
               >
                 Sign Up
               </Button>
@@ -110,20 +117,19 @@ function Signup() {
                 Continue with Google
               </Button>
 
-              <Button
+              {/* <Button
                 variant="outline-secondary"
                 className="w-100 mb-4 d-flex align-items-center justify-content-center gap-2"
               >
                 <FaGithub size={20} />
                 GitHub
-              </Button>
-
-              <p className="text-center mb-0">
-                Already have an account?
-                <a href="/" className="ms-1 text-decoration-none">
-                  Log In
-                </a>
-              </p>
+              </Button> */}
+                <p className="text-center mb-0">
+                  Already have an account?
+                  <Link to="/login" className="ms-1 text-decoration-none">
+                    Log In
+                  </Link>
+                </p>
             </Form>
           </Col>
 

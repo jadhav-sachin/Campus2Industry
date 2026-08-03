@@ -1,5 +1,6 @@
 import { Row, Col, Form, InputGroup } from "react-bootstrap";
-import "../../assets/css/components/common/ProjectFilters.css";
+import "./ProjectFilters.css";
+
 
 const ProjectFilters = ({
   search,

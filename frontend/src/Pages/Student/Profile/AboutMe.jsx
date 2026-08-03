@@ -1,146 +1,273 @@
-import React from "react";
-import { Row, Col, Card } from "react-bootstrap";
+import { useState } from "react";
+import { Breadcrumb, Form, Button } from "react-bootstrap";
 import {
-  FaBirthdayCake,
-  FaUser,
-  FaGlobe,
-  FaEnvelope,
-  FaPhone,
-  FaMapMarkerAlt,
-  FaUniversity,
-  FaBook,
-  FaCalendarAlt,
-  FaChartLine,
-} from "react-icons/fa";
+  Row,
+  Col,
+  Card,
+} from "react-bootstrap";
 
-import "../../../assets/CSS/Pages/Student/Profile/AboutMe.css";
+import React from 'react'
 
 const AboutMe = () => {
+  const [showEditForm, setShowEditForm] = useState(false);
+
+  const [formData, setFormData] = useState({
+    about:
+      "Passionate Computer Engineering student with an interest in Web Development and MERN Stack. I enjoy building responsive websites and learning new technologies.",
+    dob: "12 Aug 2005",
+    gender: "Female",
+    language: "English, Hindi, Marathi",
+    email: "example@gmail.com",
+    phone: "+91 9876543210",
+    location: "Maharashtra",
+    college: "Government Polytechnic Khamgaon",
+    branch: "Computer Engineering",
+    year: "Third Year",
+    cgpa: "8.7",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    console.log(formData);
+
+    // axios.post() or axios.put() here
+
+    alert("Profile Updated Successfully");
+
+    setShowEditForm(false);
+  };
+
   return (
-    <Row className="g-4 mb-4 align-items-stretch">
+    <>
+      <Row className="g-4 mb-4 align-items-stretch">
+        <div className="d-flex justify-content-between align-items-center mb-4">
 
-      {/* About Me */}
+          <h2>Profile</h2>
 
-      <Col lg={8} className="d-flex">
-        <Card className="about-card flex-fill">
-          <Card.Body>
+          <Button
+            variant="primary"
+            onClick={() => setShowEditForm(!showEditForm)}
+          >
+            {showEditForm ? "Close" : "Edit Profile"}
+          </Button>
 
-            <h2 className="section-title">About Me</h2>
+        </div>
 
-            <p className="about-text">
-              Passionate Computer Engineering student with an interest in
-              Web Development and MERN Stack. I enjoy building responsive
-              websites and learning new technologies.
-            </p>
+        {showEditForm && (
+          <>
 
-            <hr />
+            <Breadcrumb className="mb-3">
 
-            <Row className="mt-4">
+              <Breadcrumb.Item active>
+                Dashboard
+              </Breadcrumb.Item>
 
-              <Col md={6}>
-                <div className="info-box">
-                  <FaBirthdayCake className="info-icon" />
-                  <div>
-                    <h6>Date of Birth</h6>
-                    <p>12 Aug 2005</p>
-                  </div>
-                </div>
+              <Breadcrumb.Item active>
+                Profile
+              </Breadcrumb.Item>
 
-                <div className="info-box">
-                  <FaUser className="info-icon" />
-                  <div>
-                    <h6>Gender</h6>
-                    <p>Female</p>
-                  </div>
-                </div>
+              <Breadcrumb.Item active>
+                Edit Profile
+              </Breadcrumb.Item>
 
-                <div className="info-box">
-                  <FaGlobe className="info-icon" />
-                  <div>
-                    <h6>Language</h6>
-                    <p>English, Hindi, Marathi</p>
-                  </div>
-                </div>
-              </Col>
+            </Breadcrumb>
 
-              <Col md={6}>
-                <div className="info-box">
-                  <FaEnvelope className="info-icon" />
-                  <div>
-                    <h6>Email</h6>
-                    <p>example@gmail.com</p>
-                  </div>
-                </div>
+            <Card className="mb-4 shadow">
 
-                <div className="info-box">
-                  <FaPhone className="info-icon" />
-                  <div>
-                    <h6>Phone</h6>
-                    <p>+91 9876543210</p>
-                  </div>
-                </div>
+              <Card.Body>
 
-                <div className="info-box">
-                  <FaMapMarkerAlt className="info-icon" />
-                  <div>
-                    <h6>Location</h6>
-                    <p>Maharashtra</p>
-                  </div>
-                </div>
-              </Col>
+                <h4 className="mb-4">
+                  Edit Profile
+                </h4>
 
-            </Row>
+                <Form onSubmit={handleSubmit}>
 
-          </Card.Body>
-        </Card>
-      </Col>
+                  <Form.Group className="mb-3">
 
-      {/* Personal Details */}
+                    <Form.Label>About Me</Form.Label>
 
-      <Col lg={4} className="d-flex">
-        <Card className="personal-card flex-fill">
-          <Card.Body>
+                    <Form.Control
+                      as="textarea"
+                      rows={3}
+                      name="about"
+                      value={formData.about}
+                      onChange={handleChange}
+                    />
 
-            <h2 className="section-title">Personal Details</h2>
+                  </Form.Group>
 
-            <div className="detail-box">
-              <FaUniversity className="detail-icon" />
-              <div>
-                <h6>College</h6>
-                <p>Government Polytechnic Khamgaon</p>
-              </div>
-            </div>
+                  <Row>
 
-            <div className="detail-box">
-              <FaBook className="detail-icon" />
-              <div>
-                <h6>Branch</h6>
-                <p>Computer Engineering</p>
-              </div>
-            </div>
+                    <Col md={6}>
 
-            <div className="detail-box">
-              <FaCalendarAlt className="detail-icon" />
-              <div>
-                <h6>Year</h6>
-                <p>Third Year</p>
-              </div>
-            </div>
+                      <Form.Group className="mb-3">
 
-            <div className="detail-box">
-              <FaChartLine className="detail-icon" />
-              <div>
-                <h6>CGPA</h6>
-                <p>8.7</p>
-              </div>
-            </div>
+                        <Form.Label>Email</Form.Label>
 
-          </Card.Body>
-        </Card>
-      </Col>
+                        <Form.Control
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                        />
 
-    </Row>
-  );
-};
+                      </Form.Group>
 
-export default AboutMe;
+                    </Col>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>Phone</Form.Label>
+
+                        <Form.Control
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                  </Row>
+
+                  <Row>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>Location</Form.Label>
+
+                        <Form.Control
+                          name="location"
+                          value={formData.location}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>Language</Form.Label>
+
+                        <Form.Control
+                          name="language"
+                          value={formData.language}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                  </Row>
+
+                  <Row>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>College</Form.Label>
+
+                        <Form.Control
+                          name="college"
+                          value={formData.college}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>Branch</Form.Label>
+
+                        <Form.Control
+                          name="branch"
+                          value={formData.branch}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                  </Row>
+
+                  <Row>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>Year</Form.Label>
+
+                        <Form.Control
+                          name="year"
+                          value={formData.year}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                    <Col md={6}>
+
+                      <Form.Group className="mb-3">
+
+                        <Form.Label>CGPA</Form.Label>
+
+                        <Form.Control
+                          name="cgpa"
+                          value={formData.cgpa}
+                          onChange={handleChange}
+                        />
+
+                      </Form.Group>
+
+                    </Col>
+
+                  </Row>
+
+                  <Button
+                    type="submit"
+                    variant="success"
+                  >
+                    Save Changes
+                  </Button>
+
+                </Form>
+
+              </Card.Body>
+
+            </Card>
+
+          </>
+        )}
+      </Row>
+    </>
+  )
+}
+
+export default AboutMe

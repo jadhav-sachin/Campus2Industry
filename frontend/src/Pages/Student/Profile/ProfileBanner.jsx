@@ -1,84 +1,160 @@
-import React from "react";
-import { Card, Row, Col, Image, Button, Badge } from "react-bootstrap";
+import React, { useState } from "react";
+import {
+  Card,
+  Row,
+  Col,
+  Image,
+  Button,
+  Badge,
+  Modal,
+  Form,
+} from "react-bootstrap";
 import { FaMapMarkerAlt, FaEnvelope, FaPhone } from "react-icons/fa";
 
 import "../../../assets/CSS/Pages/Student/Profile/ProfileBanner.css";
 
 const ProfileBanner = () => {
+  const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+
   return (
-    <Card className="profile-banner">
+    <>
+      {/* Profile Banner */}
+      <Card className="profile-banner">
+        <Row className="align-items-center">
+          {/* Profile Image */}
+          <Col md={3} className="text-center">
+            <Image
+              src="https://via.placeholder.com/150"
+              roundedCircle
+              className="profile-img"
+            />
+          </Col>
 
-      <Row className="align-items-center">
+          {/* Profile Details */}
+          <Col md={6}>
+            <h2>Ajay Kedia</h2>
 
-        {/* Profile Image */}
+            <p className="designation">
+              Computer Engineering Student
+            </p>
 
-        <Col md={3} className="text-center">
+            <p>
+              <FaMapMarkerAlt className="me-2" />
+              Maharashtra, India
+            </p>
 
-          <Image
-            src="img"
-            roundedCircle
-            className="profile-img"
-          />
+            <p>
+              <FaEnvelope className="me-2" />
+              ajay@gmail.com
+            </p>
 
-        </Col>
+            <p>
+              <FaPhone className="me-2" />
+              +91 9876543210
+            </p>
 
-        {/* Profile Details */}
+            <div className="mt-3">
+              <Badge bg="light" text="dark" className="skill-badge me-2">
+                React
+              </Badge>
 
-        <Col md={6}>
+              <Badge bg="light" text="dark" className="skill-badge me-2">
+                JavaScript
+              </Badge>
 
-          <h2>Ajay Kedia</h2>
+              <Badge bg="light" text="dark" className="skill-badge me-2">
+                MongoDB
+              </Badge>
 
-          <p className="designation">
-            Computer Engineering Student
-          </p>
+              <Badge bg="light" text="dark" className="skill-badge">
+                Bootstrap
+              </Badge>
+            </div>
+          </Col>
 
-          <p>
-            <FaMapMarkerAlt /> Maharashtra, India
-          </p>
+          {/* Edit Button */}
+          <Col md={3} className="text-center">
+            <Button variant="primary" onClick={handleShow}>
+              Edit Profile
+            </Button>
+          </Col>
+        </Row>
+      </Card>
 
-          <p>
-            <FaEnvelope /> ajay@gmail.com
-          </p>
+      {/* Edit Profile Modal */}
+      <Modal show={show} onHide={handleClose} centered size="lg">
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Profile</Modal.Title>
+        </Modal.Header>
 
-          <p>
-            <FaPhone /> +91 9876543210
-          </p>
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Name</Form.Label>
+                  <Form.Control defaultValue="Ajay Kedia" />
+                </Form.Group>
+              </Col>
 
-          <div className="mt-3">
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Email</Form.Label>
+                  <Form.Control defaultValue="ajay@gmail.com" />
+                </Form.Group>
+              </Col>
 
-            <Badge bg="light" text="dark" className="skill-badge">
-              React
-            </Badge>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Phone</Form.Label>
+                  <Form.Control defaultValue="+91 9876543210" />
+                </Form.Group>
+              </Col>
 
-            <Badge bg="light" text="dark" className="skill-badge">
-              Javascript
-            </Badge>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Location</Form.Label>
+                  <Form.Control defaultValue="Maharashtra, India" />
+                </Form.Group>
+              </Col>
 
-            <Badge bg="light" text="dark" className="skill-badge">
-              MongoDB
-            </Badge>
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Designation</Form.Label>
+                  <Form.Control defaultValue="Computer Engineering Student" />
+                </Form.Group>
+              </Col>
 
-            <Badge bg="light" text="dark" className="skill-badge">
-              Bootstrap
-            </Badge>
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Skills</Form.Label>
+                  <Form.Control defaultValue="React, JavaScript, MongoDB, Bootstrap" />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
 
-          </div>
-
-        </Col>
-
-        {/* Button */}
-
-        <Col md={3} className="text-center">
-
-          <Button variant="light">
-            Edit Profile
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Cancel
           </Button>
 
-        </Col>
-
-      </Row>
-
-    </Card>
+          <Button
+            variant="primary"
+            onClick={() => {
+              alert("Profile Updated Successfully!");
+              handleClose();
+            }}
+          >
+            Submit
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </>
   );
 };
 

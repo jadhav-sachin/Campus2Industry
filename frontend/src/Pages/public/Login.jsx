@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import {
   Container,
@@ -10,6 +11,7 @@ import {
 } from "react-bootstrap";
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaEye, FaEyeSlash } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 // Uncomment and update with your actual path:
 // import loginImage from "../../assets/images/login1.png";
@@ -44,7 +46,7 @@ const Login = () => {
       fluid
       className="login-container d-flex justify-content-center align-items-center min-vh-100 py-4"
     >
-      <Card className="login-card border-0 shadow-lg">
+     <Card className="login-card border-0 shadow-lg w-100" style={{ maxWidth: "900px" }}>
         <Row className="g-0 align-items-stretch">
           
           {/* Left Panel - Hero / Branding */}
@@ -150,9 +152,9 @@ const Login = () => {
 
               <p className="text-center small text-muted mb-4">
                 Don't have an account?{" "}
-                <a href="#signup" className="text-decoration-none text-primary fw-semibold">
-                  Sign Up
-                </a>
+               <Link to="/signup" className="text-decoration-none text-primary fw-semibold">
+                Sign Up
+                 </Link>
               </p>
 
               <div className="divider d-flex align-items-center my-3">
@@ -170,13 +172,13 @@ const Login = () => {
                   <span>Continue with Google</span>
                 </Button>
 
-                <Button
+                {/* <Button
                   variant="outline-dark"
                   className="py-2 d-flex align-items-center justify-content-center gap-2 social-btn"
                 >
                   <FaGithub size={20} />
                   <span>Continue with GitHub</span>
-                </Button>
+                </Button> */}
               </div>
             </Form>
           </Col>

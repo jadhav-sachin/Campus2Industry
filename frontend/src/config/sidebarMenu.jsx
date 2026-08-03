@@ -6,9 +6,14 @@ const StudentMenu = [
         path: "/student/dashboard",
         icon: icons.icon_dashboard,
     },
+     {
+        title: "Profile",
+        path: "/student/profile",
+        icon: icons.icon_profile,
+    },
     {
         title: "Projects",
-        path: "/student/projects",
+        path: "/student/projects/",
         icon: icons.icon_projects,
     },
     {
@@ -25,27 +30,7 @@ const StudentMenu = [
         title: "Saved",
         path: "/student/saved",
         icon: icons.icon_save,
-    },
-    {
-        title: "Messages",
-        path: "/student/messages",
-        icon: icons.icon_messages,
-    },
-    {
-        title: "Notifications",
-        path: "/student/notifications",
-        icon: icons.icon_notifications,
-    },
-    {
-        title: "Settings",
-        path: "/student/settings",
-        icon: icons.icon_settings,
-    },
-    {
-        title: "Help & Assistant",
-        path: "/student/help",
-        icon: icons.icon_help,
-    },
+    }
 ];
 
 const clientMenu = [
@@ -53,6 +38,11 @@ const clientMenu = [
         title: "Dashboard",
         path: "/client/dashboard",
         icon: icons.icon_dashboard,
+    },
+     {
+        title: "Profile",
+        path: "/client/profile",
+        icon: icons.icon_profile,
     },
     {
         title: "Projects",
@@ -65,30 +55,10 @@ const clientMenu = [
         icon: icons.icon_applicants,
     },
     {
-        title: "Messages",
-        path: "/client/messages",
-        icon: icons.icon_messages,
-    },
-    {
-        title: "Notifications",
-        path: "/client/notifications",
-        icon: icons.icon_notifications,
-    },
-    {
         title: "Drafts",
         path: "/client/drafts",
         icon: icons.icon_drafts,
-    },
-    {
-        title: "Settings",
-        path: "/client/settings",
-        icon: icons.icon_settings,
-    },
-    {
-        title: "Help & Assistant",
-        path: "/client/help",
-        icon: icons.icon_help,
-    },
+    }
 ];
 
 const mentorMenu = [
@@ -98,10 +68,16 @@ const mentorMenu = [
         icon: icons.icon_dashboard,
     },
     {
+        title: "Profile",
+        path: "/mentor/profile",
+        icon: icons.icon_profile,
+    },
+    {
         title: "Projects",
         path: "/mentor/projects",
         icon: icons.icon_projects,
     },
+    
     {
         title: "Requests",
         path: "/mentor/requests",
@@ -111,22 +87,7 @@ const mentorMenu = [
         title: "Messages",
         path: "/mentor/messages",
         icon: icons.icon_messages,
-    },
-    {
-        title: "Notifications",
-        path: "/mentor/notifications",
-        icon: icons.icon_notifications,
-    },
-    {
-        title: "Settings",
-        path: "/mentor/settings",
-        icon: icons.icon_settings,
-    },
-    {
-        title: "Help & Assistant",
-        path: "/mentor/help",
-        icon: icons.icon_help,
-    },
+    }
 ];
 
 const adminMenu = [
@@ -149,19 +110,7 @@ const adminMenu = [
         title: "Platform Analysis",
         path: "/admin/platform-analysis",
         icon: icons.icon_platform_analysis,
-    },
-    {
-        title: "Notifications",
-        path: "/admin/notifications",
-        icon: icons.icon_notifications,
-    },
-    {
-        title: "Settings",
-        path: "/admin/settings",
-        icon: icons.icon_settings,
-    },
-
-
+    }
 ];
 
 const userMenu = {

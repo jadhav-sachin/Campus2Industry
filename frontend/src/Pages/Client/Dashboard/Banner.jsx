@@ -15,7 +15,6 @@ const Banner = () => {
       {/* Welcome Banner */}
 
       <Col lg={8}>
-
         <Card className="welcome-card">
 
           <Card.Body>

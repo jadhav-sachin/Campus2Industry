@@ -22,7 +22,7 @@ const Dashboard = () => {
         <ProfileBanner />
         <Stats />
         <AboutMe />
-        <Skills /> <br />
+        {/* <Skills /> <br /> */}
         <FeaturedProjects />
         <Row className="mt-4">
 

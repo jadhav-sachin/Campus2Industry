@@ -1,37 +1,54 @@
-
-/* Navbar */
+/* ================= Navbar ================= */
 
 .custom-navbar{
-
-    background:#070b2d;
-    padding:18px 0;
+    background:#070B2D;
+    padding:15px 0;
+    position:sticky;
+    top:0;
+    z-index:9999;
+    width:100%;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
 }
+
+/* ================= Logo ================= */
 
 .logo{
-
-    height:80px;
+    width:20px !important;
+    height:20px !important;
+    object-fit:contain;
+    display:block;
 }
 
-.nav-links a{
+.navbar-brand{
+    padding:0 !important;
+    margin:0 !important;
+    display:flex;
+    align-items:center;
+}
 
-    color:white !important;
-    margin:0 10px;
+.navbar-brand {
+    width:50px !important;
+    height:50px !important;
+}
+/* ================= Navigation ================= */
+
+.nav-links .nav-link{
+    color:#ffffff !important;
+    margin:0 12px;
     font-weight:500;
     position:relative;
+    transition:.3s;
 }
 
-.nav-links a:hover{
-
+.nav-links .nav-link:hover{
     color:#7B61FF !important;
 }
 
-.nav-links .active{
-
+.nav-links .nav-link.active{
     color:#7B61FF !important;
 }
 
-.nav-links .active::after{
-
+.nav-links .nav-link.active::after{
     content:"";
     position:absolute;
     width:70%;
@@ -39,27 +56,50 @@
     background:#7B61FF;
     bottom:-8px;
     left:15%;
-    border-radius:5px;
+    border-radius:20px;
 }
 
-/* Buttons */
+/* ================= Buttons ================= */
 
 .login-btn{
-
     padding:10px 25px;
     border-radius:10px;
-    font-weight:500;
+    font-weight:600;
 }
 
 .register-btn{
-
     background:linear-gradient(90deg,#5A31FF,#7A5CFF);
     border:none;
     padding:10px 25px;
     border-radius:10px;
+    font-weight:600;
 }
 
 .register-btn:hover{
-
     background:linear-gradient(90deg,#4d24ef,#6a4cf5);
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width:991px){
+
+    .logo{
+        width:20px;
+        height:20px;
+    }
+
+    .nav-links{
+        text-align:center;
+        margin:20px 0;
+    }
+
+    .nav-links .nav-link{
+        margin:10px 0;
+    }
+
+    .d-flex.gap-3{
+        justify-content:center;
+        margin-top:15px;
+    }
+
 }

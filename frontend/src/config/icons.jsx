@@ -13,6 +13,7 @@ const iconNames = [
   "icon-messages",
   "icon-drafts",
   "icon-applications",
+  "icon-profile"
 ];
 
 const icons = iconNames.reduce((acc, name) => {

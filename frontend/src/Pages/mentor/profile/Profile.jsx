@@ -1,5 +1,14 @@
-import React from 'react';
-import { Container, Row, Col, Card, Nav, Badge, Button } from 'react-bootstrap';
+import React, { useState } from "react";
+import {
+  Container,
+  Row,
+  Col,
+  Card,
+  Badge,
+  Button,
+  Modal,
+  Form,
+} from "react-bootstrap";
 import {
   BsSpeedometer2,
   BsFolderCheck,
@@ -19,18 +28,24 @@ import {
 import '../../../assets/css/pages/mentor/Profile.css';
 
 const MentorProfile = () => {
+
+  const [show, setShow] = useState(false);
+
+  const handleShow = () => setShow(true);
+  const handleClose = () => setShow(false);
+
   return (
     <div className="mentor-page-container">
-     
+
 
       {/* Main Content Area */}
       <div className="flex-grow-1 overflow-auto">
         {/* Header Bar */}
-        
+
 
         <Container fluid className="p-3 p-md-4">
           {/* Main Hero Card Banner */}
-          <Card className="mentor-banner-card border-0 mb-4 text-white shadow-sm">
+          <Card className="mentor-banner-card border-0 mb-4  shadow-sm">
             <Card.Body className="p-4">
               <Row className="align-items-center g-3">
                 {/* Profile Image & Main Info */}
@@ -46,11 +61,11 @@ const MentorProfile = () => {
                       <h3 className="fw-bold mb-0">Vijay Singhania</h3>
                       <BsCheckCircleFill className="text-primary" size={18} />
                     </div>
-                    <p className="text-white-50 mb-2 small">Senior Full Stack Developer @ Google</p>
-                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-3 text-white-50 text-xs mb-3">
+                    <p className=" mb-2 small">Senior Full Stack Developer @ Google</p>
+                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-3  text-xs mb-3">
                       <span>🎓 8+ Years of Experience | Mentoring since 2021</span>
                     </div>
-                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-3 text-white-50 text-xs mb-3">
+                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-3  text-xs mb-3">
                       <span><BsGeoAlt /> Bengaluru, Karnataka, India</span>
                       <span><BsLinkedin /> linkedin.com/in/arjunmehta</span>
                     </div>
@@ -69,11 +84,14 @@ const MentorProfile = () => {
                 {/* Right Action Buttons & Rating Box */}
                 <Col lg={4} md={12} className="d-flex flex-column align-items-lg-end justify-content-center">
                   <div className="d-flex gap-2 mb-3 w-100 justify-content-lg-end">
-                    <Button variant="light" size="sm" className="fw-medium px-3">
-                      <BsPencil className="me-1" size={12} /> Edit Profile
-                    </Button>
-                    <Button variant="primary" size="sm" className="fw-medium px-3 d-flex align-items-center gap-1">
-                      Preview Public Profile <BsBoxArrowUpRight size={12} />
+                    <Button
+                      variant="light"
+                      size="sm"
+                      className="fw-medium px-3"
+                      onClick={handleShow}
+                    >
+                      <BsPencil className="me-1" size={12} />
+                      Edit Profile
                     </Button>
                   </div>
 
@@ -365,6 +383,114 @@ const MentorProfile = () => {
           </div>
         </Container>
       </div>
+      <Modal show={show} onHide={handleClose} centered size="lg">
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Mentor Profile</Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body>
+          <Form>
+            <Row>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Full Name</Form.Label>
+                  <Form.Control defaultValue="Vijay Singhania" />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Email</Form.Label>
+                  <Form.Control defaultValue="vijay@gmail.com" />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Phone</Form.Label>
+                  <Form.Control defaultValue="+91 9876543210" />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Location</Form.Label>
+                  <Form.Control defaultValue="Bengaluru, Karnataka" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Current Role</Form.Label>
+                  <Form.Control defaultValue="Senior Full Stack Developer @ Google" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Education</Form.Label>
+                  <Form.Control defaultValue="B.Tech in Computer Science - IIT Bombay" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Experience</Form.Label>
+                  <Form.Control defaultValue="8+ Years" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Specialization</Form.Label>
+                  <Form.Control defaultValue="Web Development, System Design, AI/ML" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Languages</Form.Label>
+                  <Form.Control defaultValue="English, Hindi" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>LinkedIn</Form.Label>
+                  <Form.Control defaultValue="linkedin.com/in/arjunmehta" />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group className="mb-3">
+                  <Form.Label>About Me</Form.Label>
+                  <Form.Control
+                    as="textarea"
+                    rows={4}
+                    defaultValue="Passionate developer and mentor with 8+ years of experience building scalable web applications and helping students grow in their careers."
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Form>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Cancel
+          </Button>
+
+          <Button
+            variant="primary"
+            onClick={() => {
+              alert("Profile Updated Successfully!");
+              handleClose();
+            }}
+          >
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 };

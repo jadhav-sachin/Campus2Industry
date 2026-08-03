@@ -2,8 +2,8 @@ import { Row, Col, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
-import ProjectCard from "../../../components/common/ProjectCard";
-import ProjectDetailsModal from "../../../components/common/ProjectDetailModal";
+import ProjectCard from "../../../pages/project/ProjectCard";
+import ProjectDetailsModal from "../../../pages/project/ProjectDetailsModal";
 
 import "../../../assets/css/pages/Student/dashboard/DashboardProjects.css";
 

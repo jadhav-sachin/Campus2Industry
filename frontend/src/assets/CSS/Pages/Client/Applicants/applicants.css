@@ -1,0 +1,153 @@
+/* ==========================
+   Applicants Page
+========================== */
+
+.applicants-page{
+    background:#f8f9fc;
+    min-height:100vh;
+}
+
+/* ==========================
+   Project Card
+========================== */
+
+.project-card{
+    border-radius:16px;
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08)!important;
+}
+
+/* ==========================
+   Project Icon
+========================== */
+
+.project-icon{
+    width:65px;
+    height:65px;
+    border-radius:14px;
+    background:#eef2ff;
+    color:#4f46e5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ==========================
+   Table
+========================== */
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead th{
+    border:none;
+    background:#f7f7fa;
+    color:#6c757d;
+    font-size:14px;
+    font-weight:600;
+    padding:15px;
+}
+
+.table tbody td{
+    vertical-align:middle;
+    padding:16px 15px;
+    border-top:1px solid #ececec;
+}
+
+.table tbody tr:hover{
+    background:#fafbff;
+}
+
+/* ==========================
+   Applicant Avatar
+========================== */
+
+.table img{
+    object-fit:cover;
+    border:2px solid #fff;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+/* ==========================
+   Skills Badge
+========================== */
+
+.skill-badge{
+    background:#eef2ff !important;
+    color:#4f46e5 !important;
+    font-weight:500;
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:12px;
+}
+
+/* ==========================
+   Status Badges
+========================== */
+
+.badge{
+    font-weight:500;
+    padding:8px 10px;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+.btn-outline-primary{
+    border-radius:10px;
+    padding:6px 14px;
+}
+
+.btn-light{
+    border-radius:10px;
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:992px){
+
+    .project-card .d-flex.justify-content-between{
+        flex-direction:column;
+        gap:20px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .table{
+        font-size:14px;
+    }
+
+    .project-icon{
+        width:55px;
+        height:55px;
+    }
+
+}
+
+/* Mobile Applicant Card */
+
+.applicant-mobile-card{
+    border-radius:14px;
+}
+
+.applicant-mobile-card .badge{
+    font-size:12px;
+}
+
+.applicant-mobile-card h6{
+    margin-bottom:4px;
+}
+
+.applicant-mobile-card p{
+    font-size:14px;
+}
