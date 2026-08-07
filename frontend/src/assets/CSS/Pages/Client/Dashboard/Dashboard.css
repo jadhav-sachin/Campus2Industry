@@ -1,7 +1,0 @@
-/* Container scales naturally across all desktop, tablet, and mobile devices */
-.dashboard-content {
-    background-color: #f6f7fb;
-    min-height: calc(100vh - 65px); /* Perfectly fills viewport height below the navbar */
-    width: 100%; 
-    flex-grow: 1; /* Pushes content automatically into all remaining sidebar workspace */
-}
