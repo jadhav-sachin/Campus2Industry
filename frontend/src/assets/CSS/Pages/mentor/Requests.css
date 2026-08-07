@@ -1,0 +1,47 @@
+/* Main Layout */
+.requests-page-container {
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Avatar Styling */
+.request-avatar {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #e2e8f0;
+}
+
+/* List Item Hover Effect */
+.request-list-item {
+  transition: background-color 0.2s ease;
+}
+
+.request-list-item:hover {
+  background-color: #f8fafc;
+}
+
+/* Small Tech Badges */
+.tech-badge-small {
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* Custom rounded corners for the main card */
+.rounded-4 {
+  border-radius: 16px !important;
+}

@@ -1,0 +1,212 @@
+.education-card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+    transition:.3s;
+    height:100%;
+}
+
+.education-card:hover{
+    transform:translateY(-5px);
+}
+
+.education-card .card-body{
+    padding:28px;
+}
+
+.education-item{
+    position:relative;
+    padding-left:28px;
+    border-left:3px solid #4f46e5;
+}
+
+.education-dot{
+    position:absolute;
+    left:-9px;
+    top:8px;
+    width:16px;
+    height:16px;
+    background:#4f46e5;
+    border-radius:50%;
+    border:3px solid #fff;
+    box-shadow:0 0 0 3px rgba(79,70,229,.2);
+}
+
+.education-content h5{
+    font-weight:700;
+    color:#1f2937;
+    margin-bottom:4px;
+}
+
+.education-content h6{
+    color:#6366f1;
+    font-size:15px;
+    margin-bottom:15px;
+}
+
+.education-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    color:#6b7280;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.education-content p{
+    color:#6b7280;
+    line-height:1.7;
+    margin-bottom:0;
+}
+
+/* ===========================
+   Certificate
+=========================== */
+
+.certificate-card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+    transition:.3s;
+    height:100%;
+}
+
+.certificate-card:hover{
+    transform:translateY(-5px);
+}
+
+.certificate-card .card-body{
+    padding:28px;
+}
+
+.certificate-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+    border-radius:14px;
+    background:#f8faff;
+    margin-bottom:16px;
+    transition:.3s;
+}
+
+.certificate-item:hover{
+    background:#eef2ff;
+    transform:translateX(6px);
+}
+
+.certificate-item:last-child{
+    margin-bottom:0;
+}
+
+.certificate-item h6{
+    margin:0;
+    font-weight:700;
+    color:#1f2937;
+}
+
+.certificate-item p{
+    margin:6px 0;
+    color:#6366f1;
+    font-size:14px;
+}
+
+.certificate-item small{
+    color:#6b7280;
+}
+
+.certificate-btn{
+    text-decoration:none;
+    font-weight:600;
+    margin-top:8px;
+}
+
+.certificate-btn:hover{
+    text-decoration:none;
+}
+
+/* ==========================
+   Social Links
+========================== */
+
+.social-card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.social-card:hover{
+    transform:translateY(-5px);
+}
+
+.social-card .card-body{
+    padding:28px;
+}
+
+.social-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px;
+    border-radius:14px;
+    margin-bottom:15px;
+    background:#f8faff;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.social-item:last-child{
+    margin-bottom:0;
+}
+
+.social-item:hover{
+    background:#eef2ff;
+    transform:translateX(6px);
+}
+
+.social-icon{
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:20px;
+}
+
+.linkedin{
+    background:#0A66C2;
+}
+
+.github{
+    background:#24292e;
+}
+
+.portfolio{
+    background:#6D4CFF;
+}
+
+.instagram{
+    background:#E1306C;
+}
+
+.social-content{
+    flex:1;
+}
+
+.social-content h6{
+    margin:0;
+    font-weight:700;
+    color:#1f2937;
+}
+
+.social-content small{
+    color:#6b7280;
+}
+
+.social-arrow{
+    color:#9ca3af;
+    font-size:14px;
+}

@@ -1,0 +1,94 @@
+/* Page Layout */
+.login-page {
+  background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+  min-height: 100vh;
+  padding: 50px 20px; /* Gives ~50px spacing top & bottom */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Card Container */
+.signup-card {
+  width: 95%;
+  max-width: 1050px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Make row stretch children to match the tallest side */
+.signup-card > .row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+}
+
+/* Left Form Box */
+.login-box {
+  background: #ffffff;
+  border-radius: 100px;
+}
+
+/* Right Panel: Background applied directly to column to guarantee 100% height coverage */
+.info-panel-col {
+  background: linear-gradient(180deg, #111538, #3a3295) !important;
+  color: #ffffff;
+}
+
+.sign-info {
+  color: #ffffff;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.info-panel-col p,
+.info-panel-col ul,
+.info-panel-col .d-flex {
+  color: #d6d6d6;
+  font-size: 0.95rem;
+}
+
+/* Form Styles */
+.form-control {
+  height: 46px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.btn-dark {
+  background-color: #111538;
+  border: none;
+  border-radius: 8px;
+  height: 46px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-dark:hover {
+  background-color: #3a3295;
+}
+
+/* Responsive Adjustments for Mobile */
+@media (max-width: 768px) {
+  .login-page {
+    padding: 20px 15px;
+  }
+
+  .info-panel-col {
+    padding: 30px 20px !important;
+  }
+
+  .sign-info {
+    font-size: 1.8rem;
+  }
+}

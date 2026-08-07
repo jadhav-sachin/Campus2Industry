@@ -1,0 +1,174 @@
+.hero {
+
+     padding:50px 0 80px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Purple Circle */
+
+.hero::before {
+
+    content: "";
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    background: radial-gradient(circle,
+            rgba(118, 91, 255, .22) 0%,
+            rgba(118, 91, 255, .10) 45%,
+            rgba(118, 91, 255, 0) 80%);
+
+    border-radius: 50%;
+
+    right: -150px;
+    top: 20px;
+
+    z-index: 0;
+}
+
+/* Left Side */
+
+.tag {
+
+    display: inline-block;
+
+    background: #efeaff;
+
+    color: #6d52ff;
+
+    padding: 10px 20px;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+.hero h2 {
+
+    font-size: 45px;
+
+    font-weight: 400;
+
+    margin-top:15px;
+
+    line-height: 1.2;
+
+    color: #111;
+}
+
+.hero h2 span {
+
+    color: #6d52ff;
+}
+
+.hero p{
+    color:#666;
+    margin-top:18px;
+    margin-bottom:40px;
+    line-height:30px;
+    font-size:17px;
+    max-width:550px;
+}
+           
+/* Buttons */
+
+.buttons {
+
+    display: flex;
+
+    gap: 18px;
+
+    margin-top: 35px;
+}
+
+.start-btn {
+
+    background: #6d52ff !important;
+
+    border: none !important;
+
+    padding: 13px 30px;
+
+    border-radius: 12px;
+}
+
+.feature-btn {
+
+    border: 1px solid #ddd !important;
+
+    padding: 13px 28px;
+
+    border-radius: 12px !important;
+}
+
+/* Hero Image */
+
+.hero-img {
+    width:145%;
+    max-width:950px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Cards */
+
+.count-card {
+    border: none !important;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    padding: 20px 10px;
+    min-height: 150px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.count-card .card-body {
+    padding: 0;
+}
+
+.count-card h3 {
+    color: #6d52ff;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.count-card p {
+    margin-top: 0 !important;
+    margin-bottom: 0;
+    line-height: 1.4;
+    color: #666;
+    font-size: 16px;
+}
+
+/* Mobile */
+
+@media (max-width: 992px) {
+
+    .hero {
+        text-align: center;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .hero-img {
+        width: 100%;
+        max-width: 520px;
+        margin-top: 30px;
+    }
+
+    .count-card {
+        margin-bottom: 15px;
+        min-height: 130px;
+    }
+}

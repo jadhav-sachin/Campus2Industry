@@ -1,0 +1,423 @@
+/* ===============================
+   PAGE
+=================================*/
+.mentor-page-container{
+    min-height:100vh;
+    background:#eef3f9;
+    padding-bottom:40px;
+}
+
+/* ===============================
+   CARDS
+=================================*/
+
+.card{
+    border:none !important;
+    border-radius:22px !important;
+    overflow:hidden;
+    transition:.35s;
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.06);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:
+    0 18px 40px rgba(15,23,42,.12);
+}
+
+
+/* ===============================
+   HERO BANNER
+=================================*/
+
+.mentor-banner-card{
+
+background:
+linear-gradient(130deg,#1d4ed8,#2563eb,#4338ca);
+
+color:white;
+border-radius:26px !important;
+overflow:hidden;
+position:relative;
+}
+
+.mentor-banner-card::before{
+
+content:"";
+
+position:absolute;
+
+width:350px;
+height:350px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:50%;
+
+right:-100px;
+
+top:-120px;
+
+}
+
+.mentor-banner-card::after{
+
+content:"";
+
+position:absolute;
+
+width:220px;
+height:220px;
+
+background:rgba(255,255,255,.05);
+
+left:-60px;
+bottom:-80px;
+
+border-radius:50%;
+
+}
+
+
+/* ===============================
+PROFILE IMAGE
+================================*/
+
+.mentor-avatar-lg{
+
+width:130px;
+height:130px;
+
+background:white !important;
+
+border:5px solid rgba(255,255,255,.25);
+
+box-shadow:
+
+0 12px 30px rgba(0,0,0,.25);
+
+}
+
+.mentor-avatar-lg svg{
+
+color:#2563eb !important;
+
+}
+
+
+/* ===============================
+TOP BADGE
+================================*/
+
+.top-rated-badge{
+
+background:#FFD54F !important;
+
+color:#000;
+
+font-weight:700;
+
+font-size:.75rem;
+
+border-radius:30px;
+
+}
+
+
+/* ===============================
+SKILLS
+================================*/
+
+.skill-tag-pill{
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(12px);
+
+padding:8px 16px;
+
+border-radius:40px;
+
+font-size:.75rem;
+
+font-weight:600;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.skill-tag-pill:hover{
+
+background:white;
+
+color:#2563eb;
+
+cursor:pointer;
+
+}
+
+
+/* ===============================
+BUTTON
+================================*/
+
+.btn-light{
+
+border-radius:14px;
+
+font-weight:600;
+
+padding:10px 22px;
+
+transition:.3s;
+
+}
+
+.btn-light:hover{
+
+transform:translateY(-2px);
+
+}
+
+
+/* ===============================
+RATING BOX
+================================*/
+
+.rating-box{
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(18px);
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.25);
+
+}
+
+
+/* ===============================
+STAT CARDS
+================================*/
+
+.stat-card-icon{
+
+width:60px;
+height:60px;
+
+font-size:24px;
+
+border-radius:18px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+margin:auto;
+
+margin-bottom:15px;
+
+}
+
+.card h5{
+
+font-size:1.5rem;
+
+font-weight:700;
+
+}
+
+
+/* ===============================
+ABOUT CARD
+================================*/
+
+.text-xs{
+
+font-size:.82rem;
+
+line-height:1.8;
+
+}
+
+
+/* ===============================
+EXPERTISE
+================================*/
+
+.expertise-item{
+
+background:#f8fafc;
+
+padding:14px 18px;
+
+border-radius:15px;
+
+transition:.35s;
+
+}
+
+.expertise-item:hover{
+
+background:#2563eb;
+
+transform:translateX(6px);
+
+}
+
+.expertise-item:hover span{
+
+color:white !important;
+
+}
+
+.color-dot{
+
+width:14px;
+
+height:14px;
+
+border-radius:50%;
+
+}
+
+
+/* ===============================
+PROJECTS
+================================*/
+
+.project-card-image{
+
+height:150px;
+
+background:
+
+linear-gradient(140deg,#3b82f6,#2563eb,#4f46e5);
+
+}
+
+.tech-badge{
+
+background:#e0e7ff;
+
+color:#1e40af;
+
+padding:5px 12px;
+
+border-radius:30px;
+
+font-size:.72rem;
+
+font-weight:600;
+
+}
+
+
+/* ===============================
+REVIEWS
+================================*/
+
+.review-avatar{
+
+width:55px;
+
+height:55px;
+
+font-size:18px;
+
+font-weight:bold;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+.review-avatar{
+
+box-shadow:0 6px 18px rgba(0,0,0,.15);
+
+}
+
+
+/* ===============================
+LINKS
+================================*/
+
+a{
+
+text-decoration:none;
+
+font-weight:600;
+
+}
+
+a:hover{
+
+color:#2563eb !important;
+
+}
+
+
+/* ===============================
+FORM MODAL
+================================*/
+
+.modal-content{
+
+border-radius:22px;
+
+border:none;
+
+}
+
+.form-control{
+
+border-radius:12px;
+
+padding:12px;
+
+}
+
+.form-control:focus{
+
+border-color:#2563eb;
+
+box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
+
+}
+
+
+/* ===============================
+SCROLLBAR
+================================*/
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#cbd5e1;
+
+border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#94a3b8;
+
+}
