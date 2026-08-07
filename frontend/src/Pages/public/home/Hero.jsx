@@ -51,26 +51,7 @@ const Hero = () => {
 
               </p>
 
-              <div className="buttons">
-
-                {/* <Button className="start-btn">
-
-                Get Started →
-
-              </Button>
-
-              <Button
-                variant="light"
-                className="feature-btn"
-              >
-
-                Explore Features →
-
-              </Button> */}
-
-              </div>
-
-              <Row className="g-3 mt-5">
+              <Row className="g-3 mt-4">
 
                 <Col md={4}>
 
@@ -124,7 +105,10 @@ const Hero = () => {
 
             </Col>
 
-            <Col lg={6} className="text-center">
+            <Col
+              lg={6}
+              className="d-flex justify-content-center align-items-center"
+            >
 
               <img
                 src={hero}

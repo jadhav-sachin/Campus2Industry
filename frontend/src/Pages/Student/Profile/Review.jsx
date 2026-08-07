@@ -1,115 +1,87 @@
 import React from "react";
 import { Card, Row, Col, Badge } from "react-bootstrap";
+import { FaStar } from "react-icons/fa";
 import "../../../assets/CSS/Pages/Student/Profile/Review.css";
+
+const reviews = [
+  {
+    id: 1,
+    name: "Rahul Sharma",
+    role: "Mentor",
+    initials: "RS",
+    color: "blue",
+    review:
+      "Excellent learning attitude. Completed assigned tasks on time and actively participated in project discussions.",
+    rating: 5,
+    date: "July 2026",
+  },
+  {
+    id: 2,
+    name: "Priya Verma",
+    role: "Company Mentor",
+    initials: "PV",
+    color: "purple",
+    review:
+      "Strong frontend development skills with React. Good communication and teamwork throughout the internship.",
+    rating: 5,
+    date: "June 2026",
+  },
+];
 
 const Review = () => {
   return (
-    <div className="mb-4">
+    <div className="review-section">
 
-      <div className="d-flex justify-content-between align-items-center mb-3">
-        <h4>Reviews & Recommendations</h4>
-
-        <a href="/" className="view-link">
-          View All Reviews
-        </a>
+      <div className="section-title mb-4">
+        <h4>Mentor Reviews</h4>
       </div>
 
-      <Row>
+      <Row className="g-4">
+        {reviews.map((item) => (
+          <Col md={6} key={item.id}>
+            <Card className="review-card h-100 border-0">
 
-        <Col md={6} className="mb-3">
+              <Card.Body>
 
-          <Card className="review-card">
+                <div className="review-header">
 
-            <Card.Body>
-
-              <div className="d-flex justify-content-between">
-
-                <div className="d-flex">
-
-                  <div className="profile-circle">
-                    AM
+                  <div className={`review-avatar ${item.color}`}>
+                    {item.initials}
                   </div>
 
-                  <div className="ms-3">
+                  <div>
 
-                    <h6>Arjun Mehta</h6>
+                    <h6>{item.name}</h6>
 
-                    <small className="text-muted">
-                      Senior Developer
-                    </small>
+                    <small>{item.role}</small>
 
                   </div>
+
+                  <Badge bg="success" className="ms-auto">
+                    Verified
+                  </Badge>
 
                 </div>
 
-                <Badge bg="success">
-                  Mentor
-                </Badge>
-
-              </div>
-
-              <div className="rating mt-3">
-                ⭐⭐⭐⭐⭐
-              </div>
-
-              <p className="mt-3">
-                Great problem-solving skills and excellent teamwork.
-                Always ready to learn new technologies.
-              </p>
-
-            </Card.Body>
-
-          </Card>
-
-        </Col>
-
-        <Col md={6} className="mb-3">
-
-          <Card className="review-card">
-
-            <Card.Body>
-
-              <div className="d-flex justify-content-between">
-
-                <div className="d-flex">
-
-                  <div className="profile-circle pink">
-                    NS
-                  </div>
-
-                  <div className="ms-3">
-
-                    <h6>Neha Sharma</h6>
-
-                    <small className="text-muted">
-                      Project Manager
-                    </small>
-
-                  </div>
-
+                <div className="review-stars mt-3">
+                  {[...Array(item.rating)].map((_, index) => (
+                    <FaStar key={index} />
+                  ))}
                 </div>
 
-                <Badge bg="primary">
-                  Team Lead
-                </Badge>
+                <p className="review-text mt-3">
+                  {item.review}
+                </p>
 
-              </div>
+                <small className="review-date">
+                  {item.date}
+                </small>
 
-              <div className="rating mt-3">
-                ⭐⭐⭐⭐⭐
-              </div>
+              </Card.Body>
 
-              <p className="mt-3">
-                Very hardworking student with excellent communication
-                and project management skills.
-              </p>
-
-            </Card.Body>
-
-          </Card>
-
-        </Col>
-
+            </Card>
+          </Col>
+        ))}
       </Row>
 
     </div>

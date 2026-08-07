@@ -1,6 +1,36 @@
 import React from "react";
-import { Card, Row, Col } from "react-bootstrap";
+import { Card, Row, Col, Badge, Button } from "react-bootstrap";
+import {
+  FaCertificate,
+  FaExternalLinkAlt,
+  FaCalendarAlt,
+} from "react-icons/fa";
+
 import "../../../assets/CSS/Pages/Student/Profile/SE.css";
+
+const certificates = [
+  {
+    id: 1,
+    title: "React Complete Guide",
+    provider: "Udemy",
+    date: "May 2026",
+    color: "primary",
+  },
+  {
+    id: 2,
+    title: "JavaScript Essentials",
+    provider: "Coursera",
+    date: "April 2026",
+    color: "warning",
+  },
+  {
+    id: 3,
+    title: "SQL Intermediate",
+    provider: "HackerRank",
+    date: "March 2026",
+    color: "success",
+  },
+];
 
 const Certificate = () => {
   return (
@@ -8,43 +38,67 @@ const Certificate = () => {
 
       <Card.Body>
 
-        <div className="d-flex justify-content-between mb-3">
-          <h5>Certificates</h5>
+        <div className="d-flex justify-content-between align-items-center mb-4">
 
-          <a href="/">View All</a>
+          <h5 className="card-title mb-0">
+            <FaCertificate className="me-2 text-warning" />
+            Certificates
+          </h5>
+
+          <Button
+            variant="outline-primary"
+            size="sm"
+          >
+            View All
+          </Button>
+
         </div>
 
-        <Row>
+        <Row className="g-3">
 
-          <Col md={4}>
-            <div className="certificate-box">
-              <h6 className="text-danger">Udemy</h6>
+          {certificates.map((certificate) => (
 
-              <p>React Complete Guide</p>
+            <Col md={12} key={certificate.id}>
 
-              <small>May 2024</small>
-            </div>
-          </Col>
+              <div className="certificate-item">
 
-          <Col md={4}>
-            <div className="certificate-box">
-              <h6 className="text-primary">Coursera</h6>
+                <div>
 
-              <p>Web Development</p>
+                  <h6>{certificate.title}</h6>
 
-              <small>Apr 2024</small>
-            </div>
-          </Col>
+                  <p>{certificate.provider}</p>
 
-          <Col md={4}>
-            <div className="certificate-box">
-              <h6 className="text-warning">HackerRank</h6>
+                  <small>
+                    <FaCalendarAlt className="me-2" />
+                    {certificate.date}
+                  </small>
 
-              <p>JavaScript</p>
+                </div>
 
-              <small>Mar 2024</small>
-            </div>
-          </Col>
+                <div className="text-end">
+
+                  <Badge bg={certificate.color}>
+                    Verified
+                  </Badge>
+
+                  <br />
+
+                  <Button
+                    size="sm"
+                    variant="link"
+                    className="certificate-btn"
+                  >
+                    View
+                    <FaExternalLinkAlt className="ms-1" />
+                  </Button>
+
+                </div>
+
+              </div>
+
+            </Col>
+
+          ))}
 
         </Row>
 

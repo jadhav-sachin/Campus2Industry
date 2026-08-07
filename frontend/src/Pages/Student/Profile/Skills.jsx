@@ -1,69 +1,107 @@
 import React from "react";
-import { Row, Col, Card } from "react-bootstrap";
-
-import html from "../../../assets/Images/Student/Profile/HtmlIcon.png";
-import css from "../../../assets/Images/Student/Profile/css.jpg";
-import javascript from "../../../assets/Images/Student/Profile/JS.png";
-import react from "../../../assets/Images/Student/Profile/React.png";
-import nodejs from "../../../assets/Images/Student/Profile/nodejs.png";
-import mongodb from "../../../assets/Images/Student/Profile/mongodb.png";
+import { Card, Row, Col, ProgressBar } from "react-bootstrap";
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaReact,
+  FaNodeJs,
+} from "react-icons/fa";
+import { SiMongodb } from "react-icons/si";
 
 import "../../../assets/CSS/Pages/Student/Profile/Skills.css";
+
+const skills = [
+  {
+    icon: <FaHtml5 />,
+    name: "HTML",
+    level: 90,
+    color: "#E34F26",
+  },
+  {
+    icon: <FaCss3Alt />,
+    name: "CSS",
+    level: 85,
+    color: "#1572B6",
+  },
+  {
+    icon: <FaJs />,
+    name: "JavaScript",
+    level: 80,
+    color: "#F7DF1E",
+  },
+  {
+    icon: <FaReact />,
+    name: "React",
+    level: 75,
+    color: "#61DAFB",
+  },
+  {
+    icon: <FaNodeJs />,
+    name: "Node.js",
+    level: 70,
+    color: "#3C873A",
+  },
+  {
+    icon: <SiMongodb />,
+    name: "MongoDB",
+    level: 65,
+    color: "#47A248",
+  },
+];
 
 const Skills = () => {
   return (
     <Card className="skills-card">
+
       <Card.Body>
 
-        <h4 className="mb-4">Skills</h4>
+        <h4 className="mb-4">
+          Technical Skills
+        </h4>
 
-        <Row>
+        <Row className="g-4">
 
-          <Col md={2} className="mb-3">
-            <div className="skill-box">
-              <img src={html} alt="HTML" className="skill-logo" />
-              <h6>HTML</h6>
-            </div>
-          </Col>
+          {skills.map((skill, index) => (
 
-          <Col md={2} className="mb-3">
-            <div className="skill-box">
-              <img src={css} alt="CSS" className="skill-logo" />
-              <h6>CSS</h6>
-            </div>
-          </Col>
+            <Col lg={6} key={index}>
 
-          <Col md={2} className="mb-3">
-            <div className="skill-box">
-              <img src={javascript} alt="JavaScript" className="skill-logo" />
-              <h6>JavaScript</h6>
-            </div>
-          </Col>
+              <div className="skill-item">
 
-          <Col md={2} className="mb-3">
-            <div className="skill-box">
-              <img src={react} alt="React" className="skill-logo" />
-              <h6>React</h6>
-            </div>
-          </Col>
+                <div
+                  className="skill-icon"
+                  style={{ color: skill.color }}
+                >
+                  {skill.icon}
+                </div>
 
-          <Col md={2} className="mb-3">
-            <div className="skill-box">
-              <img src={nodejs} alt="Node.js" className="skill-logo" />
-              <h6>Node.js</h6>
-            </div>
-          </Col>
+                <div className="skill-content">
 
-          <Col md={2} className="mb-3">
-            <div className="skill-box">
-              <img src={mongodb} alt="MongoDB" className="skill-logo" />
-              <h6>MongoDB</h6>
-            </div>
-          </Col>
+                  <div className="skill-header">
+
+                    <h6>{skill.name}</h6>
+
+                    <span>{skill.level}%</span>
+
+                  </div>
+
+                  <ProgressBar
+                    now={skill.level}
+                    className="skill-progress"
+                  />
+
+                </div>
+
+              </div>
+
+            </Col>
+
+          ))}
 
         </Row>
 
       </Card.Body>
+
     </Card>
   );
 };

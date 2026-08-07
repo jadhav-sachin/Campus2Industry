@@ -5,7 +5,7 @@ import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 
 import "../../../assets/CSS/Public/Home/NavBar.css";
-import logo from "../../../assets/images/CommonImages/ProjectFinalLogo.png";
+import logo from "../../../assets/images/CommonImages/FinalLogo.png";
 
 const NavBar = () => {
   return (
@@ -59,13 +59,13 @@ const NavBar = () => {
                 variant="outline-light"
                 className="login-btn"
               >
-                Login
+                Sign In
               </Button>
             </Link>
 
             <Link to="/signup">
               <Button className="register-btn">
-                Register
+                Sign Up
               </Button>
             </Link>
 

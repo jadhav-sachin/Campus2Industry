@@ -1,9 +1,10 @@
 import { Card, Row, Col, Button } from "react-bootstrap";
+import { BsArrowRight } from "react-icons/bs";
 import "../../../assets/css/pages/Student/dashboard/WelcomeBanner.css";
 
 const WelcomeBanner = ({ student }) => {
   return (
-    <Card className="welcome-banner shadow-sm border-0">
+    <Card className="welcome-banner border-0">
       <Card.Body>
         <Row className="align-items-center">
 
@@ -16,15 +17,28 @@ const WelcomeBanner = ({ student }) => {
           </Col>
 
           <Col>
-            <small className="welcome-text">Welcome Back,</small>
 
-            <h3 className="student-name">{student.name}</h3>
+            <span className="welcome-text">
+              👋 Welcome Back
+            </span>
 
-            <div className="student-info">
-              <span>🎓 {student.department}</span>
-              <span>📅 {student.year}</span>
-              <span>📍 {student.college}</span>
-            </div>
+            <h2 className="student-name">
+              {student.name}
+            </h2>
+
+            <p className="welcome-subtitle">
+              Ready to continue your learning journey today?
+            </p>
+
+          </Col>
+
+          <Col lg="auto" className="mt-3 mt-lg-0">
+
+            <Button className="profile-btn">
+              View Profile
+              <BsArrowRight className="ms-2" />
+            </Button>
+
           </Col>
 
         </Row>

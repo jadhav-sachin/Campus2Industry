@@ -2,49 +2,62 @@ import React from "react";
 import { Row, Col, Card } from "react-bootstrap";
 import {
   FaProjectDiagram,
+  FaPaperPlane,
   FaCertificate,
-  FaEye,
-  FaPaperPlane
+  FaEye
 } from "react-icons/fa";
 
 import "../../../assets/CSS/Pages/Student/Profile/Stats.css";
 
+const stats = [
+  {
+    title: "Projects",
+    value: "04",
+    icon: <FaProjectDiagram />,
+    color: "blue",
+  },
+  {
+    title: "Applications",
+    value: "07",
+    icon: <FaPaperPlane />,
+    color: "green",
+  },
+  {
+    title: "Certificates",
+    value: "05",
+    icon: <FaCertificate />,
+    color: "orange",
+  },
+  {
+    title: "Profile Views",
+    value: "126",
+    icon: <FaEye />,
+    color: "purple",
+  },
+];
+
 const Stats = () => {
   return (
-    <Row className="g-8 mb-4">
+    <Row className="g-4 mb-4">
+      {stats.map((item, index) => (
+        <Col lg={3} md={6} key={index}>
+          <Card className="stat-card">
 
-      <Col md={3}>
-        <Card className="stat-card">
-          <FaProjectDiagram className="stat-icon" />
-          <h3>08</h3>
-          <p>Projects</p>
-        </Card>
-      </Col>
+            <Card.Body>
 
-      <Col md={3}>
-        <Card className="stat-card">
-          <FaCertificate className="stat-icon" />
-          <h3>12</h3>
-          <p>Certificates</p>
-        </Card>
-      </Col>
+              <div className={`stat-icon ${item.color}`}>
+                {item.icon}
+              </div>
 
-      <Col md={3}>
-        <Card className="stat-card">
-          <FaEye className="stat-icon" />
-          <h3>245</h3>
-          <p>Profile Views</p>
-        </Card>
-      </Col>
+              <h2>{item.value}</h2>
 
-      <Col md={3}>
-        <Card className="stat-card">
-          <FaPaperPlane className="stat-icon" />
-          <h3>15</h3>
-          <p>Applications</p>
-        </Card>
-      </Col>
+              <p>{item.title}</p>
 
+            </Card.Body>
+
+          </Card>
+        </Col>
+      ))}
     </Row>
   );
 };

@@ -6,14 +6,18 @@ import { useState } from "react";
 import {
     FaGraduationCap,
     FaBriefcase,
+    FaUserGraduate,
     FaUserTie,
     FaUniversity,
     FaChartBar,
     FaAward,
+    FaHandshake,
     FaFolder,
+    FaRocket,
     FaUserFriends,
     FaBullseye,
     FaFileAlt,
+    FaSearch,
     FaBell,
     FaComments,
     FaCheckCircle,
@@ -156,9 +160,9 @@ export default function PlatformSection() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setLoading(true);
 
-        //const newData = new FormData();
+        console.log("Submitting Form");
+
         const newData = {
             name,
             email,
@@ -166,27 +170,41 @@ export default function PlatformSection() {
             subject,
             message
         };
+
+        console.log(newData);
+
+        setLoading(true);
+
         try {
-            const data = await axios.post("http://localhost:8080/addContactForm", newData,);
+            const data = await axios.post(
+                "http://localhost:8080/addContactForm",
+                newData
+            );
+
+            console.log(data);
+
             if (data.status === 200 || data.status === 201) {
                 alert("Contact Added Successfully!!");
+
+                setName("");
+                setEmail("");
+                setMobileNo("");
+                setSubject("");
+                setMessage("");
+            } else {
+                alert("Something went wrong!");
             }
-            else {
-                alert("Something went wrong. Please try again!");
-            }
-        }
-        catch (error) {
+        } catch (error) {
             console.log(error);
             alert("An error occurred while submitting the form!");
-        }
-        finally {
+        } finally {
             setLoading(false);
         }
-    }
+    };
 
     return (
         <>
-            <Container className="py-5 ">
+            <Container className="py-0">
 
                 <div className="section-title">
                     <h2>
@@ -235,9 +253,10 @@ export default function PlatformSection() {
                         </Col>
                     ))}
                 </Row>
-
-                <section id="Features">
-                    <div className="feature-title mt-5">
+            </Container>
+            <section id="Features" className="features-section">
+                <Container>
+                    <div className="feature-title ">
                         <span>FEATURES</span>
                         <h2>
                             Powerful Features to <span className="Accelerate">Accelerate</span> Your Growth
@@ -269,60 +288,85 @@ export default function PlatformSection() {
                             </Col>
                         ))}
                     </Row>
-                </section>
+                </Container>
+            </section>
 
-            </Container>
+
 
             <Container fluid className="py-5" style={{ backgroundColor: '#fcfbfe', minHeight: '100vh', fontFamily: 'sans-serif' }}>
 
                 {/* ==================== SECTION 1: HOW IT WORKS ==================== */}
-                <section id="HowItWorks">
-                    <Container className="mb-5 text-center py-4">
-                        <span className="text-uppercase fw-bold text-primary small tracking-wide" style={{ color: '#6f42c1' }}>How It Works</span>
-                        <h2 className="fw-bold mt-1 mb-2">
-                            Simple Steps to <span style={{ color: '#6f42c1' }}>Get Started</span>
-                        </h2>
-                        <p className="text-muted mx-auto mb-5" style={{ maxWidth: '600px' }}>
-                            Join our platform in a few easy steps and start your journey towards growth and success.
-                        </p>
+                <section id="HowItWorks" className="how-it-works-section">
+                    <Container>
 
-                        {/* Responsive horizontal step layout */}
-                        <Row className="justify-content-center align-items-start g-4 position-relative">
-                            {steps.map((step, index) => (
-                                <Col key={index} xs={12} sm={6} md={4} lg={2} className="d-flex flex-column align-items-center position-relative">
+                        <div className="text-center mb-5">
+                            <span className="section-tag">How It Works</span>
 
-                                    {/* Outer Glow Ring for Icon */}
-                                    <div className="d-flex align-items-center justify-content-center rounded-circle shadow-sm mb-3 position-relative bg-white"
-                                        style={{ width: '80px', height: '80px', border: '1px solid #e2d9f3' }}>
-                                        <span style={{ fontSize: '1.8rem' }}>{step.emoji}</span>
+                            <h2 className="section-heading">
+                                Simple Steps to <span>Get Started</span>
+                            </h2>
 
-                                        {/* Step badge overlay */}
-                                        <span className="badge position-absolute bottom-0 start-50 translate-middle-x rounded-pill px-2 py-1 text-white small"
-                                            style={{ backgroundColor: '#6f42c1', transform: 'translateY(50%)', fontSize: '0.75rem' }}>
-                                            {step.num}
-                                        </span>
+                            <p className="section-desc">
+                                Join our platform in a few easy steps and start your journey towards
+                                growth and success.
+                            </p>
+                        </div>
+
+                        <Row className="justify-content-center">
+
+                            {[
+                                {
+                                    icon: <FaUserGraduate />,
+                                    title: "Create Profile",
+                                    desc: "Sign up and complete your profile."
+                                },
+                                {
+                                    icon: <FaSearch />,
+                                    title: "Explore Opportunities",
+                                    desc: "Browse mentors, projects and companies."
+                                },
+                                {
+                                    icon: <FaHandshake />,
+                                    title: "Connect",
+                                    desc: "Collaborate with mentors and industry experts."
+                                },
+                                {
+                                    icon: <FaRocket />,
+                                    title: "Grow Career",
+                                    desc: "Build skills and achieve your goals."
+                                }
+                            ].map((item, index) => (
+
+                                <Col lg={3} md={6} className="process-step text-center" key={index}>
+
+                                    <div className="process-circle">
+
+                                        <div className="step-count">
+                                            {index + 1}
+                                        </div>
+
+                                        <div className="process-icon">
+                                            {item.icon}
+                                        </div>
+
                                     </div>
 
-                                    {/* Step Content */}
-                                    <h6 className="fw-bold mt-3 mb-1">{step.title}</h6>
-                                    <p className="text-muted small px-2" style={{ fontSize: '0.85rem' }}>{step.desc}</p>
+                                    <h5>{item.title}</h5>
 
-                                    {/* Visual arrow connector logic (visible only on wide desktop viewports between steps) */}
-                                    {index < steps.length - 1 && (
-                                        <div className="d-none d-lg-block position-absolute top-50 start-100 translate-middle text-muted fw-bold"
-                                            style={{ zIndex: 2, transform: 'translateX(-50%)', color: '#c4b5fd', fontSize: '1.2rem' }}>
-                                            ›
-                                        </div>
-                                    )}
+                                    <p>{item.desc}</p>
+
                                 </Col>
+
                             ))}
+
                         </Row>
+
                     </Container>
                 </section>
 
                 {/* ==================== SECTION 2: CONTACT US ==================== */}
                 <section id="ContactUs">
-                    <Container as="section" className="pt-5 mt-5">
+                    <Container as="section" className="pt-0 mt-0">
                         <Row className="align-items-center g-5">
 
                             {/* Left Column: Contact Text & Details List */}
@@ -389,7 +433,7 @@ export default function PlatformSection() {
                                         Send us a Message
                                     </h3>
 
-                                    <Form>
+                                    <Form onSubmit={handleSubmit}>
                                         <Row>
                                             <Col md={6} className="mb-3">
                                                 <Form.Label>Full Name</Form.Label>
@@ -444,18 +488,19 @@ export default function PlatformSection() {
                                                 placeholder="Write your message..."
                                             />
                                         </Form.Group>
-
+                                        <div className="d-flex justify-content-center mt-3">
                                         <Button
                                             type="submit"
-                                            className="w-100 py-2 fw-semibold"
+                                            className="center py-2 fw-semibold"
                                             style={{
                                                 background: "linear-gradient(90deg,#5A31FF,#7B61FF)",
                                                 border: "none",
                                                 borderRadius: "10px",
                                             }}
                                         >
-                                            Send Message
+                                            {loading ? "Sending..." : "Send Message"}
                                         </Button>
+                                        </div>
                                     </Form>
                                 </div>
                             </Col>

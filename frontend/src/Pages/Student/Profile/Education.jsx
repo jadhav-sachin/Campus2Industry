@@ -1,29 +1,57 @@
 import React from "react";
 import { Card } from "react-bootstrap";
+import { FaGraduationCap, FaCalendarAlt, FaStar } from "react-icons/fa";
+
 import "../../../assets/CSS/Pages/Student/Profile/SE.css";
 
 const Education = () => {
   return (
     <Card className="education-card">
+
       <Card.Body>
 
-        <h5 className="mb-4">Education</h5>
+        <h5 className="card-title mb-4">
+          <FaGraduationCap className="me-2 text-primary" />
+          Education
+        </h5>
 
-        <h6>Government Polytechnic Khamgaon</h6>
+        <div className="education-item">
 
-        <p className="text-muted mb-2">
-          Diploma in Computer Engineering
-        </p>
+          <div className="education-dot"></div>
 
-        <p className="text-muted">
-          2024 - 2027
-        </p>
+          <div className="education-content">
 
-        <p>
-          <strong>CGPA :</strong> 8.7 / 10
-        </p>
+            <h5>Government Polytechnic Khamgaon</h5>
+
+            <h6>Diploma in Computer Engineering</h6>
+
+            <div className="education-meta">
+
+              <span>
+                <FaCalendarAlt className="me-2" />
+                2024 - 2027
+              </span>
+
+              <span>
+                <FaStar className="me-2 text-warning" />
+                CGPA : 8.7
+              </span>
+
+            </div>
+
+            <p>
+              Learning MERN Stack, Database Management,
+              Operating Systems, Computer Networks and
+              Software Engineering while working on
+              real-world academic projects.
+            </p>
+
+          </div>
+
+        </div>
 
       </Card.Body>
+
     </Card>
   );
 };

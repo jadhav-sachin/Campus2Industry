@@ -1,6 +1,41 @@
 import React from "react";
 import { Card } from "react-bootstrap";
+import {
+  FaLinkedin,
+  FaGithub,
+  FaGlobe,
+  FaInstagram,
+  FaExternalLinkAlt,
+} from "react-icons/fa";
+
 import "../../../assets/CSS/Pages/Student/Profile/SE.css";
+
+const socialLinks = [
+  {
+    icon: <FaLinkedin />,
+    title: "LinkedIn",
+    link: "linkedin.com/in/vaishnavi",
+    color: "linkedin",
+  },
+  {
+    icon: <FaGithub />,
+    title: "GitHub",
+    link: "github.com/vaishnavi",
+    color: "github",
+  },
+  {
+    icon: <FaGlobe />,
+    title: "Portfolio",
+    link: "vaishnavi.dev",
+    color: "portfolio",
+  },
+  {
+    icon: <FaInstagram />,
+    title: "Instagram",
+    link: "@vaishnavi",
+    color: "instagram",
+  },
+];
 
 const SocialLinks = () => {
   return (
@@ -8,39 +43,34 @@ const SocialLinks = () => {
 
       <Card.Body>
 
-        <div className="d-flex justify-content-between mb-4">
-          <h5>Social Links</h5>
+        <h5 className="mb-4">
+          Social Links
+        </h5>
 
-          <a href="/">Edit</a>
-        </div>
+        {socialLinks.map((item, index) => (
 
-        <p><strong>LinkedIn</strong></p>
-        <a href="/">linkedin.com/in/vaishnavi</a>
+          <div
+            key={index}
+            className="social-item"
+          >
 
-        <br /><br />
+            <div className={`social-icon ${item.color}`}>
+              {item.icon}
+            </div>
 
-        <p><strong>GitHub</strong></p>
-        <a href="/">github.com/vaishnavi</a>
+            <div className="social-content">
 
-        <br /><br />
+              <h6>{item.title}</h6>
 
-        <p><strong>Portfolio</strong></p>
-        <a href="/">vaishnavi.dev</a>
+              <small>{item.link}</small>
 
-        <br /><br />
+            </div>
 
-        <p><strong>Twitter</strong></p>
-        <a href="/">twitter.com/vaishnavi</a>
+            <FaExternalLinkAlt className="social-arrow" />
 
-        <br /><br />
+          </div>
 
-        <p><strong>Twitter</strong></p>
-        <a href="/">twitter.com/vaishnavi</a>
-
-        <br /><br />
-
-        <p><strong>Portfolio</strong></p>
-        <a href="/">vaishnavi.dev</a>
+        ))}
 
       </Card.Body>
 

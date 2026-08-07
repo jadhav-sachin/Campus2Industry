@@ -16,16 +16,16 @@ const StudentMenu = [
         path: "/student/projects/",
         icon: icons.icon_projects,
     },
-    {
-        title: "Mentors",
-        path: "/student/mentors",
-        icon: icons.icon_mentor,
-    },
-    {
-        title: "Applications",
-        path: "/student/applications",
-        icon: icons.icon_applications,
-    },
+    // {
+    //     title: "Mentors",
+    //     path: "/student/mentors",
+    //     icon: icons.icon_mentor,
+    // },
+    // {
+    //     title: "Applications",
+    //     path: "/student/applications",
+    //     icon: icons.icon_applications,
+    // },
     {
         title: "Saved",
         path: "/student/saved",
@@ -54,11 +54,11 @@ const clientMenu = [
         path: "/client/applicants",
         icon: icons.icon_applicants,
     },
-    {
-        title: "Drafts",
-        path: "/client/drafts",
-        icon: icons.icon_drafts,
-    }
+    // {
+    //     title: "Drafts",
+    //     path: "/client/drafts",
+    //     icon: icons.icon_drafts,
+    // }
 ];
 
 const mentorMenu = [
@@ -83,11 +83,11 @@ const mentorMenu = [
         path: "/mentor/requests",
         icon: icons.icon_requests,
     },
-    {
-        title: "Messages",
-        path: "/mentor/messages",
-        icon: icons.icon_messages,
-    }
+    // {
+    //     title: "Messages",
+    //     path: "/mentor/messages",
+    //     icon: icons.icon_messages,
+    // }
 ];
 
 const adminMenu = [
@@ -100,6 +100,11 @@ const adminMenu = [
         title: "Users",
         path: "/admin/users",
         icon: icons.icon_users,
+    },
+    {
+        title: "Contact Requests",
+        path: "/admin/contactrequests",
+        icon: icons.icon_projects,
     },
     {
         title: "Projects",

@@ -1,7 +1,7 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import { Container, Navbar, Image } from 'react-bootstrap';
-import campus2industry_logo from '../assets/Images/CommonImages/campus2industry_logo.png'
+import campus2industry_logo from '../assets/Images/CommonImages/FinalLogo.png'
 import {
   List,
   PersonCircle

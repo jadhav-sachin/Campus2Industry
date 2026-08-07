@@ -1,197 +1,174 @@
-.hero{
+.hero {
 
-    padding:40px 0 70px;
-    background:white;
-    position:relative;
-    overflow:hidden;
+     padding:50px 0 80px;
+    background: white;
+    position: relative;
+    overflow: hidden;
 }
 
 /* Purple Circle */
 
-.hero::before{
+.hero::before {
 
-    content:"";
-    position:absolute;
+    content: "";
+    position: absolute;
 
-    width:650px;
-    height:650px;
+    width: 650px;
+    height: 650px;
 
-    background:radial-gradient(circle,
-    rgba(118,91,255,.22) 0%,
-    rgba(118,91,255,.10) 45%,
-    rgba(118,91,255,0) 80%);
+    background: radial-gradient(circle,
+            rgba(118, 91, 255, .22) 0%,
+            rgba(118, 91, 255, .10) 45%,
+            rgba(118, 91, 255, 0) 80%);
 
-    border-radius:50%;
+    border-radius: 50%;
 
-    right:-150px;
-    top:20px;
+    right: -150px;
+    top: 20px;
 
-    z-index:0;
+    z-index: 0;
 }
 
 /* Left Side */
 
-.tag{
+.tag {
 
-    display:inline-block;
+    display: inline-block;
 
-    background:#efeaff;
+    background: #efeaff;
 
-    color:#6d52ff;
+    color: #6d52ff;
 
-    padding:10px 20px;
+    padding: 10px 20px;
 
-    border-radius:25px;
+    border-radius: 25px;
 
-    font-size:15px;
+    font-size: 15px;
 
-    font-weight:600;
+    font-weight: 600;
 }
 
-.hero h2{
+.hero h2 {
 
-    font-size:45px;
+    font-size: 45px;
 
-    font-weight:400;
+    font-weight: 400;
 
-    margin-top:25px;
+    margin-top:15px;
 
-    line-height:1.2;
+    line-height: 1.2;
 
-    color:#111;
+    color: #111;
 }
 
-.hero h2 span{
+.hero h2 span {
 
-    color:#6d52ff;
+    color: #6d52ff;
 }
 
 .hero p{
-
     color:#666;
-
-    margin-top:25px;
-
+    margin-top:18px;
+    margin-bottom:40px;
     line-height:30px;
-
     font-size:17px;
-
     max-width:550px;
 }
-
+           
 /* Buttons */
 
-.buttons{
+.buttons {
 
-    display:flex;
+    display: flex;
 
-    gap:18px;
+    gap: 18px;
 
-    margin-top:35px;
+    margin-top: 35px;
 }
 
-.start-btn{
+.start-btn {
 
-    background:#6d52ff !important;
+    background: #6d52ff !important;
 
-    border:none !important;
+    border: none !important;
 
-    padding:13px 30px;
+    padding: 13px 30px;
 
-    border-radius:12px;
+    border-radius: 12px;
 }
 
-.feature-btn{
+.feature-btn {
 
-    border:1px solid #ddd !important;
+    border: 1px solid #ddd !important;
 
-    padding:13px 28px;
+    padding: 13px 28px;
 
-    border-radius:12px !important;
+    border-radius: 12px !important;
 }
 
 /* Hero Image */
 
-.hero-img{
-
-    width:100%;
-
-    max-width:580px;
-
-    position:relative;
-
-    z-index:2;
+.hero-img {
+    width:145%;
+    max-width:950px;
+    position: relative;
+    z-index: 2;
 }
 
 /* Cards */
 
-.count-card{
+.count-card {
+    border: none !important;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    padding: 20px 10px;
+    min-height: 150px;
 
-    border:none !important;
-
-    border-radius:18px;
-
-    text-align:center;
-
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-
-    /* transition:.3s; */
-
-    padding:10px;
-
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.count-card:hover{
-
-    transform:translateY(-6px);
+.count-card .card-body {
+    padding: 0;
 }
 
-.count-card h3{
-
-    color:#6d52ff;
-    
-
-    font-size:32px;
-
-    font-weight:700;
+.count-card h3 {
+    color: #6d52ff;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
 
-.count-card p{
-
-    margin:0;
-
-    color:#666;
+.count-card p {
+    margin-top: 0 !important;
+    margin-bottom: 0;
+    line-height: 1.4;
+    color: #666;
+    font-size: 16px;
 }
 
 /* Mobile */
 
-@media(max-width:992px){
+@media (max-width: 992px) {
 
-.hero{
+    .hero {
+        text-align: center;
+    }
 
-text-align:center;
+    .buttons {
+        justify-content: center;
+    }
 
-}
+    .hero-img {
+        width: 100%;
+        max-width: 520px;
+        margin-top: 30px;
+    }
 
-.buttons{
-
-justify-content:center;
-
-}
-
-.hero h1{
-
-font-size:45px;
-
-}
-
-.hero-img{
-
-margin-top:50px;
-
-}
-
-h1{
-    font-size: 20px;
-}
+    .count-card {
+        margin-bottom: 15px;
+        min-height: 130px;
+    }
 }

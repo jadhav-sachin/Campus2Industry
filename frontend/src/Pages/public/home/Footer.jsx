@@ -8,7 +8,8 @@ import {
   FaHeadset,
 } from "react-icons/fa";
 import "../../../assets/CSS/Public/Home/Footer.css";
-import logo from "../../../assets/Images/Logo.png";
+import logo from "../../../assets/Images/CommonImages/FinalLogo.png";
+import ig from "../../../assets/images/CommonImages/InstagramLogo.png"
 
 const Footer = () => {
   return (
@@ -30,13 +31,13 @@ const Footer = () => {
               Empowering students, connecting opportunities,
               and building futures.
             </p>
-
+{/* 
             <div className="social-icons mt-3">
-              <span><FaLinkedinIn /></span>
+              <span><img src={ig} alt=""/></span>
               <span><FaTwitter /></span>
               <span><FaInstagram /></span>
               <span><FaEnvelope /></span>
-            </div>
+            </div> */}
 
           </Col>
 
@@ -46,11 +47,11 @@ const Footer = () => {
             <h5>Platform</h5>
 
             <ul>
-              <li>Home</li>
-              <li>About Us</li>
-              <li>Features</li>
-              <li>How It Works</li>
-              <li>Contact Us</li>
+              <li><a href="#Home">Home</a></li>
+              <li><a href="#About">About Us</a></li>
+              <li><a href="#Features">Features</a></li>
+              <li><a href="#HowItWorks">How It Works</a></li>
+              <li><a href="#ContactUs">Contact Us</a></li>
             </ul>
 
           </Col>
@@ -105,7 +106,7 @@ const Footer = () => {
 
           <Col md={6}>
             <div className="copyright">
-              © 2025 Campus2Industry
+              © 2026 Campus2Industry
             </div>
           </Col>
 

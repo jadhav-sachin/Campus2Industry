@@ -1,5 +1,3 @@
-
-import React, { useState } from "react";
 import {
   Container,
   Row,
@@ -9,13 +7,12 @@ import {
   Card,
   InputGroup,
 } from "react-bootstrap";
+import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaEye, FaEyeSlash } from "react-icons/fa";
-import { Link } from "react-router-dom";
-
-// Uncomment and update with your actual path:
-// import loginImage from "../../assets/images/login1.png";
-// import logoImage from "../../assets/images/logo.png";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import logo from "../../assets/images/CommonImages/FinalLogo.png";
 
 import "../../assets/CSS/Public/Login.css";
 
@@ -27,6 +24,7 @@ const Login = () => {
   });
 
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -36,9 +34,38 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Login submitted:", formData);
+
+    try {
+
+      const res = await axios.post("http://localhost:8080/login", {
+        email: formData.email,
+        password: formData.password,
+      });
+
+      localStorage.setItem("email", res.data.user.email);
+      localStorage.setItem("role", res.data.user.role);
+
+      const role = res.data.user.role;
+      if (res.data.user.role === "Student") {
+        navigate("/student/dashboard");
+      }
+      else if (res.data.user.role === "Mentor") {
+        navigate("/mentor/dashboard");
+      }
+      else if (res.data.user.role === "Company") {
+        navigate("/client/dashboard");
+      }
+      else if (res.data.user.role === "Administrator") {
+        navigate("/admin/dashboard");
+      }
+
+    } catch (error) {
+      alert("Invalid Email or Password");
+      console.log(error);
+    }
+
   };
 
   return (
@@ -46,13 +73,21 @@ const Login = () => {
       fluid
       className="login-container d-flex justify-content-center align-items-center min-vh-100 py-4"
     >
-     <Card className="login-card border-0 shadow-lg w-100" style={{ maxWidth: "900px" }}>
+      <Card className="login-card border-0 shadow-lg w-100" style={{ maxWidth: "900px" }}>
         <Row className="g-0 align-items-stretch">
-          
+
           {/* Left Panel - Hero / Branding */}
           <Col lg={6} md={5} className="left-panel text-white d-flex flex-column justify-content-between p-4 p-xl-5">
             <div>
-              <div className="brand-header mb-4">
+              <div className="brand-header">
+                <img
+                  src={logo}
+                  alt="Logo"
+                  style={{
+                    width: "45px",
+                    height: "45px",
+                  }}
+                />
                 <span className="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill">
                   Campus2Industry
                 </span>
@@ -152,9 +187,9 @@ const Login = () => {
 
               <p className="text-center small text-muted mb-4">
                 Don't have an account?{" "}
-               <Link to="/signup" className="text-decoration-none text-primary fw-semibold">
-                Sign Up
-                 </Link>
+                <Link to="/signup" className="text-decoration-none text-primary fw-semibold">
+                  Sign Up
+                </Link>
               </p>
 
               <div className="divider d-flex align-items-center my-3">
@@ -172,13 +207,13 @@ const Login = () => {
                   <span>Continue with Google</span>
                 </Button>
 
-                {/* <Button
+                <Button
                   variant="outline-dark"
                   className="py-2 d-flex align-items-center justify-content-center gap-2 social-btn"
                 >
                   <FaGithub size={20} />
                   <span>Continue with GitHub</span>
-                </Button> */}
+                </Button>
               </div>
             </Form>
           </Col>

@@ -9,6 +9,20 @@
   justify-content: center;
 }
 
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+}
+
 /* Card: Takes up available height and full width */
 .login-card {
   width: 100%;

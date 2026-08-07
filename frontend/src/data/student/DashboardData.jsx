@@ -11,15 +11,19 @@ export const student = {
 export const stats = [
   {
     title: "Applied Projects",
-    value: 12,
+    value: 5,
   },
   {
-    title: "Active Projects",
+    title: "Saved Projects",
+    value: 8,
+  },
+  {
+    title: "Certificates",
     value: 3,
   },
   {
-    title: "Completed Projects",
-    value: 8,
+    title: "Skills",
+    value: 12,
   },
 ];
 

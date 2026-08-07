@@ -2,19 +2,18 @@
 
 .custom-navbar{
     background:#070B2D;
-    padding:15px 0;
+    padding:15px 15px;
     position:sticky;
     top:0;
     z-index:9999;
     width:100%;
     box-shadow:0 3px 15px rgba(0,0,0,.08);
 }
-
 /* ================= Logo ================= */
 
 .logo{
-    width:20px !important;
-    height:20px !important;
+    width:50px !important;
+    height:50px !important;
     object-fit:contain;
     display:block;
 }
@@ -84,8 +83,8 @@
 @media (max-width:991px){
 
     .logo{
-        width:20px;
-        height:20px;
+        width:70px;
+        height:70px;
     }
 
     .nav-links{

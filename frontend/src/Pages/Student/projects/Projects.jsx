@@ -8,7 +8,7 @@ import ProjectCard from "../../project/ProjectCard";
 import ProjectDetailsModal from "../../project/ProjectDetailsModal";
 import { projects } from "../../../data/projectsdata";
 
-import "../../../assets/css/pages/Student/project/Project.css"
+// import "../../../assets/css/pages/Student/project/Project.css"
 
 const StudentProjects = () => {
 

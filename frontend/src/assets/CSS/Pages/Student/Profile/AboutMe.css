@@ -1,77 +1,71 @@
-.about-card,
-.personal-card{
-    border: none;
-    border-radius: 18px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.08);
-    padding: 15px;
+.about-card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+    transition:.3s;
 }
 
-.section-title{
-    font-weight: 700;
-    margin-bottom: 30px;
+.about-card:hover{
+    transform:translateY(-5px);
 }
 
-.about-text{
-    color:#555;
-    line-height:1.8;
+.about-card .card-body{
+    padding:30px;
+}
+
+.section-heading{
+    margin-bottom:20px;
+}
+
+.section-heading h4{
+    font-weight:700;
+    color:#1f2937;
+}
+
+.about-description{
+    color:#6b7280;
+    line-height:1.9;
+    font-size:15px;
     margin-bottom:30px;
 }
 
-.info-box{
+.info-item{
     display:flex;
     align-items:center;
     gap:18px;
-    margin-bottom:30px;
+    padding:18px;
+    background:#f8faff;
+    border-radius:15px;
+    transition:.3s;
+    height:100%;
+}
+
+.info-item:hover{
+    background:#eef2ff;
+    transform:translateY(-5px);
 }
 
 .info-icon{
-    width:55px;
-    height:55px;
-    background:#f2f0ff;
-    color:#5d4fff;
-    padding:15px;
-    border-radius:15px;
-    font-size:24px;
-}
-
-.info-box h6{
-    margin:0;
-    font-weight:600;
-}
-
-.info-box p{
-    margin:5px 0 0;
-    color:#666;
-}
-
-.detail-box{
-    display:flex;
-    align-items:center;
-    gap:18px;
-    padding:20px 0;
-    border-bottom:1px solid #ececec;
-}
-
-.detail-box:last-child{
-    border-bottom:none;
-}
-
-.detail-icon{
-    width:60px;
-    height:60px;
-    background:#f2f0ff;
-    color:#5d4fff;
-    padding:16px;
+    width:50px;
+    height:50px;
+    background:#6D4CFF;
+    color:#fff;
     border-radius:50%;
-    font-size:26px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    font-size:18px;
 }
 
-.detail-box h6{
+.info-item small{
+    color:#9ca3af;
+    display:block;
+    margin-bottom:4px;
+}
+
+.info-item h6{
     margin:0;
     font-weight:600;
-}
-
-.detail-box p{
-    margin:5px 0 0;
-    color:#666;
+    color:#1f2937;
 }
