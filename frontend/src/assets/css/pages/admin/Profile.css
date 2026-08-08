@@ -1,0 +1,67 @@
+General Layout
+.admin-page-container {
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  display: flex;
+}
+
+
+
+
+
+/* Top Header */
+.header-avatar {
+  width: 35px;
+  height: 35px;
+}
+
+/* Main Banner */
+.admin-banner-card {
+  background: linear-gradient(90deg, #1f1b4e 0%, #282766 100%);
+  border-radius: 16px;
+}
+
+.banner-avatar {
+  width: 90px;
+  height: 90px;
+  border: 3px solid #3d3b7a;
+}
+
+.banner-subtext {
+  color: #a5a6f6;
+}
+
+.banner-contact-info {
+  font-size: 0.85rem;
+}
+
+.banner-joined-date {
+  font-size: 0.8rem;
+}
+
+.banner-subcard {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.banner-subcard-title {
+  font-size: 0.7rem;
+}
+
+/* Metric Cards */
+.metric-col {
+  flex: 1 0 18%;
+}
+
+.metric-icon-wrapper {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+
+.metric-change-text {
+  font-size: 0.75rem;
+}
+
+/* Section Common Styles */
+.permission-access-text {
+  font-size: 0.8rem;
+}

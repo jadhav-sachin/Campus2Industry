@@ -1,0 +1,10 @@
+.dashboard{
+    display:flex;
+}
+
+.main-content{
+    width:100%;
+    min-height:100vh;
+    background:#f5f7fb;
+    padding:25px;
+}
