@@ -6,6 +6,7 @@ import ProjectNav from "../../project/ProjectNav";
 import ProjectFilters from "../../project/ProjectFilters";
 import ProjectCard from "../../project/ProjectCard";
 import ProjectDetailsModal from "../../project/ProjectDetailsModal";
+import Footer from "../../public/Footer"
 
 import { projects } from "../../../data/projectsData";
 
@@ -94,60 +95,62 @@ const ClientProjects = () => {
 
     return (
         <>
+            <div>
+                <ProjectNav
+                    tabs={tabs}
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
+                />
 
-            <ProjectNav
-                tabs={tabs}
-                activeTab={activeTab}
-                onTabChange={setActiveTab}
-            />
+                <div className="mt-4" />
 
-            <div className="mt-4" />
+                <ProjectFilters
+                    search={search}
+                    setSearch={setSearch}
+                    skill={skill}
+                    setSkill={setSkill}
+                    duration={duration}
+                    setDuration={setDuration}
+                    sort={sort}
+                    setSort={setSort}
+                />
 
-            <ProjectFilters
-                search={search}
-                setSearch={setSearch}
-                skill={skill}
-                setSkill={setSkill}
-                duration={duration}
-                setDuration={setDuration}
-                sort={sort}
-                setSort={setSort}
-            />
+                <Row className="g-4 mt-2">
 
-            <Row className="g-4 mt-2">
+                    {filteredProjects.map((project) => (
 
-                {filteredProjects.map((project) => (
+                        <Col
+                            xl={4}
+                            lg={6}
+                            md={6}
+                            xs={12}
+                            key={project.id}
+                        >
 
-                    <Col
-                        xl={4}
-                        lg={6}
-                        md={6}
-                        xs={12}
-                        key={project.id}
-                    >
+                            <ProjectCard
+                                project={project}
+                                role="client"
+                                tab={activeTab}
+                                onCardClick={handleCardClick}
+                                onEdit={handleEdit}
+                            />
 
-                        <ProjectCard
-                            project={project}
-                            role="client"
-                            tab={activeTab}
-                            onCardClick={handleCardClick}
-                            onEdit={handleEdit}
-                        />
+                        </Col>
 
-                    </Col>
+                    ))}
 
-                ))}
+                </Row>
 
-            </Row>
-
-            <ProjectDetailsModal
-                show={showModal}
-                onHide={() => setShowModal(false)}
-                project={selectedProject}
-                role="client"
-                onEdit={handleEdit}
-                onViewApplicants={handleViewApplicants}
-            />
+                <ProjectDetailsModal
+                    show={showModal}
+                    onHide={() => setShowModal(false)}
+                    project={selectedProject}
+                    role="client"
+                    onEdit={handleEdit}
+                    onViewApplicants={handleViewApplicants}
+                />
+                <Footer/>
+            </div>
 
         </>
     );

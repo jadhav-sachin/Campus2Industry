@@ -1,0 +1,44 @@
+.dashboard-footer {
+    width: 100%;
+    padding: 18px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #ffffff;
+    border-top: 1px solid #e9edf3;
+
+    color: #64748b;
+    font-size: 13px;
+
+    margin-top: 20px;
+}
+
+.footer-left {
+    font-weight: 500;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.footer-heart {
+    font-size: 11px;
+    color: #ef4444;
+}
+
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .dashboard-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        padding: 15px;
+    }
+}

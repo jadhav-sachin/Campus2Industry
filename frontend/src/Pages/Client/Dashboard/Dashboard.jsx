@@ -1,83 +1,132 @@
-// import React from "react";
-// import "../../../assets/CSS/Pages/Client/Dashboard/Dashboard.css";
-// import WelcomeCard from "./WelcomeCard";
-// import UpcomingDeadlines from "./UpcomingDeadlines";
-// import Stats from "./Stats";
-// import { Row, Col } from "react-bootstrap";
-// import Opportunities from "./Opportunities";
-
-// const Dashboard = () => {
-//     return (
-//         <div className="dashboard">
-//             <div className="dashboard-content">
-//                 <Row className="mt-4">
-//                     <Col lg={8}>
-//                         <WelcomeCard />
-//                     </Col>
-
-//                     <Col lg={4}>
-//                         <UpcomingDeadlines />
-//                     </Col>
-
-//                 </Row>
-
-//                 {/* Stats */}
-//                 <Row className="mt-4">
-//                     <Col lg={12}>
-//                         <Stats />
-//                     </Col>
-//                 </Row>
-
-//                 {/* Opportunities */}
-//                 <Row className="mt-4">
-//                     <Col lg={12}>
-//                         <Opportunities />
-//                     </Col>
-//                 </Row>
-//             </div>
-
-//         </div>
-//     );
-// };
-
-// export default Dashboard;
-
 import React from "react";
+import { Container, Row, Col, Card } from "react-bootstrap";
+
 import "../../../assets/CSS/Pages/Client/Dashboard/Dashboard.css";
+
+import Footer from "../../public/Footer"
 import WelcomeCard from "./WelcomeCard";
-import UpcomingDeadlines from "./UpcomingDeadlines";
 import Stats from "./Stats";
-import { Container, Row, Col } from "react-bootstrap";
+import UpcomingDeadlines from "./UpcomingDeadlines";
 import Opportunities from "./Opportunities";
 
 const Dashboard = () => {
     return (
-        /* Removed the wrapper div that was breaking the flex system layout */
-        <Container fluid className="dashboard-content pt-4 px-4">
-            {/* Top Cards Row */}
-            <Row className="g-4">
-                <Col lg={8} md={12}>
+        <div className="dashboard-content">
+            <Container fluid className="dashboard-container">
+
+                {/* ================= WELCOME BANNER ================= */}
+                <section className="dashboard-section">
                     <WelcomeCard />
-                </Col>
-                <Col lg={4} md={12}>
-                    <UpcomingDeadlines />
-                </Col>
-            </Row>
+                </section>
 
-            {/* Stats Row */}
-            <Row className="mt-2 g-4">
-                <Col xs={12}>
-                    <Stats />
-                </Col>
-            </Row>
 
-            {/* Opportunities Row */}
-            <Row className="mt-2 g-4">
-                <Col xs={12}>
-                    <Opportunities />
-                </Col>
-            </Row>
-        </Container>
+                {/* ================= STATS ================= */}
+                <section className="dashboard-section">
+                    <div className="section-heading">
+                        <div>
+                            <h4>Dashboard Overview</h4>
+                            <p>Track your projects and achievements</p>
+                        </div>
+                    </div>
+
+                    <Row className="g-4">
+                        <Stats />
+                    </Row>
+                </section>
+
+
+                {/* ================= DEADLINES ================= */}
+                <section className="dashboard-section">
+                    <Row className="g-4">
+
+                        <Col lg={7}>
+                            <UpcomingDeadlines />
+                        </Col>
+
+                        <Col lg={5}>
+                            <Card className="quick-card">
+                                <Card.Body>
+
+                                    <div className="section-title">
+                                        <div>
+                                            <h5>Quick Overview</h5>
+                                            <p>Your current progress</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="progress-item">
+                                        <div className="progress-info">
+                                            <span>Project Completion</span>
+                                            <strong>75%</strong>
+                                        </div>
+
+                                        <div className="custom-progress">
+                                            <div
+                                                className="progress-fill"
+                                                style={{ width: "75%" }}
+                                            ></div>
+                                        </div>
+                                    </div>
+
+                                    <div className="progress-item">
+                                        <div className="progress-info">
+                                            <span>Profile Completion</span>
+                                            <strong>90%</strong>
+                                        </div>
+
+                                        <div className="custom-progress">
+                                            <div
+                                                className="progress-fill profile-progress"
+                                                style={{ width: "90%" }}
+                                            ></div>
+                                        </div>
+                                    </div>
+
+                                    <div className="quick-stats">
+
+                                        <div className="quick-stat-box">
+                                            <span>Applications</span>
+                                            <h3>18</h3>
+                                        </div>
+
+                                        <div className="quick-stat-box">
+                                            <span>Shortlisted</span>
+                                            <h3>06</h3>
+                                        </div>
+
+                                    </div>
+
+                                </Card.Body>
+                            </Card>
+                        </Col>
+
+                    </Row>
+                </section>
+
+
+                {/* ================= OPPORTUNITIES ================= */}
+                <section className="dashboard-section">
+
+                    <div className="section-heading">
+                        <div>
+                            <h4>Recommended Opportunities</h4>
+                            <p>Opportunities that match your profile</p>
+                        </div>
+
+                        <button className="view-all-btn">
+                            View All
+                        </button>
+                    </div>
+
+                    <Row className="g-4">
+                        <Opportunities />
+                    </Row>
+
+                </section>
+
+            </Container>
+            <Footer/>
+        </div>
     );
 };
 

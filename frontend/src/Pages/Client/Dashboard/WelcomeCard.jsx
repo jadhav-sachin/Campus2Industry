@@ -1,53 +1,66 @@
 import React from "react";
-import { Card, Row, Col } from "react-bootstrap";
-import { FaUserCircle, FaGraduationCap, FaUniversity, FaMapMarkerAlt } from "react-icons/fa";
+import { Card, Button } from "react-bootstrap";
+import {
+    FaUserCircle,
+    FaArrowRight,
+    FaStar
+} from "react-icons/fa";
+
 import "../../../assets/CSS/Pages/Client/Dashboard/WelcomeCard.css";
 
 const WelcomeCard = () => {
-  return (
-    <Card className="welcome-card border-0">
+    return (
+        <Card className="welcome-card">
 
-        <Row className="align-items-center">
+            <Card.Body>
 
-          <Col lg={2} md={3} className="text-center">
-            <FaUserCircle className="welcome-avatar" />
-          </Col>
+                <div className="welcome-content">
 
-          <Col lg={10} md={9}>
+                    {/* Profile */}
+                    <div className="welcome-profile">
 
-            <p className="welcome-text mb-1">
-              Welcome back,
-            </p>
+                        <div className="welcome-avatar-wrapper">
+                            <FaUserCircle className="welcome-avatar" />
+                        </div>
 
-            <h2 className="user-name">
-              Demo User
-            </h2>
+                        <div className="welcome-info">
 
-            <div className="user-details">
+                            <span className="welcome-label">
+                                Welcome back, 
+                            </span>
 
-              <div>
-                <FaGraduationCap className="detail-icon" />
-                B.Tech CSE
-              </div>
+                            <h1>Demo User</h1>
 
-              <div>
-                <FaUniversity className="detail-icon" />
-                GLA University
-              </div>
+                            <p className="welcome-subtitle">
+                                Keep learning, keep building, and keep growing.
+                            </p>
 
-              <div>
-                <FaMapMarkerAlt className="detail-icon" />
-                Mathura, UP
-              </div>
+                        </div>
 
-            </div>
+                    </div>
 
-          </Col>
 
-        </Row>
+                    {/* Right Side */}
+                    <div className="welcome-actions">
 
-    </Card>
-  );
+                        <div className="student-status">
+                            <FaStar />
+                            <span>Active Student</span>
+                        </div>
+
+                        <Button className="profile-btn">
+                            View Profile
+                            <FaArrowRight />
+                        </Button>
+
+                    </div>
+
+                </div>
+
+            </Card.Body>
+
+        </Card>
+    );
 };
 
 export default WelcomeCard;

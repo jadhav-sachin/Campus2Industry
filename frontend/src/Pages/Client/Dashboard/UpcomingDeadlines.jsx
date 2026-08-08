@@ -1,45 +1,93 @@
 import React from "react";
 import { Card, Button } from "react-bootstrap";
+import {
+    FaArrowRight,
+    FaCalendarAlt
+} from "react-icons/fa";
+
 import "../../../assets/CSS/Pages/Client/Dashboard/UpcomingDeadlines.css";
 
 const UpcomingDeadlines = () => {
-  return (
-    <Card className="deadline-card">
-      <Card.Body>
+    return (
+        <Card className="deadline-card">
 
-        <h4>Upcoming Deadlines</h4>
+            <Card.Body>
 
-        <div className="deadline-item">
-          <h6>Frontend Project</h6>
-          <p>Submission: 28 July 2026</p>
-          <Button variant="primary" size="sm">
-            View
-          </Button>
-        </div>
+                <div className="deadline-header">
 
-        <hr />
+                    <div>
+                        <h5>Upcoming Deadlines</h5>
+                        <p>Stay on top of your submissions</p>
+                    </div>
 
-        <div className="deadline-item">
-          <h6>React Assignment</h6>
-          <p>Submission: 30 July 2026</p>
-          <Button variant="success" size="sm">
-            View
-          </Button>
-        </div>
+                    <FaCalendarAlt className="deadline-header-icon" />
 
-        <hr />
+                </div>
 
-        <div className="deadline-item">
-          <h6>UI Design Task</h6>
-          <p>Submission: 02 August 2026</p>
-          <Button variant="warning" size="sm">
-            View
-          </Button>
-        </div>
 
-      </Card.Body>
-    </Card>
-  );
+                <div className="deadline-item">
+
+                    <div className="deadline-date">
+                        <strong>28</strong>
+                        <span>JUL</span>
+                    </div>
+
+                    <div className="deadline-info">
+                        <h6>Frontend Project</h6>
+                        <p>Project submission</p>
+                    </div>
+
+                    <Button variant="light" size="sm">
+                        View
+                        <FaArrowRight />
+                    </Button>
+
+                </div>
+
+
+                <div className="deadline-item">
+
+                    <div className="deadline-date">
+                        <strong>30</strong>
+                        <span>JUL</span>
+                    </div>
+
+                    <div className="deadline-info">
+                        <h6>React Assignment</h6>
+                        <p>Assignment submission</p>
+                    </div>
+
+                    <Button variant="light" size="sm">
+                        View
+                        <FaArrowRight />
+                    </Button>
+
+                </div>
+
+
+                <div className="deadline-item">
+
+                    <div className="deadline-date">
+                        <strong>02</strong>
+                        <span>AUG</span>
+                    </div>
+
+                    <div className="deadline-info">
+                        <h6>UI Design Task</h6>
+                        <p>Design submission</p>
+                    </div>
+
+                    <Button variant="light" size="sm">
+                        View
+                        <FaArrowRight />
+                    </Button>
+
+                </div>
+
+            </Card.Body>
+
+        </Card>
+    );
 };
 
 export default UpcomingDeadlines;

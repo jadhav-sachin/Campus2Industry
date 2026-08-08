@@ -1,63 +1,125 @@
 import React from "react";
-import { Row, Col, Card } from "react-bootstrap";
+import { Card, Col } from "react-bootstrap";
 import {
-  FaProjectDiagram,
-  FaSpinner,
-  FaCheckCircle,
-  FaCertificate,
+    FaProjectDiagram,
+    FaSpinner,
+    FaCheckCircle,
+    FaCertificate
 } from "react-icons/fa";
 
 import "../../../assets/CSS/Pages/Client/Dashboard/Stats.css";
-const StatsCards = () => {
-  return (
-    <Row className="g-3">
 
-      {/* Total Projects */}
-      <Col lg={3} md={6}>
-        <Card className="stats-card project-card">
-          <Card.Body>
-            <FaProjectDiagram className="stats-icon project" />
-            <h2>24</h2>
-            <p>Total Projects</p>
-          </Card.Body>
-        </Card>
-      </Col>
+const Stats = () => {
+    return (
+        <>
+            {/* Total Projects */}
+            <Col xl={3} md={6}>
+                <Card className="stats-card project-card">
+                    <Card.Body>
 
-      {/* Ongoing */}
-      <Col lg={3} md={6}>
-        <Card className="stats-card ongoing-card">
-          <Card.Body>
-            <FaSpinner className="stats-icon ongoing" />
-            <h2>08</h2>
-            <p>Ongoing</p>
-          </Card.Body>
-        </Card>
-      </Col>
+                        <div className="stats-top">
+                            <div className="stats-icon project">
+                                <FaProjectDiagram />
+                            </div>
 
-      {/* Completed */}
-      <Col lg={3} md={6}>
-        <Card className="stats-card completed-card">
-          <Card.Body>
-            <FaCheckCircle className="stats-icon completed" />
-            <h2>16</h2>
-            <p>Completed</p>
-          </Card.Body>
-        </Card>
-      </Col>
+                            <span className="stats-label">
+                                Total
+                            </span>
+                        </div>
 
-      {/* Certificates */}
-      <Col lg={3} md={6}>
-       <Card className="stats-card certificate-card">
-          <Card.Body>
-            <FaCertificate className="stats-icon certificate" />
-            <h2>12</h2>
-            <p>Certificates</p>
-          </Card.Body>
-        </Card>
-      </Col>
+                        <h2>24</h2>
+                        <p>Total Projects</p>
 
-    </Row>
-  );
+                        <span className="stats-bottom">
+                            +4 this month
+                        </span>
+
+                    </Card.Body>
+                </Card>
+            </Col>
+
+
+            {/* Ongoing */}
+            <Col xl={3} md={6}>
+                <Card className="stats-card ongoing-card">
+                    <Card.Body>
+
+                        <div className="stats-top">
+                            <div className="stats-icon ongoing">
+                                <FaSpinner />
+                            </div>
+
+                            <span className="stats-label">
+                                Active
+                            </span>
+                        </div>
+
+                        <h2>08</h2>
+                        <p>Ongoing Projects</p>
+
+                        <span className="stats-bottom">
+                            Currently working
+                        </span>
+
+                    </Card.Body>
+                </Card>
+            </Col>
+
+
+            {/* Completed */}
+            <Col xl={3} md={6}>
+                <Card className="stats-card completed-card">
+                    <Card.Body>
+
+                        <div className="stats-top">
+                            <div className="stats-icon completed">
+                                <FaCheckCircle />
+                            </div>
+
+                            <span className="stats-label">
+                                Done
+                            </span>
+                        </div>
+
+                        <h2>16</h2>
+                        <p>Completed</p>
+
+                        <span className="stats-bottom">
+                            Great progress
+                        </span>
+
+                    </Card.Body>
+                </Card>
+            </Col>
+
+
+            {/* Certificates */}
+            <Col xl={3} md={6}>
+                <Card className="stats-card certificate-card">
+                    <Card.Body>
+
+                        <div className="stats-top">
+                            <div className="stats-icon certificate">
+                                <FaCertificate />
+                            </div>
+
+                            <span className="stats-label">
+                                Earned
+                            </span>
+                        </div>
+
+                        <h2>12</h2>
+                        <p>Certificates</p>
+
+                        <span className="stats-bottom">
+                            +2 this month
+                        </span>
+
+                    </Card.Body>
+                </Card>
+            </Col>
+        </>
+    );
 };
 
-export default StatsCards;
+export default Stats;

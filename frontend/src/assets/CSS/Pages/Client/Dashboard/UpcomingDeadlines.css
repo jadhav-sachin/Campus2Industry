@@ -1,32 +1,105 @@
-.deadline-card{
-    border-radius:20px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-    border:none;
+.deadline-card,
+.quick-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    height: 100%;
 }
 
-.deadline-card h4{
-    margin-bottom:20px;
-    font-weight:600;
+.deadline-card .card-body,
+.quick-card .card-body {
+    padding: 24px;
 }
 
-.deadline-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.deadline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
-.deadline-item h6{
-    margin:0;
-    font-weight:600;
+.deadline-header h5 {
+    margin: 0;
+    font-weight: 700;
+    color: #1e293b;
 }
 
-.deadline-item p{
-    margin:3px 0 0;
-    color:gray;
-    font-size:14px;
+.deadline-header p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
 }
 
-.deadline-card{
-    border-radius:20px;
-    min-height:175px;
+.deadline-header-icon {
+    font-size: 24px;
+    color: #6366f1;
+}
+
+.deadline-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.deadline-item:last-child {
+    border-bottom: none;
+}
+
+.deadline-date {
+    width: 48px;
+    height: 52px;
+    border-radius: 12px;
+    background: #eef2ff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.deadline-date strong {
+    font-size: 17px;
+    color: #4f46e5;
+    line-height: 1;
+}
+
+.deadline-date span {
+    font-size: 10px;
+    color: #6366f1;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.deadline-info {
+    flex: 1;
+}
+
+.deadline-info h6 {
+    margin: 0;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deadline-info p {
+    margin: 4px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.deadline-item button {
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6366f1;
+    font-weight: 600;
+}
+
+.deadline-item button:hover {
+    background: #eef2ff;
+    color: #4f46e5;
 }

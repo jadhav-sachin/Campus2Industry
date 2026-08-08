@@ -1,54 +1,65 @@
-import { Row, Col, Card, Button } from "react-bootstrap";
-import { BsArrowRight } from "react-icons/bs";
+import { Card, Button } from "react-bootstrap";
+import { BsArrowRight, BsStarFill } from "react-icons/bs";
 
 import "../../../assets/css/pages/Student/dashboard/WelcomeBanner.css";
 
 const WelcomeBanner = ({ student }) => {
     return (
-        <Card className="welcome-banner border-0">
+        <Card className="welcome-banner">
+
             <Card.Body>
-                <Row className="align-items-center">
 
-                    {/* Avatar */}
-                    <Col xs={12} md="auto" className="text-center">
-                        <img
-                            src={student.avatar}
-                            alt={student.name}
-                            className="student-avatar"
-                        />
-                    </Col>
+                <div className="welcome-banner-inner">
 
-                    {/* Welcome Text */}
-                    <Col className="welcome-content">
+                    {/* LEFT SIDE */}
+                    <div className="welcome-left">
 
-                        <span className="welcome-text">
-                            👋 Welcome Back
-                        </span>
+                        <div className="student-avatar-wrapper">
+                            <img
+                                src={student.avatar}
+                                alt={student.name}
+                                className="student-avatar"
+                            />
+                        </div>
 
-                        <h2 className="student-name">
-                            {student.name}
-                        </h2>
+                        <div className="welcome-info">
 
-                        <p className="welcome-subtitle">
-                            Ready to continue your learning journey today?
-                        </p>
+                            <span className="welcome-text">
+                                👋 Welcome Back
+                            </span>
 
-                    </Col>
+                            <h2 className="student-name">
+                                {student.name}
+                            </h2>
 
-                    {/* Button */}
-                    <Col
-                        xs={12}
-                        lg="auto"
-                        className="text-center mt-3 mt-lg-0"
-                    >
+                            <p className="welcome-subtitle">
+                                Ready to continue your learning journey today?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {/* RIGHT SIDE */}
+                    <div className="welcome-right">
+
+                        <div className="student-status">
+                            <BsStarFill />
+                            <span>Active Student</span>
+                        </div>
+
                         <Button className="profile-btn">
                             View Profile
-                            <BsArrowRight className="ms-2" />
+                            <BsArrowRight />
                         </Button>
-                    </Col>
 
-                </Row>
+                    </div>
+
+                </div>
+
             </Card.Body>
+
         </Card>
     );
 };

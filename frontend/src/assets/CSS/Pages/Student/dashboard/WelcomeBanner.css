@@ -1,136 +1,328 @@
-/* ==============================
+/* =========================================
    WELCOME BANNER
-============================== */
+========================================= */
 
 .welcome-banner {
+    border: none !important;
+    border-radius: 18px !important;
+
     background: linear-gradient(
-        135deg,
-        #6d4cff,
-        #8065ff
+        110deg,
+        #eef2ff 0%,
+        #e5e9ff 55%,
+        #f3f1ff 100%
     );
 
-    border-radius: 16px !important;
-
-    color: white;
+    box-shadow: 0 5px 18px rgba(31, 41, 55, 0.07);
 
     overflow: hidden;
 
-    box-shadow: 0 8px 20px rgba(109, 76, 255, 0.18);
+    position: relative;
+
+    min-height: 155px;
 }
 
 
-/* ==============================
-   AVATAR
-============================== */
+/* Subtle decoration */
 
-.student-avatar {
-    width: 82px;
-    height: 82px;
+.welcome-banner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
 
     border-radius: 50%;
 
-    object-fit: cover;
+    background: rgba(99, 102, 241, 0.05);
 
-    border: 3px solid rgba(255, 255, 255, 0.35);
+    right: -70px;
+    top: -95px;
+}
+
+.welcome-banner::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    background: rgba(124, 58, 237, 0.04);
+
+    right: 220px;
+    bottom: -70px;
 }
 
 
-/* ==============================
-   TEXT
-============================== */
+/* =========================================
+   BODY
+========================================= */
 
-.welcome-content {
-    padding-left: 15px;
+.welcome-banner .card-body {
+    padding: 22px 28px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.welcome-banner-inner {
+    min-height: 110px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.welcome-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.student-avatar-wrapper {
+    width: 76px;
+    height: 76px;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.10);
+}
+
+.student-avatar {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.welcome-info {
+    min-width: 0;
 }
 
 .welcome-text {
     display: block;
 
-    color: #e9e5ff;
+    color: #6366f1;
 
-    font-size: 14px;
-
-    font-weight: 500;
-
-    margin-bottom: 3px;
-}
-
-.student-name {
-    font-size: 28px;
-
-    font-weight: 700;
-
-    margin: 0 0 5px;
-
-    color: #ffffff;
-}
-
-.welcome-subtitle {
-    color: #f2f0ff;
-
-    margin: 0;
-
-    font-size: 14px;
-}
-
-
-/* ==============================
-   PROFILE BUTTON
-============================== */
-
-.profile-btn {
-    background: #ffffff !important;
-
-    color: #5a31ff !important;
-
-    border: none !important;
-
-    border-radius: 10px !important;
-
-    padding: 10px 18px;
-
-    font-size: 14px;
+    font-size: 13px;
 
     font-weight: 600;
 
-    box-shadow: none;
+    margin-bottom: 2px;
+}
 
-    transition: 0.2s;
+.student-name {
+    margin: 0;
+
+    color: #1e293b;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.welcome-right {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.student-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 11px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border-radius: 20px;
+
+    color: #16a34a;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.student-status svg {
+    color: #f59e0b;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   PROFILE BUTTON
+========================================= */
+
+.profile-btn {
+    border: none !important;
+
+    border-radius: 9px !important;
+
+    background: #6366f1 !important;
+
+    color: #ffffff !important;
+
+    padding: 9px 15px !important;
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
 }
 
 .profile-btn:hover {
-    background: #f5f3ff !important;
+    background: #4f46e5 !important;
 
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 
-/* ==============================
-   RESPONSIVE
-============================== */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 768px) {
 
-    .welcome-banner {
-        text-align: center;
+    .welcome-banner .card-body {
+        padding: 20px;
     }
 
-    .student-avatar {
-        width: 75px;
-        height: 75px;
+    .welcome-banner-inner {
+        min-height: auto;
 
-        margin-bottom: 10px;
-    }
-
-    .welcome-content {
-        padding-left: 0;
+        align-items: flex-start;
     }
 
     .student-name {
-        font-size: 24px;
+        font-size: 22px;
+    }
+
+    .welcome-subtitle {
+        font-size: 12px;
+    }
+
+    .student-avatar-wrapper {
+        width: 68px;
+        height: 68px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .welcome-banner-inner {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 18px;
+    }
+
+    .welcome-left {
+        align-items: flex-start;
+    }
+
+    .welcome-right {
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+    .student-status {
+        align-self: flex-start;
     }
 
     .profile-btn {
         width: 100%;
+
+        justify-content: center;
     }
 }

@@ -1,47 +1,278 @@
-.welcome-card{
-    background:linear-gradient(135deg,#eef2ff,#dce8ff);
-    border-radius:20px;
-    margin-bottom:25px;
-    padding:15px;
+.welcome-card {
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #eef2ff 0%,
+        #e0e7ff 50%,
+        #f5f3ff 100%
+    );
+
+    box-shadow: 0 6px 18px rgba(31, 41, 55, 0.07);
+
+    overflow: hidden;
+    position: relative;
+
+    min-height: 175px;
 }
 
-.welcome-avatar{
-    font-size:90px;
-    color:#212529;
+
+/* Decorative circles */
+
+.welcome-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    border-radius: 50%;
+
+    background: rgba(99, 102, 241, 0.07);
+
+    right: -60px;
+    top: -65px;
 }
 
-.welcome-text{
-    color:#6c757d;
-    font-size:18px;
+.welcome-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background: rgba(124, 58, 237, 0.05);
+
+    right: 160px;
+    bottom: -75px;
 }
 
-.user-name{
-    font-weight:700;
-    margin-bottom:18px;
+
+/* Card Body */
+
+.welcome-card .card-body {
+    padding: 24px 30px;
+
+    position: relative;
+    z-index: 2;
 }
 
-.user-details{
-    display:flex;
-    gap:35px;
-    flex-wrap:wrap;
-    color:#555;
-    font-size:15px;
+
+/* Main Content */
+
+.welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 25px;
 }
 
-.user-details div{
-    display:flex;
-    align-items:center;
-    gap:8px;
+
+/* Profile */
+
+.welcome-profile {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
 }
 
-.detail-icon{
-    color:#6c63ff;
+
+/* Avatar */
+
+.welcome-avatar-wrapper {
+    width: 78px;
+    height: 78px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.1);
+
+    flex-shrink: 0;
 }
 
-.welcome-card{
-    border-radius:20px;
-    padding:15px;
-    min-height:175px;
-    display:flex;
-    align-items:center;
+.welcome-avatar {
+    font-size: 60px;
+    color: #6366f1;
+}
+
+
+/* Text */
+
+.welcome-label {
+    color: #6366f1;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.welcome-info h1 {
+    margin: 4px 0;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: #1e293b;
+}
+
+.welcome-subtitle {
+    color: #64748b;
+
+    margin: 3px 0 0;
+
+    font-size: 14px;
+}
+
+
+/* Right Side */
+
+.welcome-actions {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 12px;
+}
+
+
+/* Active Student */
+
+.student-status {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    padding: 6px 11px;
+
+    border-radius: 25px;
+
+    color: #16a34a;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.student-status svg {
+    color: #f59e0b;
+    font-size: 12px;
+}
+
+
+/* Profile Button */
+
+.profile-btn {
+    border: none !important;
+
+    border-radius: 9px !important;
+
+    padding: 9px 15px !important;
+
+    background: #6366f1 !important;
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.profile-btn:hover {
+    background: #4f46e5 !important;
+
+    transform: translateY(-2px);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .welcome-card {
+        min-height: auto;
+    }
+
+    .welcome-card .card-body {
+        padding: 22px 20px;
+    }
+
+    .welcome-content {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .welcome-actions {
+        width: 100%;
+
+        flex-direction: row;
+
+        align-items: center;
+
+        justify-content: space-between;
+    }
+
+    .welcome-info h1 {
+        font-size: 23px;
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .welcome-profile {
+        align-items: flex-start;
+    }
+
+    .welcome-avatar-wrapper {
+        width: 65px;
+        height: 65px;
+    }
+
+    .welcome-avatar {
+        font-size: 50px;
+    }
+
+    .welcome-info h1 {
+        font-size: 21px;
+    }
+
+    .welcome-subtitle {
+        font-size: 13px;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .profile-btn {
+        width: 100%;
+
+        justify-content: center;
+    }
 }

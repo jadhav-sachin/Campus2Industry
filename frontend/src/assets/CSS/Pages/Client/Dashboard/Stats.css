@@ -1,43 +1,99 @@
 .stats-card {
-  text-align: center;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: none;
+    border-radius: 20px;
+    min-height: 185px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    transition: 0.25s ease;
+    overflow: hidden;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.1);
+}
+
+.stats-card .card-body {
+    padding: 22px;
+}
+
+.stats-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .stats-icon {
-  font-size: 40px;
-  margin-bottom: 15px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+.stats-icon.project {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+.stats-icon.ongoing {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.stats-icon.completed {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.stats-icon.certificate {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.stats-label {
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #64748b;
 }
 
 .stats-card h2 {
-  font-weight: bold;
+    margin: 18px 0 3px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1e293b;
 }
 
 .stats-card p {
-  color: gray;
-  margin-bottom: 0;
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
 }
 
-.project-card{
-    background:#EEF2FF;
+.stats-bottom {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #64748b;
 }
 
-.ongoing-card{
-    background:#E8FFF3;
+.project-card {
+    background: #eef2ff;
 }
 
-.completed-card{
-    background:#F4EEFF;
+.ongoing-card {
+    background: #ecfdf5;
 }
 
-.certificate-card{
-    background:#FFF7E6;
+.completed-card {
+    background: #f5f3ff;
 }
 
-.stats-card{
-    border:none;
-    border-radius:18px;
-    padding:15px;
-    height:160px;
+.certificate-card {
+    background: #fffbeb;
 }

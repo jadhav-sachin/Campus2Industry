@@ -1,29 +1,96 @@
-.opportunity-card{
-    border:none;
-    border-radius:20px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.08);
-    transition:0.3s;
+.opportunity-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    transition: 0.25s ease;
+    height: 100%;
 }
 
-.opportunity-card:hover{
-    transform:translateY(-5px);
+.opportunity-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
 }
 
-.opportunity-card h5{
-    font-weight:600;
+.opportunity-card .card-body {
+    padding: 22px;
 }
 
-.opportunity-card p{
-    color:gray;
+.opportunity-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 14px;
 }
 
-.opportunity-details{
-    display:flex;
-    justify-content:space-between;
-    margin:20px 0;
-    color:#555;
+.frontend-tag {
+    background: #e0e7ff;
+    color: #4f46e5;
 }
 
-.opportunity-card button{
-    width:100%;
+.design-tag {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.backend-tag {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.mobile-tag {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.opportunity-card h5 {
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.company-name {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.opportunity-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.opportunity-details span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.opportunity-details svg {
+    color: #6366f1;
+}
+
+.apply-btn {
+    width: 100%;
+    border: none !important;
+    background: #6366f1 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.apply-btn:hover {
+    background: #4f46e5 !important;
 }

@@ -1,0 +1,171 @@
+/* ==========================
+   Navbar
+========================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 65px;
+
+    padding: 0;
+
+    z-index: 1050;
+
+    color: white;
+
+    background: linear-gradient(
+        180deg,
+        #05050A 0%,
+        #111235 48%,
+        #312E80 100%
+    );
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+
+/* ==========================
+   Container
+========================== */
+
+.navbar-container{
+    height:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 20px;
+}
+
+
+/* ==========================
+   Left
+========================== */
+
+.navbar-left{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    height:100%;
+}
+
+
+/* ==========================
+   Menu Button
+========================== */
+
+.menu-btn{
+
+    width:40px;
+    height:40px;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    cursor:pointer;
+
+    border-radius:50%;
+
+    transition:.25s;
+}
+
+.menu-btn:hover{
+
+    background:rgba(255,255,255,.12);
+
+}
+
+
+/* ==========================
+   Logo
+========================== */
+
+.brand-logo{
+
+    height:36px;
+    width:auto;
+
+    display:block;
+    object-fit:contain;
+}
+
+
+/* ==========================
+   Right
+========================== */
+
+.navbar-right{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    height:100%;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.user-name{
+
+    margin:0;
+
+    font-size:16px;
+    font-weight:500;
+
+    line-height:1;
+}
+
+
+/* ==========================
+   Responsive
+========================== */
+
+@media (max-width:360px){
+
+    .navbar-container{
+        padding:0 12px;
+    }
+
+    .brand-logo{
+        height:30px;
+    }
+
+    .user-name{
+        display:none;
+    }
+
+}
+
+
+@media (max-width:576px){
+
+    .menu-btn{
+
+        width:36px;
+        height:36px;
+
+    }
+
+    .brand-logo{
+
+        height:28px;
+
+    }
+
+}
