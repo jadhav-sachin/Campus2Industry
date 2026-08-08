@@ -1,423 +1,646 @@
-/* ===============================
+/* =========================================
    PAGE
-=================================*/
-.mentor-page-container{
-    min-height:100vh;
-    background:#eef3f9;
-    padding-bottom:40px;
+========================================= */
+
+.mentor-page-container {
+    min-height: 100vh;
+    background-color: #f4f6f9;
+    padding: 25px 0 40px;
 }
 
-/* ===============================
-   CARDS
-=================================*/
-
-.card{
-    border:none !important;
-    border-radius:22px !important;
-    overflow:hidden;
-    transition:.35s;
-    box-shadow:
-    0 8px 25px rgba(15,23,42,.06);
-}
-
-.card:hover{
-    transform:translateY(-6px);
-    box-shadow:
-    0 18px 40px rgba(15,23,42,.12);
+.mentor-container {
+    max-width: 1450px;
 }
 
 
-/* ===============================
-   HERO BANNER
-=================================*/
+/* =========================================
+   COMMON CARD
+========================================= */
 
-.mentor-banner-card{
-
-background:
-linear-gradient(130deg,#1d4ed8,#2563eb,#4338ca);
-
-color:white;
-border-radius:26px !important;
-overflow:hidden;
-position:relative;
-}
-
-.mentor-banner-card::before{
-
-content:"";
-
-position:absolute;
-
-width:350px;
-height:350px;
-
-background:rgba(255,255,255,.08);
-
-border-radius:50%;
-
-right:-100px;
-
-top:-120px;
-
-}
-
-.mentor-banner-card::after{
-
-content:"";
-
-position:absolute;
-
-width:220px;
-height:220px;
-
-background:rgba(255,255,255,.05);
-
-left:-60px;
-bottom:-80px;
-
-border-radius:50%;
-
+.mentor-page-container .card {
+    border: none;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
 
-/* ===============================
-PROFILE IMAGE
-================================*/
+/* =========================================
+   PROFILE BANNER
+========================================= */
 
-.mentor-avatar-lg{
+.mentor-banner-card {
+    background: linear-gradient(
+        135deg,
+        #11102b 0%,
+        #211c55 55%,
+        #3b328e 100%
+    ) !important;
 
-width:130px;
-height:130px;
-
-background:white !important;
-
-border:5px solid rgba(255,255,255,.25);
-
-box-shadow:
-
-0 12px 30px rgba(0,0,0,.25);
-
+    color: #ffffff;
+    border-radius: 16px !important;
+    overflow: hidden;
 }
 
-.mentor-avatar-lg svg{
-
-color:#2563eb !important;
-
+.mentor-name {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
 }
 
+.mentor-designation {
+    color: #d9d7f5;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
 
-/* ===============================
-TOP BADGE
-================================*/
-
-.top-rated-badge{
-
-background:#FFD54F !important;
-
-color:#000;
-
-font-weight:700;
-
-font-size:.75rem;
-
-border-radius:30px;
-
+.mentor-bio {
+    color: #d2d0e8;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 650px;
 }
 
 
-/* ===============================
-SKILLS
-================================*/
+/* =========================================
+   PROFILE AVATAR
+========================================= */
 
-.skill-tag-pill{
+.mentor-avatar-lg {
+    width: 105px;
+    height: 105px;
 
-background:rgba(255,255,255,.18);
+    margin: auto;
 
-backdrop-filter:blur(12px);
+    border-radius: 50%;
 
-padding:8px 16px;
+    background-color: #ffffff;
 
-border-radius:40px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
 
-font-size:.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-font-weight:600;
-
-color:white;
-
-transition:.3s;
-
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
-.skill-tag-pill:hover{
-
-background:white;
-
-color:#2563eb;
-
-cursor:pointer;
-
+.mentor-avatar-lg svg {
+    width: 50px;
+    height: 50px;
+    color: #5a31ff;
 }
 
 
-/* ===============================
-BUTTON
-================================*/
+/* =========================================
+   TOP RATED
+========================================= */
 
-.btn-light{
+.top-rated-badge {
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
 
-border-radius:14px;
+    border-radius: 20px;
 
-font-weight:600;
+    padding: 6px 11px;
 
-padding:10px 22px;
-
-transition:.3s;
-
-}
-
-.btn-light:hover{
-
-transform:translateY(-2px);
-
+    font-size: 11px;
+    font-weight: 600;
 }
 
 
-/* ===============================
-RATING BOX
-================================*/
+/* =========================================
+   SKILLS
+========================================= */
 
-.rating-box{
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
 
-background:rgba(255,255,255,.18);
+.skill-tag-pill {
+    background-color: rgba(255, 255, 255, 0.12);
 
-backdrop-filter:blur(18px);
+    color: #ffffff;
 
-border-radius:20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
 
-border:1px solid rgba(255,255,255,.25);
+    padding: 5px 12px;
 
+    border-radius: 20px;
+
+    font-size: 12px;
 }
 
 
-/* ===============================
-STAT CARDS
-================================*/
+/* =========================================
+   RATING
+========================================= */
 
-.stat-card-icon{
+.rating-box {
+    background-color: rgba(255, 255, 255, 0.09);
 
-width:60px;
-height:60px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
 
-font-size:24px;
+    border-radius: 12px;
 
-border-radius:18px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-margin:auto;
-
-margin-bottom:15px;
-
+    padding: 15px;
 }
 
-.card h5{
+.rating-stars {
+    color: #fbbf24;
 
-font-size:1.5rem;
+    font-size: 17px;
 
-font-weight:700;
-
+    display: flex;
+    justify-content: center;
+    gap: 3px;
 }
 
+.rating-box h3 {
+    color: #ffffff;
 
-/* ===============================
-ABOUT CARD
-================================*/
+    font-size: 28px;
 
-.text-xs{
+    font-weight: 700;
 
-font-size:.82rem;
+    margin: 5px 0 0;
+}
 
-line-height:1.8;
+.rating-box p {
+    color: #d2d0e8;
 
+    font-size: 12px;
+
+    margin: 0;
 }
 
 
-/* ===============================
-EXPERTISE
-================================*/
+/* =========================================
+   EDIT BUTTON
+========================================= */
 
-.expertise-item{
+.edit-profile-btn {
+    background-color: #ffffff !important;
 
-background:#f8fafc;
+    color: #29235f !important;
 
-padding:14px 18px;
+    border: none !important;
 
-border-radius:15px;
+    font-size: 14px;
 
-transition:.35s;
+    font-weight: 600;
 
+    padding: 10px;
 }
 
-.expertise-item:hover{
-
-background:#2563eb;
-
-transform:translateX(6px);
-
-}
-
-.expertise-item:hover span{
-
-color:white !important;
-
-}
-
-.color-dot{
-
-width:14px;
-
-height:14px;
-
-border-radius:50%;
-
+.edit-profile-btn:hover {
+    background-color: #f1efff !important;
 }
 
 
-/* ===============================
-PROJECTS
-================================*/
+/* =========================================
+   STAT CARDS
+========================================= */
 
-.project-card-image{
-
-height:150px;
-
-background:
-
-linear-gradient(140deg,#3b82f6,#2563eb,#4f46e5);
-
+.mentor-stat-card {
+    text-align: left;
 }
 
-.tech-badge{
-
-background:#e0e7ff;
-
-color:#1e40af;
-
-padding:5px 12px;
-
-border-radius:30px;
-
-font-size:.72rem;
-
-font-weight:600;
-
+.mentor-stat-card .card-body {
+    padding: 20px;
 }
 
+.stat-card-icon {
+    width: 42px;
+    height: 42px;
 
-/* ===============================
-REVIEWS
-================================*/
+    border-radius: 10px;
 
-.review-avatar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-width:55px;
+    font-size: 18px;
 
-height:55px;
-
-font-size:18px;
-
-font-weight:bold;
-
-border-radius:50%;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
+    margin-bottom: 12px;
 }
 
-.review-avatar{
-
-box-shadow:0 6px 18px rgba(0,0,0,.15);
-
+.stat-card-icon.purple {
+    background-color: #ede9fe;
+    color: #6d28d9;
 }
 
-
-/* ===============================
-LINKS
-================================*/
-
-a{
-
-text-decoration:none;
-
-font-weight:600;
-
+.stat-card-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
 }
 
-a:hover{
+.stat-card-icon.green {
+    background-color: #d1fae5;
+    color: #047857;
+}
 
-color:#2563eb !important;
+.stat-card-icon.yellow {
+    background-color: #fef3c7;
+    color: #b45309;
+}
 
+.mentor-stat-card h5 {
+    font-size: 25px;
+    font-weight: 700;
+
+    margin-bottom: 3px;
+
+    color: #1f2937;
+}
+
+.mentor-stat-card p {
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin: 0;
 }
 
 
-/* ===============================
-FORM MODAL
-================================*/
+/* =========================================
+   CONTENT CARDS
+========================================= */
 
-.modal-content{
-
-border-radius:22px;
-
-border:none;
-
+.mentor-content-card {
+    height: 100%;
 }
 
-.form-control{
-
-border-radius:12px;
-
-padding:12px;
-
-}
-
-.form-control:focus{
-
-border-color:#2563eb;
-
-box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
-
+.mentor-content-card .card-body {
+    padding: 22px;
 }
 
 
-/* ===============================
-SCROLLBAR
-================================*/
+/* =========================================
+   SECTION TITLE
+========================================= */
 
-::-webkit-scrollbar{
+.section-title {
+    color: #1f2937;
 
-width:8px;
+    font-size: 18px;
 
+    font-weight: 700;
+
+    margin-bottom: 18px;
 }
 
-::-webkit-scrollbar-thumb{
+.sub-title {
+    color: #374151;
 
-background:#cbd5e1;
+    font-size: 14px;
 
-border-radius:30px;
+    font-weight: 600;
 
+    margin-top: 25px;
+
+    margin-bottom: 12px;
 }
 
-::-webkit-scrollbar-thumb:hover{
+.about-text {
+    color: #64748b;
 
-background:#94a3b8;
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   EXPERTISE
+========================================= */
+
+.expertise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.expertise-item {
+    background-color: #f8fafc;
+
+    border: 1px solid #eef2f7;
+
+    border-radius: 9px;
+
+    padding: 11px 13px;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 13px;
+
+    color: #475569;
+}
+
+.color-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    margin-right: 10px;
+
+    flex-shrink: 0;
+}
+
+.color-dot.purple {
+    background-color: #8b5cf6;
+}
+
+.color-dot.blue {
+    background-color: #3b82f6;
+}
+
+.color-dot.green {
+    background-color: #10b981;
+}
+
+.color-dot.yellow {
+    background-color: #f59e0b;
+}
+
+
+/* =========================================
+   AVAILABILITY
+========================================= */
+
+.availability-item {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.availability-item:last-child {
+    border-bottom: none;
+}
+
+.availability-item strong {
+    color: #334155;
+
+    font-size: 14px;
+}
+
+.availability-item p {
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin: 4px 0 0;
+}
+
+.available-badge {
+    background-color: #d1fae5;
+
+    color: #047857;
+
+    padding: 5px 10px;
+
+    border-radius: 15px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.unavailable-badge {
+    background-color: #f1f5f9;
+
+    color: #64748b;
+
+    padding: 5px 10px;
+
+    border-radius: 15px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.section-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+}
+
+.view-all-btn {
+    color: #5a31ff !important;
+
+    font-size: 13px;
+
+    text-decoration: none !important;
+
+    padding: 0;
+}
+
+.review-count {
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.project-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.project-item:last-child {
+    border-bottom: none;
+}
+
+.project-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    background-color: #ede9fe;
+
+    color: #6d28d9;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.project-item h6 {
+    color: #334155;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+.project-item p {
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+.project-status {
+    background-color: #d1fae5;
+
+    color: #047857;
+
+    padding: 5px 9px;
+
+    border-radius: 12px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.project-status.active {
+    background-color: #dbeafe;
+
+    color: #2563eb;
+}
+
+
+/* =========================================
+   REVIEWS
+========================================= */
+
+.review-item {
+    display: flex;
+
+    gap: 12px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background-color: #ede9fe;
+
+    color: #6d28d9;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.review-name {
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.review-stars {
+    color: #f59e0b;
+
+    font-size: 12px;
+
+    margin: 3px 0;
+}
+
+.review-item p {
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .mentor-page-container {
+        padding: 15px 0 30px;
+    }
+
+    .mentor-name {
+        font-size: 24px;
+    }
+
+    .mentor-avatar-lg {
+        width: 90px;
+        height: 90px;
+    }
+
+    .mentor-avatar-lg svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .rating-box {
+        margin-top: 15px;
+    }
+
+    .edit-profile-btn {
+        margin-bottom: 5px;
+    }
 
 }

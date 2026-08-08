@@ -1,0 +1,129 @@
+/* =================================
+   QUICK ACTIONS CARD
+================================= */
+
+.quick-actions-card {
+    width: 100%;
+
+    border: none !important;
+
+    border-radius: 14px !important;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+
+/* =================================
+   CARD BODY
+================================= */
+
+.quick-actions-card .card-body {
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =================================
+   HEADING
+================================= */
+
+.quick-actions-card h5 {
+    color: #1f2937;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    margin: 0 0 3px;
+}
+
+
+.quick-actions-subtitle {
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    margin: 0 0 16px;
+}
+
+
+/* =================================
+   ACTION LIST
+================================= */
+
+.quick-actions-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* =================================
+   ACTION BUTTON
+================================= */
+
+.quick-action-btn {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 10px;
+
+    background: #f8fafc !important;
+
+    color: #475569 !important;
+
+    border: 1px solid #eef2f7 !important;
+
+    border-radius: 9px !important;
+
+    padding: 12px 14px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+
+.quick-action-btn svg {
+    color: #6d4cff;
+
+    font-size: 17px;
+
+    flex-shrink: 0;
+}
+
+
+.quick-action-btn:hover {
+    background: #f1efff !important;
+
+    border-color: #ddd6fe !important;
+
+    color: #5a31ff !important;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .quick-actions-card .card-body {
+        padding: 18px;
+    }
+
+}

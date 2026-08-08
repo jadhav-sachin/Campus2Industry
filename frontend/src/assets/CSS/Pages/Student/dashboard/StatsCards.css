@@ -1,65 +1,89 @@
-.stats-card{
-    border:none;
-    border-radius:20px;
-    height:170px;
-    background:#ffffff;
-    transition:.3s;
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
+.stats-card {
+    border: none !important;
+    border-radius: 14px !important;
+
+    height: 155px;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+
+    transition: 0.2s;
 }
 
-.stats-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 35px rgba(109,76,255,.18);
+.stats-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
 }
 
-.stats-card .card-body{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    height:100%;
+.stats-card .card-body {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    height: 100%;
 }
 
-.stats-icon{
-    width:62px;
-    height:62px;
-    border-radius:18px;
-    background:#EFEAFF;
-    color:#6D4CFF;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:28px;
-    margin-bottom:15px;
+.stats-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+
+    background: #ede9fe;
+
+    color: #6d4cff;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 22px;
+
+    margin-bottom: 9px;
 }
 
-.stats-card h2{
-    font-size:34px;
-    font-weight:700;
-    color:#222;
-    margin-bottom:5px;
+.stats-card h2 {
+    font-size: 27px;
+
+    font-weight: 700;
+
+    color: #1f2937;
+
+    margin: 0 0 2px;
 }
 
-.stats-card p{
-    margin:0;
-    color:#777;
-    font-size:15px;
-    font-weight:500;
+.stats-card p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 500;
 }
 
-@media(max-width:768px){
+@media (max-width: 768px) {
 
-.stats-card{
-    height:155px;
-}
+    .stats-card {
+        height: 145px;
+    }
 
-.stats-icon{
-    width:56px;
-    height:56px;
-    font-size:24px;
-}
+    .stats-icon {
+        width: 44px;
+        height: 44px;
 
-.stats-card h2{
-    font-size:28px;
-}
+        font-size: 20px;
+    }
+
+    .stats-card h2 {
+        font-size: 24px;
+    }
 }

@@ -1,116 +1,174 @@
-/* Layout Background */
 .dashboard-page-container {
-  background-color: #f4f6f9;
-  min-height: 100vh;
-  display: flex;
+    background-color: #f4f6f9;
+    min-height: 100vh;
 }
 
 
+/* Welcome Banner */
 
-/* Header Banner */
 .welcome-banner-card {
-  background: linear-gradient(90deg, #e0e7ff 0%, #ede9fe 100%);
-  border-radius: 16px;
+    background: linear-gradient(
+        90deg,
+        #e0e7ff,
+        #ede9fe
+    );
+    border-radius: 16px;
 }
 
 .avatar-circle-lg {
-  width: 75px;
-  height: 75px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background-color: #202124;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Stat Cards Colors */
-.stat-card-purple {
-  background-color: #ede9fe;
+
+/* Statistics */
+
+.stat-card {
+    border-radius: 12px;
 }
 
-.stat-card-blue {
-  background-color: #dbeafe;
-}
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
 
-.stat-card-green {
-  background-color: #d1fae5;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.stat-card-yellow {
-  background-color: #fef3c7;
-}
-
-.stat-icon-wrapper {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
 .icon-purple {
-  background-color: #ddd6fe;
-  color: #6d28d9;
+    background-color: #ddd6fe;
+    color: #6d28d9;
 }
 
 .icon-blue {
-  background-color: #bfdbfe;
-  color: #1d4ed8;
+    background-color: #bfdbfe;
+    color: #2563eb;
 }
 
 .icon-green {
-  background-color: #a7f3d0;
-  color: #047857;
+    background-color: #a7f3d0;
+    color: #047857;
 }
 
 .icon-yellow {
-  background-color: #fde68a;
-  color: #b45309;
+    background-color: #fde68a;
+    color: #b45309;
 }
 
-/* Project Cards */
-.company-logo-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+/* Sessions */
+
+.session-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eeeeee;
 }
 
-.tech-tag {
-  background-color: #eff6ff;
-  color: #3b82f6;
-  font-size: 0.7rem;
-  padding: 3px 10px;
-  border-radius: 12px;
-  font-weight: 500;
+.session-item:last-child {
+    border-bottom: none;
 }
 
-.continue-btn {
-  border-color: #3b82f6;
-  color: #3b82f6;
-  border-radius: 8px;
-  font-weight: 500;
+.session-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background-color: #dbeafe;
+    color: #2563eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.continue-btn:hover {
-  background-color: #3b82f6;
-  color: #ffffff;
+
+/* Requests */
+
+.request-item {
+    display: flex;
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eeeeee;
 }
 
-/* Activity Items */
-.activity-icon-bg {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: #eff6ff;
-  color: #3b82f6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.request-item:last-child {
+    border-bottom: none;
 }
 
-.text-xs {
-  font-size: 0.75rem;
+.request-avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background-color: #ede9fe;
+    color: #6d28d9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 600;
+}
+
+
+/* Progress */
+
+.progress-item {
+    margin-bottom: 22px;
+}
+
+.progress {
+    height: 7px;
+    border-radius: 10px;
+}
+
+
+/* Activities */
+
+.activity-item {
+    display: flex;
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 50%;
+
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
 }

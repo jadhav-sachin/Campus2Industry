@@ -1,0 +1,125 @@
+/* =================================
+   MAIN DASHBOARD
+================================= */
+
+.student-dashboard {
+    min-height: 100vh;
+
+    background-color: #f4f6f9;
+
+    padding: 22px 0 40px;
+}
+
+
+/* =================================
+   CONTAINER
+================================= */
+
+.dashboard-container {
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.stats-section {
+    width: 100%;
+    margin-bottom: 22px;
+
+    /* IMPORTANT */
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome-section {
+    margin-bottom: 22px;
+}
+
+
+/* =================================
+   STATS SECTION
+================================= */
+
+.stats-section {
+    margin-bottom: 22px;
+}
+
+
+/* =================================
+   BOTTOM ROW
+================================= */
+
+.dashboard-bottom-row {
+    align-items: stretch;
+
+    margin-left: -7px;
+    margin-right: -7px;
+}
+
+
+/* =================================
+   BOTTOM COLUMNS
+================================= */
+
+.dashboard-column {
+    padding-left: 7px;
+    padding-right: 7px;
+
+    display: flex;
+}
+
+
+/*
+   Makes Quick Actions and
+   Recent Activities exactly
+   the same height.
+*/
+
+.dashboard-column > .card {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+
+    .dashboard-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .dashboard-column {
+        margin-bottom: 16px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .student-dashboard {
+        padding-top: 15px;
+    }
+
+    .dashboard-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .welcome-section {
+        margin-bottom: 16px;
+    }
+
+    .stats-section {
+        margin-bottom: 16px;
+    }
+
+}
