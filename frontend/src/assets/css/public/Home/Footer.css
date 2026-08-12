@@ -5,22 +5,45 @@
     border-top:3px solid #6D4CFF;
 }
 
-/* Logo */
-
-.footer-logo{
-    width:180px;
+/* Brand Column & Logo Styling (Centered on top) */
+.footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers items horizontally within the column */
 }
 
-.footer-text{
+.footer-logo-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Centers logo horizontally */
+    margin-bottom: 15px;
+}
+
+.footer-logo-img{
+    width: 50% !important;
+    max-width: 100% !important;
+    height: 50px !important;
+    /* float: none !important; */
+   margin-left: 100px !important;
+    display: block !important;
+}
+
+/* Description Text Block (Left-aligned under centered logo) */
+.footer-text-block {
+    width: 100%;
+    max-width: 320px;
+    text-align: left !important;
+}
+
+.footer-text-block p {
     color:#b6b8d1;
     line-height:28px;
     font-size:15px;
-    margin-top:10px;
-    max-width:320px;
+    margin-bottom: 12px;
+    text-align: left !important;
 }
 
 /* Headings */
-
 .footer h5{
     font-size:18px;
     font-weight:700;
@@ -40,7 +63,6 @@
 }
 
 /* Links */
-
 .footer ul{
     list-style:none;
     padding:0;
@@ -61,7 +83,6 @@
 }
 
 /* Social */
-
 .social-icons{
     display:flex;
     gap:14px;
@@ -69,7 +90,7 @@
 }
 
 .social-icons span{
-   width:22px;
+    width:22px;
     height:22px;
     object-fit:contain;
     display:block;
@@ -91,7 +112,6 @@
 }
 
 /* Divider */
-
 .footer-line{
     border:none;
     height:1px;
@@ -100,7 +120,6 @@
 }
 
 /* Bottom */
-
 .copyright{
     color:#c5c8e6;
     font-size:15px;
@@ -133,37 +152,34 @@
 }
 
 /* Responsive */
-
 @media(max-width:992px){
+  .footer {
+      text-align: center;
+  }
 
-.footer{
-    text-align:center;
-}
+  .footer-brand-col {
+      align-items: center;
+  }
 
-.footer-logo{
-    margin:auto;
-    display:block;
-}
+  .footer-text-block {
+      text-align: center !important; /* Centers text block nicely on mobile screens */
+  }
 
-.footer-text{
-    margin:auto;
-}
+  .footer-text-block p {
+      text-align: center !important;
+  }
 
-.social-icons{
-    justify-content:center;
-}
+  .social-icons {
+      justify-content: center;
+  }
 
-.footer h5::after{
-    left:50%;
-    transform:translateX(-50%);
-}
+  .footer h5::after {
+      left: 50%;
+      transform: translateX(-50%);
+  }
 
-.copyright{
-    text-align:center;
-    margin-bottom:18px;
-}
-
-.support-btn{
-    width:100%;
-}
+  .copyright {
+      text-align: center;
+      margin-bottom: 18px;
+  }
 }

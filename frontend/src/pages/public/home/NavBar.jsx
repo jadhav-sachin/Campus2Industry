@@ -14,7 +14,7 @@ const NavBar = () => {
       className="custom-navbar"
       sticky="top"
     >
-      <Container>
+      <Container fluid>
 
         <Navbar.Brand href="#Home">
           <img

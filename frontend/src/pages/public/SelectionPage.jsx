@@ -1,31 +1,33 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+
 import {
     Container,
     Row,
     Col,
     Card,
     Button,
-    Navbar,
+    Navbar
 } from "react-bootstrap";
 
 import {
     FaUserGraduate,
     FaChalkboardTeacher,
     FaBuilding,
-    FaUserShield,
-    FaCheckCircle,
+    FaCheckCircle
 } from "react-icons/fa";
 
 import logo from "../../assets/images/CommonImages/FinalLogo.png";
 import "../../assets/css/SelectionPage.css";
 
 const SelectionPage = () => {
+
     const navigate = useNavigate();
 
     const updateRole = async (role, profile) => {
         try {
+
             const token = localStorage.getItem("token");
 
             await axios.put(
@@ -33,35 +35,48 @@ const SelectionPage = () => {
                 { role },
                 {
                     headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
+                        Authorization: `Bearer ${token}`
+                    }
                 }
             );
 
             localStorage.setItem("role", role);
 
             navigate(profile);
+
         } catch (error) {
+
             console.log(error);
             alert("Failed to update role");
+
         }
     };
 
     return (
         <>
 
-            {/* Navbar */}
+            {/* ================= NAVBAR ================= */}
 
-            <section id="Selection">
-                <Navbar className="topbar">
-                    <Container>
-                        <Navbar.Brand>
-                            <img src={logo} alt="Logo" className="logo" />
-                        </Navbar.Brand>
-                    </Container>
-                </Navbar>
+            <Navbar className="topbar">
+                <Container className="justify-content-center">
 
-                {/* Progress Steps */}
+                    <Navbar.Brand>
+                        <img
+                            src={logo}
+                            alt="Campus2Industry"
+                            className="logo"
+                        />
+                    </Navbar.Brand>
+
+                </Container>
+            </Navbar>
+
+
+            {/* ================= MAIN CONTENT ================= */}
+
+            <Container className="my-5 pt-5">
+
+                {/* ================= STEPPER ================= */}
 
                 <div className="stepper">
 
@@ -86,232 +101,273 @@ const SelectionPage = () => {
 
                 </div>
 
-                {/* Main Section */}
 
-                <Container className="py-5">
+                {/* ================= HEADING ================= */}
 
-                    <div className="text-center mb-5">
+                <div className="text-center mb-5">
 
-                        <h6 className="welcome">
-                            WELCOME TO CAMPUS2INDUSTRY
-                        </h6>
+                    <h6 className="welcome">
+                        WELCOME TO CAMPUS2INDUSTRY
+                    </h6>
 
-                        <h1 className="mainHeading">
-                            Choose Your Role
-                        </h1>
+                    <h1 className="mainHeading">
+                        Choose Your Role
+                    </h1>
 
-                        <div className="headingLine"></div>
+                    <div className="headingLine"></div>
 
-                        <p className="subText">
-                            Select the role that best describes you.
-                            <br />
-                            We'll personalize your experience accordingly.
-                        </p>
+                    <p className="subText">
+                        Select the role that best describes you.
+                        <br />
+                        We'll personalize your experience accordingly.
+                    </p>
 
-                    </div>
+                </div>
 
-                    <Row className="g-4">
 
-                        {/* Student */}
+                {/* ================= ROLE CARDS ================= */}
 
-                        <Col lg={3} md={6}>
+                <Row className="g-4">
 
-                            <Card className="roleCard">
 
-                                <Card.Body>
+                    {/* ================= STUDENT ================= */}
 
-                                    <div
-                                        className="iconBox"
-                                        style={{ background: "#5B4BFF" }}
-                                    >
-                                        <FaUserGraduate />
-                                    </div>
+                    <Col lg={4} md={6}>
 
-                                    <h4 className="text-center mt-3">
-                                        Student
-                                    </h4>
+                        <Card className="roleCard">
 
-                                    <ul className="list">
+                            <Card.Body>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Find Projects
-                                        </li>
+                                <div
+                                    className="iconBox"
+                                    style={{ background: "#5B4BFF" }}
+                                >
+                                    <FaUserGraduate />
+                                </div>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Learn Skills
-                                        </li>
+                                <h4 className="text-center">
+                                    Student
+                                </h4>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Connect Mentors
-                                        </li>
+                                <ul className="list">
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Get Internship
-                                        </li>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Find Projects
+                                    </li>
 
-                                    </ul>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Learn Skills
+                                    </li>
 
-                                    <Button
-                                        className="w-100 mt-3"
-                                        style={{
-                                            background: "#5B4BFF",
-                                            border: "none",
-                                        }}
-                                        onClick={() => updateRole("student", "/student/profile")}
-                                    >
-                                        Continue
-                                    </Button>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Connect Mentors
+                                    </li>
 
-                                </Card.Body>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Get Internship
+                                    </li>
 
-                            </Card>
+                                </ul>
 
-                        </Col>
+                                <Button
+                                    className="mt-3"
+                                    style={{
+                                        background: "#5B4BFF",
+                                        border: "none"
+                                    }}
+                                    onClick={() =>
+                                        updateRole(
+                                            "student",
+                                            "/student/profile"
+                                        )
+                                    }
+                                >
+                                    Continue
+                                </Button>
 
-                        {/* Mentor */}
+                            </Card.Body>
 
-                        <Col lg={3} md={6}>
+                        </Card>
 
-                            <Card className="roleCard">
+                    </Col>
 
-                                <Card.Body>
 
-                                    <div
-                                        className="iconBox"
-                                        style={{ background: "#30C67C" }}
-                                    >
-                                        <FaChalkboardTeacher />
-                                    </div>
+                    {/* ================= MENTOR ================= */}
 
-                                    <h4 className="text-center mt-3">
-                                        Mentor
-                                    </h4>
+                    <Col lg={4} md={6}>
 
-                                    <ul className="list">
+                        <Card className="roleCard">
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Guide Students
-                                        </li>
+                            <Card.Body>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Review Projects
-                                        </li>
+                                <div
+                                    className="iconBox"
+                                    style={{ background: "#30C67C" }}
+                                >
+                                    <FaChalkboardTeacher />
+                                </div>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Share Knowledge
-                                        </li>
+                                <h4 className="text-center">
+                                    Mentor
+                                </h4>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Build Community
-                                        </li>
+                                <ul className="list">
 
-                                    </ul>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Guide Students
+                                    </li>
 
-                                    <Button
-                                        className="w-100 mt-3"
-                                        style={{
-                                            background: "#30C67C",
-                                            border: "none",
-                                        }}
-                                        onClick={() => updateRole("mentor", "/mentor/profile")}
-                                    >
-                                        Continue
-                                    </Button>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Review Projects
+                                    </li>
 
-                                </Card.Body>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Share Knowledge
+                                    </li>
 
-                            </Card>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Build Community
+                                    </li>
 
-                        </Col>
+                                </ul>
 
-                        {/* Company */}
+                                <Button
+                                    className="mt-3"
+                                    style={{
+                                        background: "#30C67C",
+                                        border: "none"
+                                    }}
+                                    onClick={() =>
+                                        updateRole(
+                                            "mentor",
+                                            "/mentor/profile"
+                                        )
+                                    }
+                                >
+                                    Continue
+                                </Button>
 
-                        <Col lg={3} md={6}>
+                            </Card.Body>
 
-                            <Card className="roleCard">
+                        </Card>
 
-                                <Card.Body>
+                    </Col>
 
-                                    <div
-                                        className="iconBox"
-                                        style={{ background: "#7B5CFF" }}
-                                    >
-                                        <FaBuilding />
-                                    </div>
 
-                                    <h4 className="text-center mt-3">
-                                        Company
-                                    </h4>
+                    {/* ================= COMPANY ================= */}
 
-                                    <ul className="list">
+                    <Col lg={4} md={6}>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Hire Students
-                                        </li>
+                        <Card className="roleCard">
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Post Projects
-                                        </li>
+                            <Card.Body>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Track Applicants
-                                        </li>
+                                <div
+                                    className="iconBox"
+                                    style={{ background: "#7B5CFF" }}
+                                >
+                                    <FaBuilding />
+                                </div>
 
-                                        <li>
-                                            <FaCheckCircle className="tick" />
-                                            Connect Colleges
-                                        </li>
+                                <h4 className="text-center">
+                                    Client 
+                                </h4>
 
-                                    </ul>
+                                <ul className="list">
 
-                                    <Button
-                                        className="w-100 mt-3"
-                                        style={{
-                                            background: "#7B5CFF",
-                                            border: "none",
-                                        }}
-                                        onClick={() => updateRole("client", "/client/profile")}
-                                    >
-                                        Continue
-                                    </Button>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Hire Students
+                                    </li>
 
-                                </Card.Body>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Post Projects
+                                    </li>
 
-                            </Card>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Track Applicants
+                                    </li>
 
-                        </Col>
-                    </Row>
+                                    <li>
+                                        <FaCheckCircle className="tick" />
+                                        Connect Colleges
+                                    </li>
 
-                </Container>
-            </section>
+                                </ul>
 
-            <footer className="footer mt-5">
+                                <Button
+                                    className="mt-3"
+                                    style={{
+                                        background: "#7B5CFF",
+                                        border: "none"
+                                    }}
+                                    onClick={() =>
+                                        updateRole(
+                                            "client",
+                                            "/client/profile"
+                                        )
+                                    }
+                                >
+                                    Continue
+                                </Button>
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+                </Row>
+
+            </Container>
+
+
+            {/* ================= FOOTER ================= */}
+
+            <footer className="footer">
 
                 <Container>
 
                     <Row className="align-items-center">
 
-                        <Col md={6} className="text-md-start text-center">
-                            <p className="mb-0">
-                                © 2026 <span>Campus2Industry</span>. All Rights Reserved.
+                        <Col
+                            md={6}
+                            className="text-md-start text-center"
+                        >
+                            <p>
+                                © 2026{" "}
+                                <span>
+                                    Campus2Industry
+                                </span>
+                                . All Rights Reserved.
                             </p>
                         </Col>
 
-                        <Col md={6} className="text-md-end text-center mt-3 mt-md-0">
-                            <a href="#">Privacy Policy</a>
-                            <span className="mx-3">|</span>
-                            <a href="#">Terms & Conditions</a>
+                        <Col
+                            md={6}
+                            className="text-md-end text-center mt-3 mt-md-0"
+                        >
+                            <a href="#">
+                                Privacy Policy
+                            </a>
+
+                            <span className="mx-3">
+                                |
+                            </span>
+
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
                         </Col>
 
                     </Row>

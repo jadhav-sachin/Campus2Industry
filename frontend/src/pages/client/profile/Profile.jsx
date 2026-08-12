@@ -1,604 +1,1106 @@
-// import React from 'react';
-// import { Container, Row, Col, Card, Nav, Badge, Button } from 'react-bootstrap';
-
-// import {
-//   BsSpeedometer2,
-//   BsFolderCheck,
-//   BsPeople,
-//   BsBarChart,
-//   BsBell,
-//   BsGear,
-//   BsQuestionCircle,
-//   BsCheckCircle,
-//   BsPencil,
-//   BsEnvelope,
-//   BsTelephone,
-//   BsPerson
-// } from 'react-icons/bs';
-// import '../../../assets/css/pages/admin/Profile.css';
-
-// const AdminProfile = () => {
-//   return (
-//      <div className="admin-page-container">
-   
-
-//       {/* Main Content Area */}
-//       <div className="flex-grow-1">
-//         {/* Top Header */}
-//         <div className="bg-white px-4 py-3 d-flex justify-content-between align-items-center border-bottom">
-//           <h5 className="m-0 d-lg-none fw-bold">Campus2Industry</h5>
-//           <div className="ms-auto d-flex align-items-center gap-2">
-//             <div className="header-avatar rounded-circle bg-dark text-white d-flex align-items-center justify-content-center">
-//               <BsPerson />
-//             </div>
-//             <span className="fw-medium text-dark small">Sachin Jadhav</span>
-//           </div>
-//         </div>
-
-//         <Container fluid className="p-4">
-//           {/* Admin Header Banner */}
-//           <Card className="admin-banner-card border-0 mb-4 text-white shadow-sm">
-//             <Card.Body className="p-4">
-//               <Row className="align-items-center">
-//                 <Col md={12} lg={6} className="d-flex align-items-center mb-3 mb-lg-0">
-//                   <div className="banner-avatar rounded-circle bg-secondary d-flex align-items-center justify-content-center me-3 flex-shrink-0">
-//                     <BsPerson size={50} className="text-light" />
-//                   </div>
-//                   <div>
-//                     <h3 className="fw-bold mb-1">Admin User</h3>
-//                     <p className="banner-subtext mb-1 small">
-//                       Super Administrator
-//                     </p>
-//                     <div className="banner-contact-info d-flex flex-wrap gap-3 text-white-50">
-//                       <span>
-//                         <BsEnvelope className="me-1" /> admin@campus2industry.com
-//                       </span>
-//                       <span>
-//                         <BsTelephone className="me-1" /> +91 98765 43210
-//                       </span>
-//                     </div>
-//                     <div className="banner-joined-date text-white-50 mt-1">
-//                       Joined on 15 Jan 2024
-//                     </div>
-//                   </div>
-//                 </Col>
-
-//                 {/* Sub-cards inside Banner */}
-//                 <Col md={12} lg={6}>
-//                   <Row className="g-2">
-//                     <Col xs={6} sm={3}>
-//                       <div className="banner-subcard p-2 rounded text-center">
-//                         <small className="banner-subcard-title d-block text-white-50">
-//                           Role
-//                         </small>
-//                         <span className="fw-semibold small">Super Admin</span>
-//                       </div>
-//                     </Col>
-//                     <Col xs={6} sm={3}>
-//                       <div className="banner-subcard p-2 rounded text-center">
-//                         <small className="banner-subcard-title d-block text-white-50">
-//                           Department
-//                         </small>
-//                         <span className="fw-semibold small">Platform Ops</span>
-//                       </div>
-//                     </Col>
-//                     <Col xs={6} sm={3}>
-//                       <div className="banner-subcard p-2 rounded text-center">
-//                         <small className="banner-subcard-title d-block text-white-50">
-//                           Access Level
-//                         </small>
-//                         <span className="fw-semibold small">Full Access</span>
-//                       </div>
-//                     </Col>
-//                     <Col xs={6} sm={3}>
-//                       <div className="banner-subcard p-2 rounded text-center">
-//                         <small className="banner-subcard-title d-block text-white-50">
-//                           Last Login
-//                         </small>
-//                         <span className="fw-semibold small">Today, 10:30 AM</span>
-//                       </div>
-//                     </Col>
-//                   </Row>
-//                 </Col>
-//               </Row>
-//             </Card.Body>
-//           </Card>
-
-//           {/* Metric Cards Row */}
-//           <Row className="g-3 mb-4">
-//             {[
-//               { title: 'Total Users', value: '12,842', change: '↑ 12.5% this month' },
-//               { title: 'Projects Posted', value: '1,245', change: '↑ 8.3% this month' },
-//               { title: 'Total Students', value: '8,976', change: '↑ 15.7% this month' },
-//               { title: 'Active Mentors', value: '352', change: '↑ 5.1% this month' },
-//               { title: 'Active Clients', value: '428', change: '↑ 10.2% this month' }
-//             ].map((metric, idx) => (
-//               <Col key={idx} xs={12} sm={6} md={4} lg={2.4} className="metric-col">
-//                 <Card className="border-0 shadow-sm h-100">
-//                   <Card.Body className="p-3">
-//                     <div className="d-flex align-items-center mb-2">
-//                       <div className="metric-icon-wrapper rounded p-2 me-2">
-//                         <BsPeople size={16} />
-//                       </div>
-//                       <span className="text-muted small fw-medium">{metric.title}</span>
-//                     </div>
-//                     <h4 className="fw-bold mb-1">{metric.value}</h4>
-//                     <span className="metric-change-text text-success small">
-//                       {metric.change}
-//                     </span>
-//                   </Card.Body>
-//                 </Card>
-//               </Col>
-//             ))}
-//           </Row>
-
-//           {/* Details Section */}
-//           <Row className="g-3 mb-4">
-//             {/* About Me */}
-//             <Col lg={4} md={6}>
-//               <Card className="border-0 shadow-sm h-100">
-//                 <Card.Body className="p-4">
-//                   <div className="d-flex justify-content-between align-items-center mb-3">
-//                     <h6 className="fw-bold mb-0">About Me</h6>
-//                     <Button variant="link" className="p-0 text-primary small text-decoration-none">
-//                       <BsPencil className="me-1" /> Edit
-//                     </Button>
-//                   </div>
-//                   <p className="text-muted small mb-4">
-//                     Super Administrator overseeing the Campus2Industry platform. Responsible for
-//                     managing users, projects, mentors, clients and ensuring smooth platform operations.
-//                   </p>
-//                   <div className="d-flex flex-column gap-2 small">
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Admin ID:</span>
-//                       <span className="fw-semibold">ADM-2024-001</span>
-//                     </div>
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Role:</span>
-//                       <span className="fw-semibold">Super Administrator</span>
-//                     </div>
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Department:</span>
-//                       <span className="fw-semibold">Platform Operations</span>
-//                     </div>
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Email:</span>
-//                       <span className="fw-semibold">admin@campus2industry.com</span>
-//                     </div>
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Phone:</span>
-//                       <span className="fw-semibold">+91 98765 43210</span>
-//                     </div>
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Location:</span>
-//                       <span className="fw-semibold">Pune, Maharashtra, India</span>
-//                     </div>
-//                     <div className="d-flex justify-content-between">
-//                       <span className="text-muted">Time Zone:</span>
-//                       <span className="fw-semibold">IST (UTC +5:30)</span>
-//                     </div>
-//                   </div>
-//                 </Card.Body>
-//               </Card>
-//             </Col>
-
-//             {/* Admin Permissions */}
-//             <Col lg={4} md={6}>
-//               <Card className="border-0 shadow-sm h-100">
-//                 <Card.Body className="p-4">
-//                   <h6 className="fw-bold mb-3">Admin Permissions</h6>
-//                   <div className="d-flex flex-column gap-3 small">
-//                     {[
-//                       'User Management',
-//                       'Project Management',
-//                       'Mentor Management',
-//                       'Client Management',
-//                       'Content Management',
-//                       'Reports & Analytics',
-//                       'Platform Settings',
-//                       'Audit Logs'
-//                     ].map((item, idx) => (
-//                       <div key={idx} className="d-flex justify-content-between align-items-center">
-//                         <span className="d-flex align-items-center gap-2">
-//                           <BsCheckCircle className="text-success" size={14} />
-//                           {item}
-//                         </span>
-//                         <span className="permission-access-text text-muted">
-//                           Full Access
-//                         </span>
-//                       </div>
-//                     ))}
-//                   </div>
-//                 </Card.Body>
-//               </Card>
-//             </Col>
-
-//             {/* Security & Account Summary */}
-//             <Col lg={4} md={12}>
-//               <div className="d-flex flex-column gap-3 h-100">
-//                 {/* Security & Login */}
-//                 <Card className="border-0 shadow-sm">
-//                   <Card.Body className="p-4">
-//                     <div className="d-flex justify-content-between align-items-center mb-3">
-//                       <h6 className="fw-bold mb-0">Security & Login</h6>
-//                       <Button variant="link" className="p-0 text-primary small text-decoration-none">
-//                         <BsPencil className="me-1" /> Edit
-//                       </Button>
-//                     </div>
-//                     <div className="d-flex flex-column gap-2 small">
-//                       <div className="d-flex justify-content-between align-items-center">
-//                         <span className="text-muted">Password:</span>
-//                         <span>••••••••</span>
-//                       </div>
-//                       <div className="d-flex justify-content-between align-items-center">
-//                         <span className="text-muted">Two-Factor Auth:</span>
-//                         <Badge bg="success" className="bg-opacity-10 text-success fw-normal px-2">
-//                           Enabled
-//                         </Badge>
-//                       </div>
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Last Login:</span>
-//                         <span>Today, 10:30 AM</span>
-//                       </div>
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Login IP:</span>
-//                         <span>103.21.244.XX</span>
-//                       </div>
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Active Sessions:</span>
-//                         <span>2 Devices</span>
-//                       </div>
-//                     </div>
-//                     <Button variant="outline-secondary" size="sm" className="w-100 mt-3 text-dark border-light-subtle">
-//                       View Login History
-//                     </Button>
-//                   </Card.Body>
-//                 </Card>
-
-//                 {/* Account Summary */}
-//                 <Card className="border-0 shadow-sm flex-grow-1">
-//                   <Card.Body className="p-4">
-//                     <h6 className="fw-bold mb-3">Account Summary</h6>
-//                     <div className="d-flex flex-column gap-2 small">
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Member Since:</span>
-//                         <span>15 Jan 2024</span>
-//                       </div>
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Account Type:</span>
-//                         <span>Super Administrator</span>
-//                       </div>
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Access Level:</span>
-//                         <span>Full Access</span>
-//                       </div>
-//                       <div className="d-flex justify-content-between align-items-center">
-//                         <span className="text-muted">Status:</span>
-//                         <Badge bg="success" className="px-2 fw-normal">
-//                           Active
-//                         </Badge>
-//                       </div>
-//                       <div className="d-flex justify-content-between">
-//                         <span className="text-muted">Department:</span>
-//                         <span>Platform Operations</span>
-//                       </div>
-//                     </div>
-//                   </Card.Body>
-//                 </Card>
-//               </div>
-//             </Col>
-//           </Row>
-
-//           {/* Personal Information Bottom Section */}
-//           <Card className="border-0 shadow-sm">
-//             <Card.Body className="p-4">
-//               <div className="d-flex justify-content-between align-items-center mb-4">
-//                 <h6 className="fw-bold mb-0">Personal Information</h6>
-//                 <Button variant="outline-primary" size="sm" className="d-flex align-items-center gap-1">
-//                   <BsPencil size={12} /> Edit Information
-//                 </Button>
-//               </div>
-
-//               <Row className="g-3 small">
-//                 <Col md={6} lg={3}>
-//                   <div className="mb-3">
-//                     <span className="text-muted d-block mb-1">Full Name</span>
-//                     <strong className="text-dark">Admin User</strong>
-//                   </div>
-//                   <div className="mb-3">
-//                     <span className="text-muted d-block mb-1">Email</span>
-//                     <strong className="text-dark">admin@campus2industry.com</strong>
-//                   </div>
-//                   <div>
-//                     <span className="text-muted d-block mb-1">Phone Number</span>
-//                     <strong className="text-dark">+91 98765 43210</strong>
-//                   </div>
-//                 </Col>
-
-//                 <Col md={6} lg={3}>
-//                   <div className="mb-3">
-//                     <span className="text-muted d-block mb-1">Department</span>
-//                     <strong className="text-dark">Platform Management</strong>
-//                   </div>
-//                   <div>
-//                     <span className="text-muted d-block mb-1">Location</span>
-//                     <strong className="text-dark">Nashik, Maharashtra, India</strong>
-//                   </div>
-//                 </Col>
-
-//                 <Col md={6} lg={3}>
-//                   <div className="mb-3">
-//                     <span className="text-muted d-block mb-1">Role</span>
-//                     <strong className="text-dark">Super Administrator</strong>
-//                   </div>
-//                   <div className="mb-3">
-//                     <span className="text-muted d-block mb-1">Employee ID</span>
-//                     <strong className="text-dark">ADM-0001</strong>
-//                   </div>
-//                   <div>
-//                     <span className="text-muted d-block mb-1">Joining Date</span>
-//                     <strong className="text-dark">01 Jan 2026</strong>
-//                   </div>
-//                 </Col>
-
-//                 <Col md={6} lg={3}>
-//                   <div className="mb-3">
-//                     <span className="text-muted d-block mb-1">Last Login</span>
-//                     <strong className="text-dark">21 Jun 2026, 10:35 AM</strong>
-//                   </div>
-//                   <div>
-//                     <span className="text-muted d-block mb-1">Account Status</span>
-//                     <Badge bg="success" className="px-3 py-1">
-//                       Active
-//                     </Badge>
-//                   </div>
-//                 </Col>
-//               </Row>
-//             </Card.Body>
-//           </Card>
-//         </Container>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default AdminProfile;
-import React from 'react';
-import { Container, Row, Col, Card, Badge } from 'react-bootstrap';
-import { 
-  BsPerson, 
-  BsGeoAlt, 
-  BsGlobe, 
-  BsLink45Deg, 
-  BsCheckCircleFill,
-  BsBuilding,
-  BsPeople,
-  BsCalendar3,
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import {
+  Container,
+  Row,
+  Col,
+  Card,
+  Spinner,
+  Alert,
+  Button,
+  Modal,
+  Form,
+} from "react-bootstrap";
+import {
+  BsGeoAlt,
+  BsGlobe,
   BsEnvelope,
-  BsFileBarGraph,
-  BsLaptop,
-  BsBriefcase,
-  BsPersonCheck
-} from 'react-icons/bs';
-import '../../../assets/css/pages/Client/Profile.css';
+  BsTelephone,
+  BsPencil,
+  BsFolder,
+  BsPlayCircle,
+  BsCheckCircle,
+  BsLinkedin,
+  BsFacebook,
+  BsTwitter,
+  BsInstagram,
+} from "react-icons/bs";
+import axios from "axios";
+import "../../../assets/css/pages/Client/Profile.css";
 
 const Profile = () => {
-  // Mock Data
-  const stats = [
-    { title: 'Projects Posted', count: '24', icon: <BsFileBarGraph />, bg: 'bg-soft-blue', color: 'text-primary' },
-    { title: 'Active Projects', count: '12', icon: <BsLaptop />, bg: 'bg-soft-green', color: 'text-success' },
-    { title: 'Applications Received', count: '1,842', icon: <BsBriefcase />, bg: 'bg-soft-purple', color: 'text-purple' },
-    { title: 'Students Hired', count: '36', icon: <BsPersonCheck />, bg: 'bg-soft-orange', color: 'text-orange' }
-  ];
+  const { id } = useParams();
 
-  const projects = [
-    { 
-      title: 'AI-Powered Analytics Dashboard', 
-      desc: 'Developing an AI analytics dashboard for real-time business insights.',
-      tags: ['AI/ML', 'React', 'Python', 'AWS'],
-      apps: 3, hired: 3, totalHired: 5, bg: '#1e3a8a'
-    },
-    { 
-      title: 'E-Commerce Mobile App', 
-      desc: 'Building a cross-platform e-commerce app with seamless user experience.',
-      tags: ['Flutter', 'Node.js', 'MongoDB'],
-      apps: 18, hired: 2, totalHired: 4, bg: '#7dd3fc'
-    },
-    { 
-      title: 'Cloud Migration Platform', 
-      desc: 'Automating cloud migration and infra management for enterprise clients.',
-      tags: ['DevOps', 'AWS', 'Docker', 'Go'],
-      apps: 0, hired: 0, totalHired: 3, bg: '#334155'
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+
+  const isOwner = !id;
+
+  const [profile, setProfile] = useState(null);
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [projectsError, setProjectsError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [showModal, setShowModal] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    companyName: "",
+    industry: "",
+    description: "",
+    location: "",
+    website: "",
+    companySize: "",
+    foundedYear: "",
+    linkedin: "",
+    facebook: "",
+    twitter: "",
+    instagram: "",
+  });
+
+  const getConfig = () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      throw new Error("You are not authenticated.");
     }
-  ];
+
+    return {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+  };
+
+  const fetchProfile = async () => {
+    try {
+      const endpoint = isOwner
+        ? `${API_BASE_URL}/api/client/profile`
+        : `${API_BASE_URL}/api/client/${id}`;
+
+      const response = await axios.get(
+        endpoint,
+        getConfig()
+      );
+
+      setProfile(response.data?.data || null);
+    } catch (err) {
+      console.error("Failed to fetch client profile:", err);
+
+      setError(
+        err.response?.data?.message ||
+        "Failed to load client profile."
+      );
+    }
+  };
+
+  const fetchProjects = async () => {
+    try {
+      setProjectsLoading(true);
+      setProjectsError("");
+
+      const endpoint = isOwner
+        ? `${API_BASE_URL}/api/project/client`
+        : `${API_BASE_URL}/api/project/client/${id}`;
+
+      const response = await axios.get(
+        endpoint,
+        getConfig()
+      );
+
+      setProjects(response.data?.data || []);
+    } catch (err) {
+      console.error("Failed to fetch client projects:", err);
+
+      setProjectsError(
+        err.response?.data?.message ||
+        "Failed to load projects."
+      );
+    } finally {
+      setProjectsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+      setError("");
+
+      await Promise.all([
+        fetchProfile(),
+        fetchProjects(),
+      ]);
+
+      setLoading(false);
+    };
+
+    loadData();
+  }, [id]);
+
+  const getDisplayName = () => {
+    return (
+      profile?.companyName ||
+      profile?.user?.name ||
+      "Client"
+    );
+  };
+
+  const getInitials = () => {
+    const name = getDisplayName().trim();
+
+    if (!name) {
+      return "C";
+    }
+
+    const words = name.split(/\s+/);
+
+    if (words.length === 1) {
+      return words[0].charAt(0).toUpperCase();
+    }
+
+    return (
+      words[0].charAt(0) +
+      words[words.length - 1].charAt(0)
+    ).toUpperCase();
+  };
+
+  const handleEdit = () => {
+    if (!isOwner || !profile) {
+      return;
+    }
+
+    setError("");
+    setSuccess("");
+
+    setFormData({
+      name: profile.user?.name || "",
+      email: profile.user?.email || "",
+      phone: profile.phone || "",
+      companyName: profile.companyName || "",
+      industry: profile.industry || "",
+      description: profile.description || "",
+      location: profile.location || "",
+      website: profile.website || "",
+      companySize: profile.companySize || "",
+      foundedYear: profile.foundedYear || "",
+      linkedin:
+        profile.socialLinks?.linkedin || "",
+      facebook:
+        profile.socialLinks?.facebook || "",
+      twitter:
+        profile.socialLinks?.twitter || "",
+      instagram:
+        profile.socialLinks?.instagram || "",
+    });
+
+    setShowModal(true);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  const handleSave = async () => {
+    if (!isOwner) {
+      return;
+    }
+
+    try {
+      setSaving(true);
+      setError("");
+
+      const data = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        companyName: formData.companyName.trim(),
+        industry: formData.industry.trim(),
+        description: formData.description.trim(),
+        location: formData.location.trim(),
+        website: formData.website.trim(),
+        companySize: formData.companySize,
+        foundedYear: formData.foundedYear
+          ? Number(formData.foundedYear)
+          : null,
+        socialLinks: {
+          linkedin: formData.linkedin.trim(),
+          facebook: formData.facebook.trim(),
+          twitter: formData.twitter.trim(),
+          instagram: formData.instagram.trim(),
+        },
+      };
+
+      const response = await axios.put(
+        `${API_BASE_URL}/api/client/profile`,
+        data,
+        getConfig()
+      );
+
+      setProfile(response.data?.data || null);
+      setShowModal(false);
+
+      setSuccess(
+        "Profile updated successfully."
+      );
+
+      setTimeout(() => {
+        setSuccess("");
+      }, 3000);
+    } catch (err) {
+      console.error(
+        "Failed to update client profile:",
+        err
+      );
+
+      setError(
+        err.response?.data?.message ||
+        "Failed to update client profile."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const totalProjects = projects.length;
+
+  const activeProjects = projects.filter(
+    (project) =>
+      project.status?.toLowerCase() === "active"
+  );
+
+  const completedProjects = projects.filter(
+    (project) =>
+      project.status?.toLowerCase() ===
+      "completed"
+  );
+
+  const featuredProjects =
+    completedProjects.slice(0, 3);
+
+  if (loading) {
+    return (
+      <div className="client-profile-loading">
+        <Spinner animation="border" />
+      </div>
+    );
+  }
+
+  if (error && !profile) {
+    return (
+      <div className="client-profile-message">
+        <Alert variant="danger">
+          {error}
+        </Alert>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className="client-profile-message">
+        <Alert variant="warning">
+          Client profile not found.
+        </Alert>
+      </div>
+    );
+  }
+
+  const displayName = getDisplayName();
+  const initials = getInitials();
 
   return (
     <div className="client-page-container">
-    
-      <Container fluid className="p-4 px-xl-5">
-        
-        {/* Main Hero Banner */}
-        <div className="client-banner-wrapper mb-4 rounded-4 position-relative overflow-hidden shadow-sm">
-          <div className="client-banner p-4 p-md-5 d-flex align-items-center h-100">
-            <div className="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-4 w-100 z-1">
-              {/* Profile Logo */}
-              <div className="client-avatar rounded-circle bg-black d-flex align-items-center justify-content-center flex-shrink-0 border border-4 border-dark">
-                <BsPerson size={60} className="text-secondary" />
-              </div>
-              
-              {/* Header Info */}
-              <div className="text-center text-md-start text-white pt-md-2">
-                <div className="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
-                  <h2 className="fw-bold mb-0">ByteNova Solutions</h2>
-                  <BsCheckCircleFill className="text-primary fs-5" />
-                </div>
-                <p className="text-white-50 mb-3 small">Building Digital Solutions. Empowering Future.</p>
-                
-                <div className="d-flex flex-wrap justify-content-center justify-content-md-start gap-3 text-white-50 text-xs">
-                  <span className="d-flex align-items-center gap-1"><BsGeoAlt /> Bengaluru, Karnataka, India</span>
-                  <span className="d-flex align-items-center gap-1"><BsGlobe /> www.bytenova.com</span>
-                  <span className="d-flex align-items-center gap-1"><BsLink45Deg /> Software Development</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* Decorative bars background */}
-          <div className="banner-decoration d-none d-lg-block"></div>
-        </div>
+      <Container
+        fluid
+        className="client-profile-container"
+      >
+        {success && (
+          <Alert
+            variant="success"
+            dismissible
+            onClose={() => setSuccess("")}
+          >
+            <BsCheckCircle className="me-2" />
+            {success}
+          </Alert>
+        )}
 
-        {/* Tab Line Placeholder */}
-        <div className="border-bottom mb-4 pb-2">
-          <div className="active-tab-line border-primary border-bottom border-2 d-inline-block pb-2 px-3 fw-medium text-primary text-sm">
-            Overview
-          </div>
-        </div>
+        {error && profile && (
+          <Alert
+            variant="danger"
+            dismissible
+            onClose={() => setError("")}
+          >
+            {error}
+          </Alert>
+        )}
 
-        {/* Stats Row */}
-        <Row className="g-3 mb-4">
-          {stats.map((stat, idx) => (
-            <Col sm={6} lg={3} key={idx}>
-              <Card className="border-0 shadow-sm h-100 rounded-4">
-                <Card.Body className="p-4 d-flex align-items-center gap-3">
-                  <div className={`stat-icon-box rounded-3 d-flex align-items-center justify-content-center fs-5 ${stat.bg} ${stat.color}`}>
-                    {stat.icon}
+        <Card className="client-banner-card">
+          <div className="client-profile-banner">
+            <Row className="align-items-center">
+              <Col
+                xs={12}
+                lg={2}
+                className="text-center"
+              >
+                {profile.logo ? (
+                  <img
+                    src={profile.logo}
+                    alt={displayName}
+                    className="client-profile-image"
+                  />
+                ) : (
+                  <div className="client-profile-initials">
+                    {initials}
                   </div>
-                  <div>
-                    <h4 className="fw-bold mb-0 text-dark">{stat.count}</h4>
-                    <span className="text-muted text-xs">{stat.title}</span>
+                )}
+              </Col>
+
+              <Col xs={12} lg={7}>
+                <h2 className="client-profile-name">
+                  {displayName}
+                </h2>
+
+                {profile.industry && (
+                  <p className="client-profile-industry">
+                    {profile.industry}
+                  </p>
+                )}
+
+                <div className="client-profile-details">
+                  {profile.location && (
+                    <span>
+                      <BsGeoAlt />
+                      {profile.location}
+                    </span>
+                  )}
+
+                  {profile.user?.email && (
+                    <span>
+                      <BsEnvelope />
+                      {profile.user.email}
+                    </span>
+                  )}
+
+                  {profile.phone && (
+                    <span>
+                      <BsTelephone />
+                      {profile.phone}
+                    </span>
+                  )}
+                </div>
+
+                {profile.website && (
+                  <div className="client-profile-website">
+                    <a
+                      href={profile.website}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <BsGlobe />
+                      {profile.website}
+                    </a>
                   </div>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
+                )}
+              </Col>
+
+              <Col
+                xs={12}
+                lg={3}
+                className="text-lg-end text-center mt-4 mt-lg-0"
+              >
+                {isOwner && (
+                  <Button
+                    className="client-edit-btn"
+                    onClick={handleEdit}
+                  >
+                    <BsPencil className="me-2" />
+                    Edit Profile
+                  </Button>
+                )}
+              </Col>
+            </Row>
+          </div>
+        </Card>
+
+        <Row className="client-stats-row">
+          <Col
+            xs={12}
+            md={4}
+            className="mb-3 mb-md-0"
+          >
+            <Card className="client-stat-card">
+              <div className="client-stat-icon projects-icon">
+                <BsFolder />
+              </div>
+
+              <div>
+                <h3>{totalProjects}</h3>
+                <p>Projects Posted</p>
+              </div>
+            </Card>
+          </Col>
+
+          <Col
+            xs={12}
+            md={4}
+            className="mb-3 mb-md-0"
+          >
+            <Card className="client-stat-card">
+              <div className="client-stat-icon active-icon">
+                <BsPlayCircle />
+              </div>
+
+              <div>
+                <h3>
+                  {activeProjects.length}
+                </h3>
+                <p>Active Projects</p>
+              </div>
+            </Card>
+          </Col>
+
+          <Col xs={12} md={4}>
+            <Card className="client-stat-card">
+              <div className="client-stat-icon completed-icon">
+                <BsCheckCircle />
+              </div>
+
+              <div>
+                <h3>
+                  {completedProjects.length}
+                </h3>
+                <p>Completed Projects</p>
+              </div>
+            </Card>
+          </Col>
         </Row>
 
-        {/* Main 2-Column Layout */}
         <Row className="g-4">
-          
-          {/* Left Column (About & Projects) */}
-          <Col lg={8} className="d-flex flex-column gap-4">
-            
-            {/* About Company */}
-            <Card className="border-0 shadow-sm rounded-4">
-              <Card.Body className="p-4">
-                <h6 className="fw-bold mb-3">About Company</h6>
-                <p className="text-muted text-sm mb-4">
-                  ByteNova Solutions is a product engineering and digital transformation company. We build scalable web, mobile and AI-powered solutions for startups and enterprises worldwide.
-                </p>
-                
-                <Row className="g-3 text-sm">
-                  <Col sm={6} className="d-flex flex-column gap-3">
-                    <div className="d-flex align-items-center">
-                      <span className="text-muted w-50 d-flex align-items-center gap-2"><BsBuilding /> Industry</span>
-                      <strong className="text-dark">Information Technology</strong>
-                    </div>
-                    <div className="d-flex align-items-center">
-                      <span className="text-muted w-50 d-flex align-items-center gap-2"><BsPeople /> Company Size</span>
-                      <strong className="text-dark">51 – 200 Employees</strong>
-                    </div>
-                    <div className="d-flex align-items-center">
-                      <span className="text-muted w-50 d-flex align-items-center gap-2"><BsCalendar3 /> Founded</span>
-                      <strong className="text-dark">2018</strong>
-                    </div>
-                  </Col>
-                  <Col sm={6} className="d-flex flex-column gap-3">
-                    <div className="d-flex align-items-center">
-                      <span className="text-muted w-50 d-flex align-items-center gap-2"><BsGeoAlt /> Headquarters</span>
-                      <strong className="text-dark">Bengaluru, Karnataka, India</strong>
-                    </div>
-                    <div className="d-flex align-items-center">
-                      <span className="text-muted w-50 d-flex align-items-center gap-2"><BsGlobe /> Website</span>
-                      <a href="#" className="text-primary text-decoration-none fw-medium">www.bytenova.com</a>
-                    </div>
-                    <div className="d-flex align-items-center">
-                      <span className="text-muted w-50 d-flex align-items-center gap-2"><BsEnvelope /> Email</span>
-                      <a href="mailto:hr@bytenova.com" className="text-primary text-decoration-none fw-medium">hr@bytenova.com</a>
-                    </div>
-                  </Col>
-                </Row>
-              </Card.Body>
-            </Card>
-
-            {/* Featured Projects */}
-            <div>
-              <div className="d-flex justify-content-between align-items-center mb-3">
-                <h6 className="fw-bold mb-0">Featured Projects</h6>
-                <a href="#" className="text-primary text-decoration-none text-xs fw-medium">View all projects →</a>
+          <Col xs={12} lg={8}>
+            <Card className="client-content-card">
+              <div className="client-section-header">
+                <h5>About</h5>
               </div>
-              <Row className="g-3">
-                {projects.map((proj, idx) => (
-                  <Col md={4} sm={6} key={idx}>
-                    <Card className="border-0 shadow-sm rounded-4 h-100 overflow-hidden project-card">
-                      <div className="project-banner d-flex align-items-center justify-content-center" style={{ backgroundColor: proj.bg }}>
-                        {/* Placeholder for project image/icon inside banner */}
-                        <div className="bg-white p-2 rounded shadow-sm d-flex gap-1">
-                           <span className="bg-primary px-1"></span>
-                           <span className="bg-success px-1"></span>
-                           <span className="bg-danger px-1"></span>
-                        </div>
-                      </div>
-                      <Card.Body className="p-3 d-flex flex-column">
-                        <h6 className="fw-bold text-sm mb-2">{proj.title}</h6>
-                        <div className="d-flex flex-wrap gap-1 mb-2">
-                          {proj.tags.map((tag, i) => (
-                            <Badge bg="light" text="secondary" className="border fw-normal text-xs" key={i}>{tag}</Badge>
-                          ))}
-                        </div>
-                        <p className="text-muted text-xs mb-3 flex-grow-1">{proj.desc}</p>
-                        <div className="d-flex justify-content-between text-muted text-xs">
-                          <span>📄 {proj.apps} Applications</span>
-                          <span>👥 {proj.hired}/{proj.totalHired} Hired</span>
-                        </div>
-                      </Card.Body>
-                    </Card>
-                  </Col>
-                ))}
-              </Row>
-            </div>
-            
-          </Col>
 
-          {/* Right Column (Company Information Sidebar) */}
-          <Col lg={4}>
-            <Card className="border-0 shadow-sm rounded-4 h-100">
-              <Card.Body className="p-4">
-                <h6 className="fw-bold mb-4">Company Information</h6>
-                
-                <div className="d-flex flex-column gap-4">
+              <p className="client-description">
+                {profile.description ||
+                  "No description added yet."}
+              </p>
+
+              <Row className="client-about-grid">
+                <Col sm={6}>
                   <div>
-                    <span className="text-muted text-xs d-block mb-1">Name</span>
-                    <span className="text-dark text-sm fw-medium">ByteNova Solutions Private Limited</span>
+                    <span>Industry</span>
+                    <strong>
+                      {profile.industry ||
+                        "Not added"}
+                    </strong>
                   </div>
+                </Col>
+
+                <Col sm={6}>
                   <div>
-                    <span className="text-muted text-xs d-block mb-1">CIN</span>
-                    <span className="text-dark text-sm fw-medium">U72200KA2018PTC123456</span>
+                    <span>Location</span>
+                    <strong>
+                      {profile.location ||
+                        "Not added"}
+                    </strong>
                   </div>
+                </Col>
+
+                <Col sm={6}>
                   <div>
-                    <span className="text-muted text-xs d-block mb-1">GST Number</span>
-                    <span className="text-dark text-sm fw-medium">29ABCDE1234F1Z5</span>
+                    <span>Website</span>
+                    <strong>
+                      {profile.website ||
+                        "Not added"}
+                    </strong>
                   </div>
+                </Col>
+
+                <Col sm={6}>
                   <div>
-                    <span className="text-muted text-xs d-block mb-1">PAN</span>
-                    <span className="text-dark text-sm fw-medium">ABCDE1234F</span>
-                  </div>
-                  <div>
-                    <span className="text-muted text-xs d-block mb-1">Office Address</span>
-                    <span className="text-dark text-sm fw-medium lh-sm d-block">
-                      91, 12th Main, HSR Layout,<br/>
-                      Bengaluru, Karnataka - 560102
+                    <span>
+                      Organization Size
                     </span>
+                    <strong>
+                      {profile.companySize ||
+                        "Not added"}
+                    </strong>
                   </div>
-                  <div>
-                    <span className="text-muted text-xs d-block mb-1">Contact Number</span>
-                    <span className="text-dark text-sm fw-medium">+91 98765 43210</span>
-                  </div>
+                </Col>
+              </Row>
+            </Card>
+
+            <Card className="client-content-card">
+              <div className="client-section-header">
+                <div>
+                  <span className="section-label">
+                    WORK
+                  </span>
+
+                  <h5>
+                    Featured Projects
+                  </h5>
+
                 </div>
-              </Card.Body>
+              </div>
+
+              {projectsLoading ? (
+                <div className="client-project-loading">
+                  <Spinner
+                    animation="border"
+                    size="sm"
+                  />
+                  <span>
+                    Loading projects...
+                  </span>
+                </div>
+              ) : projectsError ? (
+                <Alert
+                  variant="danger"
+                  className="mt-3"
+                >
+                  {projectsError}
+                </Alert>
+              ) : featuredProjects.length > 0 ? (
+                <Row className="g-4">
+                  {featuredProjects.map(
+                    (project) => (
+                      <Col
+                        xs={12}
+                        md={6}
+                        lg={4}
+                        key={project._id}
+                      >
+                        <div className="client-featured-project-card">
+                          <div className="client-project-card-header">
+                            <div className="client-project-icon">
+                              <BsCheckCircle />
+                            </div>
+                          </div>
+
+                          <h6 className="client-project-title">
+                            {project.title ||
+                              "Untitled Project"}
+                          </h6>
+
+                          <div className="client-project-divider" />
+
+                          <p className="client-project-description">
+                            {project.description
+                              ? project.description
+                                .length > 130
+                                ? `${project.description.substring(
+                                  0,
+                                  130
+                                )}...`
+                                : project.description
+                              : "No project description available."}
+                          </p>
+
+                          {project.technologies
+                            ?.length > 0 && (
+                              <div className="client-project-technologies">
+                                {project.technologies
+                                  .slice(0, 4)
+                                  .map(
+                                    (
+                                      technology,
+                                      index
+                                    ) => (
+                                      <span
+                                        key={index}
+                                      >
+                                        {typeof technology ===
+                                          "string"
+                                          ? technology
+                                          : technology.name ||
+                                          technology.title ||
+                                          "Technology"}
+                                      </span>
+                                    )
+                                  )}
+                              </div>
+                            )}
+
+                          <div className="client-project-footer">
+                            <span>
+                              Project completed
+                            </span>
+                          </div>
+                        </div>
+                      </Col>
+                    )
+                  )}
+                </Row>
+              ) : (
+                <div className="client-project-empty">
+                  <div className="client-project-empty-icon">
+                    <BsFolder />
+                  </div>
+
+                  <h6>
+                    No completed projects yet
+                  </h6>
+
+                  <p>
+                    Completed projects will
+                    appear here.
+                  </p>
+                </div>
+              )}
             </Card>
           </Col>
 
+          <Col xs={12} lg={4}>
+            <Card className="client-content-card">
+              <h5 className="client-card-title">
+                Client Information
+              </h5>
+
+              <div className="client-information-list">
+                <div>
+                  <span>Name</span>
+                  <strong>
+                    {profile.user?.name ||
+                      "Not added"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Email</span>
+                  <strong>
+                    {profile.user?.email ||
+                      "Not available"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Contact Number</span>
+                  <strong>
+                    {profile.phone ||
+                      "Not added"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Industry</span>
+                  <strong>
+                    {profile.industry ||
+                      "Not added"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Company Size</span>
+                  <strong>
+                    {profile.companySize ||
+                      "Not added"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Founded Year</span>
+                  <strong>
+                    {profile.foundedYear ||
+                      "Not added"}
+                  </strong>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="client-content-card">
+              <h5 className="client-card-title">
+                Social Links
+              </h5>
+
+              <div className="client-social-links">
+                {profile.socialLinks?.linkedin && (
+                  <a
+                    href={
+                      profile.socialLinks.linkedin
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BsLinkedin />
+                    LinkedIn
+                  </a>
+                )}
+
+                {profile.socialLinks?.facebook && (
+                  <a
+                    href={
+                      profile.socialLinks.facebook
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BsFacebook />
+                    Facebook
+                  </a>
+                )}
+
+                {profile.socialLinks?.twitter && (
+                  <a
+                    href={
+                      profile.socialLinks.twitter
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BsTwitter />
+                    Twitter
+                  </a>
+                )}
+
+                {profile.socialLinks?.instagram && (
+                  <a
+                    href={
+                      profile.socialLinks.instagram
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BsInstagram />
+                    Instagram
+                  </a>
+                )}
+
+                {!profile.socialLinks?.linkedin &&
+                  !profile.socialLinks?.facebook &&
+                  !profile.socialLinks?.twitter &&
+                  !profile.socialLinks?.instagram && (
+                    <p className="client-empty-text">
+                      No social links added yet.
+                    </p>
+                  )}
+              </div>
+            </Card>
+          </Col>
         </Row>
       </Container>
+
+      {isOwner && (
+        <Modal
+          show={showModal}
+          onHide={() =>
+            !saving && setShowModal(false)
+          }
+          centered
+          size="lg"
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>
+              Edit Client Profile
+            </Modal.Title>
+          </Modal.Header>
+
+          <Modal.Body>
+            {error && (
+              <Alert variant="danger">
+                {error}
+              </Alert>
+            )}
+
+            <div className="client-modal-section">
+              <h6>Personal Information</h6>
+            </div>
+
+            <Row className="g-3 mb-4">
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Name
+                  </Form.Label>
+
+                  <Form.Control
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Email
+                  </Form.Label>
+
+                  <Form.Control
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Contact Number
+                  </Form.Label>
+
+                  <Form.Control
+                    type="tel"
+                    name="phone"
+                    maxLength={10}
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="Enter contact number"
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+
+            <div className="client-modal-section">
+              <h6>
+                Client Information
+              </h6>
+            </div>
+
+            <Row className="g-3">
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Company / Organization Name
+                  </Form.Label>
+
+                  <Form.Control
+                    type="text"
+                    name="companyName"
+                    value={formData.companyName}
+                    onChange={handleChange}
+                    placeholder="Optional for individuals"
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Industry
+                  </Form.Label>
+
+                  <Form.Control
+                    type="text"
+                    name="industry"
+                    value={formData.industry}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Location
+                  </Form.Label>
+
+                  <Form.Control
+                    type="text"
+                    name="location"
+                    value={formData.location}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Website
+                  </Form.Label>
+
+                  <Form.Control
+                    type="url"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleChange}
+                    placeholder="https://example.com"
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Company Size
+                  </Form.Label>
+
+                  <Form.Select
+                    name="companySize"
+                    value={formData.companySize}
+                    onChange={handleChange}
+                  >
+                    <option value="">
+                      Select size
+                    </option>
+
+                    <option value="1-10">
+                      1-10
+                    </option>
+
+                    <option value="11-50">
+                      11-50
+                    </option>
+
+                    <option value="51-200">
+                      51-200
+                    </option>
+
+                    <option value="201-500">
+                      201-500
+                    </option>
+
+                    <option value="500+">
+                      500+
+                    </option>
+                  </Form.Select>
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Founded Year
+                  </Form.Label>
+
+                  <Form.Control
+                    type="number"
+                    name="foundedYear"
+                    value={formData.foundedYear}
+                    onChange={handleChange}
+                    placeholder="e.g. 2020"
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={12}>
+                <Form.Group>
+                  <Form.Label>
+                    Description
+                  </Form.Label>
+
+                  <Form.Control
+                    as="textarea"
+                    rows={4}
+                    name="description"
+                    value={formData.description}
+                    onChange={handleChange}
+                    placeholder="Tell students about yourself or your organization..."
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    LinkedIn
+                  </Form.Label>
+
+                  <Form.Control
+                    type="url"
+                    name="linkedin"
+                    value={formData.linkedin}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Facebook
+                  </Form.Label>
+
+                  <Form.Control
+                    type="url"
+                    name="facebook"
+                    value={formData.facebook}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Twitter
+                  </Form.Label>
+
+                  <Form.Control
+                    type="url"
+                    name="twitter"
+                    value={formData.twitter}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+
+              <Col md={6}>
+                <Form.Group>
+                  <Form.Label>
+                    Instagram
+                  </Form.Label>
+
+                  <Form.Control
+                    type="url"
+                    name="instagram"
+                    value={formData.instagram}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Modal.Body>
+
+          <Modal.Footer>
+            <Button
+              variant="light"
+              onClick={() =>
+                setShowModal(false)
+              }
+              disabled={saving}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              variant="primary"
+              onClick={handleSave}
+              disabled={saving}
+            >
+              {saving ? (
+                <>
+                  <Spinner
+                    animation="border"
+                    size="sm"
+                    className="me-2"
+                  />
+                  Saving...
+                </>
+              ) : (
+                "Save Changes"
+              )}
+            </Button>
+          </Modal.Footer>
+        </Modal>
+      )}
     </div>
   );
 };

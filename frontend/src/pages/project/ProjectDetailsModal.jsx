@@ -3,259 +3,320 @@ import { Modal, Button, Badge, Row, Col } from "react-bootstrap";
 import "./ProjectDetailsModal.css";
 
 const ProjectDetailsModal = ({
-  show,
-  onHide,
-  project,
-  role,
-
-  onApply,
-  onEdit,
-  onViewApplicants,
+    show,
+    onHide,
+    project,
+    role,
+    onApply,
+    onEdit,
+    onViewApplicants,
 }) => {
-  if (!project) return null;
 
-  return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      size="lg"
-      centered
-      scrollable
-    >
-      {/* ================= Header ================= */}
+    // No project selected
+    if (!project) {
+        return null;
+    }
 
-      <Modal.Header closeButton>
+    const skills = project.requiredSkills || [];
 
-        <div className="d-flex align-items-center gap-3">
+    const clientName =
+        project.client?.name || "Client";
 
-          <img
-            src={project.client.logo}
-            alt={project.client.company}
-            className="modal-company-logo"
-          />
+    const clientEmail =
+        project.client?.email || "";
 
-          <div>
-
-            <h6 className="mb-1">
-              {project.client.company}
-            </h6>
-
-            <h4 className="mb-0">
-              {project.title}
-            </h4>
-
-          </div>
-
-        </div>
-
-      </Modal.Header>
-
-      {/* ================= Body ================= */}
-
-      <Modal.Body>
-
-        {/* Description */}
-
-        <section className="mb-4">
-
-          <h5>Description</h5>
-
-          <p>{project.description}</p>
-
-        </section>
-
-        {/* Skills */}
-
-        <section className="mb-4">
-
-          <h5>Required Skills</h5>
-
-          <div className="d-flex flex-wrap gap-2">
-
-            {project.skills.map((skill) => (
-
-              <Badge
-                bg="primary"
-                pill
-                key={skill}
-              >
-                {skill}
-              </Badge>
-
-            ))}
-
-          </div>
-
-        </section>
-
-        {/* Information */}
-
-        <Row className="mb-4">
-
-          <Col md={6}>
-
-            <h6>Duration</h6>
-
-            <p>{project.duration}</p>
-
-          </Col>
-
-          <Col md={6}>
-
-            <h6>Mode</h6>
-
-            <p>{project.mode}</p>
-
-          </Col>
-
-          <Col md={6}>
-
-            <h6>Open Positions</h6>
-
-            <p>{project.openings}</p>
-
-          </Col>
-
-          <Col md={6}>
-
-            <h6>Status</h6>
-
-            <p className="text-capitalize">
-              {project.status}
-            </p>
-
-          </Col>
-
-        </Row>
-
-        {/* Client */}
-
-        <section className="mb-4">
-
-          <h5>Client</h5>
-
-          <p>
-
-            <strong>{project.client.company}</strong>
-
-            <br />
-
-            {project.client.industry}
-
-            <br />
-
-            {project.client.location}
-
-          </p>
-
-        </section>
-
-        {/* Objectives */}
-
-        <section className="mb-4">
-
-          <h5>Objectives</h5>
-
-          <ul>
-
-            {project.objectives.map((item) => (
-
-              <li key={item}>
-                {item}
-              </li>
-
-            ))}
-
-          </ul>
-
-        </section>
-
-        {/* Eligibility */}
-
-        <section className="mb-4">
-
-          <h5>Eligibility</h5>
-
-          <ul>
-
-            {project.eligibility.map((item) => (
-
-              <li key={item}>
-                {item}
-              </li>
-
-            ))}
-
-          </ul>
-
-        </section>
-
-        {/* Deliverables */}
-
-        <section>
-
-          <h5>Deliverables</h5>
-
-          <ul>
-
-            {project.deliverables.map((item) => (
-
-              <li key={item}>
-                {item}
-              </li>
-
-            ))}
-
-          </ul>
-
-        </section>
-
-      </Modal.Body>
-
-      {/* ================= Footer ================= */}
-
-      <Modal.Footer>
-
-        <Button
-          variant="outline-secondary"
-          onClick={onHide}
+    return (
+        <Modal
+            show={show}
+            onHide={onHide}
+            size="lg"
+            centered
         >
-          Close
-        </Button>
 
-        {role === "student" && (
+            {/* =========================
+                Header
+            ========================= */}
 
-          <Button
-            onClick={() => onApply?.(project)}
-          >
-            Apply Now
-          </Button>
+            <Modal.Header closeButton>
 
-        )}
+                <div>
 
-        {role === "client" && (
+                    <div className="mb-2">
 
-          <>
-            <Button
-              variant="warning"
-              onClick={() => onEdit?.(project)}
-            >
-              Edit Project
-            </Button>
+                        <Badge
+                            bg={
+                                project.status === "Available"
+                                    ? "success"
+                                    : project.status === "Active"
+                                    ? "primary"
+                                    : "secondary"
+                            }
+                            className="text-capitalize"
+                        >
+                            {project.status}
+                        </Badge>
 
-            <Button
-              onClick={() => onViewApplicants?.(project)}
-            >
-              View Applicants
-            </Button>
-          </>
+                    </div>
 
-        )}
+                    <h4 className="mb-1">
+                        {project.title}
+                    </h4>
 
-      </Modal.Footer>
+                    <p className="text-muted mb-0">
+                        {clientName}
+                    </p>
 
-    </Modal>
-  );
+                </div>
+
+            </Modal.Header>
+
+
+            {/* =========================
+                Body
+            ========================= */}
+
+            <Modal.Body>
+
+                {/* Description */}
+
+                <section className="mb-4">
+
+                    <h5>
+                        Description
+                    </h5>
+
+                    <p className="text-muted">
+                        {project.description}
+                    </p>
+
+                </section>
+
+
+                {/* Required Skills */}
+
+                <section className="mb-4">
+
+                    <h5>
+                        Required Skills
+                    </h5>
+
+                    <div className="d-flex flex-wrap gap-2">
+
+                        {skills.length > 0 ? (
+                            skills.map((skill) => (
+                                <Badge
+                                    bg="primary"
+                                    pill
+                                    key={skill}
+                                >
+                                    {skill}
+                                </Badge>
+                            ))
+                        ) : (
+                            <p className="text-muted mb-0">
+                                No specific skills listed.
+                            </p>
+                        )}
+
+                    </div>
+
+                </section>
+
+
+                {/* Project Information */}
+
+                <section className="mb-4">
+
+                    <h5>
+                        Project Information
+                    </h5>
+
+                    <Row className="mt-3">
+
+                        <Col
+                            md={6}
+                            className="mb-3"
+                        >
+                            <h6>
+                                Duration
+                            </h6>
+
+                            <p className="text-muted mb-0">
+                                {project.duration}
+                            </p>
+                        </Col>
+
+
+                        <Col
+                            md={6}
+                            className="mb-3"
+                        >
+                            <h6>
+                                Team Size
+                            </h6>
+
+                            <p className="text-muted mb-0">
+                                {project.teamSize}
+                            </p>
+                        </Col>
+
+
+                        <Col
+                            md={6}
+                            className="mb-3"
+                        >
+                            <h6>
+                                Status
+                            </h6>
+
+                            <p className="text-muted mb-0 text-capitalize">
+                                {project.status}
+                            </p>
+                        </Col>
+
+
+                        <Col
+                            md={6}
+                            className="mb-3"
+                        >
+                            <h6>
+                                Posted
+                            </h6>
+
+                            <p className="text-muted mb-0">
+                                {project.createdAt
+                                    ? new Date(
+                                          project.createdAt
+                                      ).toLocaleDateString()
+                                    : "N/A"}
+                            </p>
+                        </Col>
+
+                    </Row>
+
+                </section>
+
+
+                {/* Client Information */}
+
+                <section className="mb-4">
+
+                    <h5>
+                        Client
+                    </h5>
+
+                    <p className="mb-1">
+                        <strong>
+                            {clientName}
+                        </strong>
+                    </p>
+
+                    {clientEmail && (
+                        <p className="text-muted mb-0">
+                            {clientEmail}
+                        </p>
+                    )}
+
+                </section>
+
+
+                {/* Assigned Student */}
+
+                {project.assignedStudent && (
+                    <section className="mb-4">
+
+                        <h5>
+                            Assigned Student
+                        </h5>
+
+                        <p className="mb-0">
+                            {project.assignedStudent.name}
+                        </p>
+
+                    </section>
+                )}
+
+
+                {/* Mentor */}
+
+                {project.mentor && (
+                    <section>
+
+                        <h5>
+                            Mentor
+                        </h5>
+
+                        <p className="mb-0">
+                            {project.mentor.name}
+                        </p>
+
+                    </section>
+                )}
+
+            </Modal.Body>
+
+
+            {/* =========================
+                Footer
+            ========================= */}
+
+            <Modal.Footer>
+
+                <Button
+                    variant="outline-secondary"
+                    onClick={onHide}
+                >
+                    Close
+                </Button>
+
+
+                {/* Student */}
+
+                {role === "student" &&
+                    project.status === "Available" && (
+
+                        <Button
+                            variant="primary"
+                            onClick={() =>
+                                onApply?.(project)
+                            }
+                        >
+                            Apply Now
+                        </Button>
+
+                    )}
+
+
+                {/* Client */}
+
+                {role === "client" && (
+                    <>
+                        <Button
+                            variant="warning"
+                            onClick={() =>
+                                onEdit?.(project)
+                            }
+                        >
+                            Edit Project
+                        </Button>
+
+                        <Button
+                            variant="primary"
+                            onClick={() =>
+                                onViewApplicants?.(
+                                    project
+                                )
+                            }
+                        >
+                            View Applicants
+                        </Button>
+                    </>
+                )}
+
+            </Modal.Footer>
+
+        </Modal>
+    );
 };
 
 export default ProjectDetailsModal;

@@ -1,78 +1,257 @@
 import React from "react";
-import ApplicantTable from "./ApplicantTable";
-import ApplicantMobileCard from "./ApplicantMobileCard";
+import { Card, Button, Badge } from "react-bootstrap";
+import ApplicantTable from "./ApplicantTable"
+import ApplicantMobileCard from "./ApplicantMobileCard"
 import {
-    Card,
-    Button,
-    Badge,
-    Table,
-    Image,
-} from "react-bootstrap";
-import {
-    BsBriefcase,
-    BsPeople,
-    BsCalendarEvent,
-    BsThreeDotsVertical,
-    BsPerson,
+  BsBriefcase,
+  BsPeople,
+  BsCalendarEvent,
+  BsArrowRight,
 } from "react-icons/bs";
 
-const ProjectApplicantsCard = ({ project }) => {
-    return (
-        <Card className="project-card shadow-sm border-0 mb-4">
-            {/* Project Header */}
-            <Card.Body>
-                <div className="d-flex justify-content-between align-items-start mb-4">
-                    <div className="d-flex">
-                        <div className="project-icon">
-                            <BsBriefcase size={28} />
-                        </div>
-                        <div className="ms-3">
-                            <div className="d-flex align-items-center gap-2">
-                                <h5 className="mb-0 fw-bold">{project.projectName}</h5>
-                                <Badge bg="success">
-                                    {project.status}
-                                </Badge>
-                            </div>
-                            <p className="text-muted small mb-3">
-                                Applicants for this project
-                            </p>
-                            <div className="d-flex flex-wrap gap-4 small text-muted">
-                                <span>
-                                    <BsBriefcase className="me-1" />
-                                    {project.projectId}
-                                </span>
-                                <span>
-                                    <BsPeople className="me-1" />
-                                    Applied : {project.applied}
-                                </span>
-                                <span>
-                                    <BsCalendarEvent className="me-1" />
-                                    Duration : {project.duration}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <Button variant="outline-primary">
-                        View Project
-                    </Button>
-                </div>
+const ProjectApplicantsCard = ({
+  project,
+  onAssign,
+  onReject,
+}) => {
+  // =====================================================
+  // PROJECT ID
+  // =====================================================
 
-                {/* Applicants Table */}
+  const projectId =
+    project?._id || project?.id;
 
-                {/* Desktop */}
-                <div className="d-none d-lg-block">
-                    <ApplicantTable applicants={project.applicants} />
-                </div>
 
-                {/* Mobile */}
-                <div className="d-block d-lg-none">
-                    <ApplicantMobileCard applicants={project.applicants} />
-                </div>
+  // =====================================================
+  // PROJECT DATA
+  // =====================================================
 
-            </Card.Body>
+  const projectName =
+    project?.projectName || "Untitled Project";
 
-        </Card>
-    );
+  const projectStatus =
+    project?.status || "Active";
+
+  const applicantCount =
+    project?.applied ??
+    project?.applicants?.length ??
+    0;
+
+  const duration =
+    project?.duration || "Not specified";
+
+
+  // =====================================================
+  // STATUS DISPLAY
+  // =====================================================
+
+  const normalizedStatus =
+    projectStatus.toLowerCase();
+
+  const getStatusVariant = () => {
+    switch (normalizedStatus) {
+      case "active":
+        return "success";
+
+      case "available":
+        return "primary";
+
+      case "completed":
+        return "secondary";
+
+      case "cancelled":
+        return "danger";
+
+      default:
+        return "dark";
+    }
+  };
+
+
+  return (
+    <Card className="project-card border-0 mb-4">
+
+      <Card.Body className="p-4">
+
+        {/* =================================================
+            PROJECT HEADER
+        ================================================= */}
+
+        <div className="project-applicants-header">
+
+          {/* LEFT SIDE */}
+
+          <div className="project-header-info">
+
+            {/* PROJECT ICON */}
+
+            <div className="project-icon">
+
+              <BsBriefcase size={24} />
+
+            </div>
+
+
+            {/* PROJECT DETAILS */}
+
+            <div className="project-header-content">
+
+              <div className="project-title-row">
+
+                <h5 className="project-title">
+                  {projectName}
+                </h5>
+
+                <Badge
+                  bg={getStatusVariant()}
+                  className="project-status-badge"
+                >
+                  {projectStatus}
+                </Badge>
+
+              </div>
+
+
+              <p className="project-applicant-label">
+                Applicants for this project
+              </p>
+
+
+              {/* PROJECT META */}
+
+              <div className="project-meta">
+
+                <span>
+
+                  <BsPeople />
+
+                  <strong>
+                    {applicantCount}
+                  </strong>
+
+                  {applicantCount === 1
+                    ? " Applicant"
+                    : " Applicants"}
+
+                </span>
+
+
+                <span>
+
+                  <BsCalendarEvent />
+
+                  Duration:
+
+                  <strong>
+                    {duration}
+                  </strong>
+
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          {/* VIEW PROJECT */}
+
+          <Button
+            variant="outline-primary"
+            className="view-project-btn"
+          >
+            View Project
+
+            <BsArrowRight />
+
+          </Button>
+
+        </div>
+
+
+        {/* =================================================
+            DIVIDER
+        ================================================= */}
+
+        <div className="project-card-divider" />
+
+
+        {/* =================================================
+            APPLICANTS
+        ================================================= */}
+
+        <div className="project-applicants-section">
+
+          <div className="applicants-section-title">
+
+            <div>
+
+              <h6>
+                Applicants
+              </h6>
+
+              <p>
+                Review candidates who applied
+                to this project.
+              </p>
+
+            </div>
+
+            <span className="applicant-count-label">
+
+              {applicantCount}
+
+              {applicantCount === 1
+                ? " Applicant"
+                : " Applicants"}
+
+            </span>
+
+          </div>
+
+
+          {/* =================================================
+              DESKTOP TABLE
+          ================================================= */}
+
+          <div className="d-none d-lg-block">
+
+            <ApplicantTable
+              applicants={
+                project?.applicants || []
+              }
+              projectId={projectId}
+              onAssign={onAssign}
+              onReject={onReject}
+            />
+
+          </div>
+
+
+          {/* =================================================
+              MOBILE CARDS
+          ================================================= */}
+
+          <div className="d-block d-lg-none">
+
+            <ApplicantMobileCard
+              applicants={
+                project?.applicants || []
+              }
+              projectId={projectId}
+              onAssign={onAssign}
+              onReject={onReject}
+            />
+
+          </div>
+
+        </div>
+
+      </Card.Body>
+
+    </Card>
+  );
 };
 
 export default ProjectApplicantsCard;

@@ -1,132 +1,356 @@
 import React from "react";
-import { Card, Badge, Button, Image } from "react-bootstrap";
+import { Card, Badge, Button } from "react-bootstrap";
+
 import {
   BsBuilding,
   BsCalendarEvent,
   BsBriefcase,
+  BsEye,
+  BsCheckCircle,
+  BsXCircle,
 } from "react-icons/bs";
 
-const ApplicantMobileCard = ({ applicants }) => {
+
+// =====================================================
+// GET INITIALS
+// =====================================================
+
+const getInitials = (name = "") => {
+  const cleanName = name.trim();
+
+  if (!cleanName) {
+    return "NA";
+  }
+
+  const parts = cleanName.split(/\s+/);
+
+  if (parts.length === 1) {
+    return parts[0]
+      .substring(0, 2)
+      .toUpperCase();
+  }
+
   return (
-    <>
-      {applicants.map((applicant) => (
-        <Card
-          key={applicant.id}
-          className="border-0 shadow-sm mb-3 applicant-mobile-card"
-        >
-          <Card.Body>
-            {/* Top */}
-            <div className="d-flex align-items-center">
-              <Image
-                src={applicant.avatar}
-                roundedCircl
-                width={60}
-                height={60}
-              />
-              <div className="ms-3 flex-grow-1">
-                <h6 className="fw-bold mb-1">
-                  {applicant.name}
-                </h6>
-                <p className="text-muted mb-1">
-                  {applicant.branch}
-                </p>
+    parts[0].charAt(0) +
+    parts[parts.length - 1].charAt(0)
+  ).toUpperCase();
+};
 
-                <Badge
-                  pill
-                  bg={
-                    applicant.status === "Assigned"
-                      ? "success"
-                      : applicant.status === "Rejected"
-                      ? "danger"
-                      : "warning"
-                  }
-                >
-                  {applicant.status}
-                </Badge>
 
-              </div>
+// =====================================================
+// STATUS LABEL
+// =====================================================
 
-            </div>
+const getStatusLabel = (status) => {
+  switch (status?.toLowerCase()) {
+    case "pending":
+      return "Pending";
 
-            <hr />
+    case "reviewed":
+      return "Reviewed";
 
-            {/* College */}
+    case "hired":
+      return "Assigned";
 
-            <div className="mb-2">
+    case "rejected":
+      return "Rejected";
 
-              <BsBuilding className="me-2 text-primary" />
+    default:
+      return "Pending";
+  }
+};
 
-              {applicant.college}
 
-            </div>
+// =====================================================
+// STATUS VARIANT
+// =====================================================
 
-            {/* Experience */}
+const getStatusVariant = (status) => {
+  switch (status?.toLowerCase()) {
+    case "pending":
+      return "warning";
 
-            <div className="mb-2">
+    case "reviewed":
+      return "primary";
 
-              <BsBriefcase className="me-2 text-success" />
+    case "hired":
+      return "success";
 
-              {applicant.experience}
+    case "rejected":
+      return "danger";
 
-            </div>
+    default:
+      return "secondary";
+  }
+};
 
-            {/* Applied */}
 
-            <div className="mb-3">
+// =====================================================
+// MOBILE APPLICANT CARD
+// =====================================================
 
-              <BsCalendarEvent className="me-2 text-danger" />
+const ApplicantMobileCard = ({
+  applicants = [],
+  projectId,
+  onAssign,
+  onReject,
+}) => {
+  return (
+    <div className="applicant-mobile-list">
 
-              Applied : {applicant.appliedOn}
+      {applicants.length === 0 ? (
 
-            </div>
+        <div className="applicant-mobile-empty">
+          No applicants for this project yet.
+        </div>
 
-            {/* Skills */}
+      ) : (
 
-            <div className="mb-3">
+        applicants.map((applicant) => {
 
-              {applicant.skills.map((skill, index) => (
+          const applicationId =
+            applicant?._id ||
+            applicant?.id;
 
-                <Badge
-                  key={index}
-                  bg="light"
-                  text="dark"
-                  className="skill-badge me-1 mb-1"
-                >
-                  {skill}
-                </Badge>
+          const applicantName =
+            applicant?.name ||
+            "Unknown Student";
 
-              ))}
+          const branch =
+            applicant?.branch ||
+            "Branch not provided";
 
-            </div>
+          const college =
+            applicant?.college ||
+            "College not provided";
 
-            {/* Buttons */}
+          const experience =
+            applicant?.experience ||
+            "Experience not provided";
 
-            <div className="d-grid gap-2">
+          const skills =
+            Array.isArray(applicant?.skills)
+              ? applicant.skills
+              : [];
 
-              <Button variant="outline-primary">
-                View Profile
-              </Button>
+          const status =
+            applicant?.status ||
+            "pending";
 
-              <Button
-                variant="success"
-                disabled={applicant.status === "Assigned"}
-              >
-                Assign
-              </Button>
+          const isAssigned =
+            status.toLowerCase() === "hired";
 
-              <Button
-                variant="outline-danger"
-                disabled={applicant.status === "Rejected"}
-              >
-                Reject
-              </Button>
+          const isRejected =
+            status.toLowerCase() === "rejected";
 
-            </div>
 
-          </Card.Body>
-        </Card>
-      ))}
-    </>
+          return (
+            <Card
+              key={applicationId}
+              className="applicant-mobile-card border-0 mb-3"
+            >
+
+              <Card.Body className="p-3">
+
+                {/* =================================================
+                    HEADER
+                ================================================= */}
+
+                <div className="applicant-mobile-header">
+
+                  <div className="applicant-mobile-person">
+
+                    <div className="applicant-mobile-avatar">
+                      {getInitials(applicantName)}
+                    </div>
+
+                    <div>
+
+                      <h6 className="applicant-mobile-name">
+                        {applicantName}
+                      </h6>
+
+                      <p className="applicant-mobile-branch">
+                        {branch}
+                      </p>
+
+                    </div>
+
+                  </div>
+
+
+                  <Badge
+                    bg={getStatusVariant(status)}
+                    className="applicant-mobile-status"
+                  >
+                    {getStatusLabel(status)}
+                  </Badge>
+
+                </div>
+
+
+                {/* =================================================
+                    INFORMATION
+                ================================================= */}
+
+                <div className="applicant-mobile-info">
+
+                  <div className="applicant-mobile-info-row">
+
+                    <BsBuilding />
+
+                    <span>
+                      {college}
+                    </span>
+
+                  </div>
+
+
+                  <div className="applicant-mobile-info-row">
+
+                    <BsBriefcase />
+
+                    <span>
+                      {experience}
+                    </span>
+
+                  </div>
+
+
+                  <div className="applicant-mobile-info-row">
+
+                    <BsCalendarEvent />
+
+                    <span>
+                      Applied:{" "}
+                      {applicant?.appliedOn ||
+                        "Date unavailable"}
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                {/* =================================================
+                    SKILLS
+                ================================================= */}
+
+                <div className="applicant-mobile-skills">
+
+                  {skills.length > 0 ? (
+
+                    skills
+                      .slice(0, 6)
+                      .map((skill, index) => (
+
+                        <Badge
+                          key={`${skill}-${index}`}
+                          className="applicant-mobile-skill"
+                        >
+                          {skill}
+                        </Badge>
+
+                      ))
+
+                  ) : (
+
+                    <span className="no-skills">
+                      No skills added
+                    </span>
+
+                  )}
+
+                </div>
+
+
+                {/* =================================================
+                    ACTIONS
+                ================================================= */}
+
+                <div className="applicant-mobile-actions">
+
+                  {/* VIEW */}
+
+                  <Button
+                    variant="outline-primary"
+                    className="w-100"
+                    onClick={() => {
+                      // Applicant profile/modal
+                      // will be implemented later.
+                    }}
+                  >
+                    <BsEye className="me-2" />
+
+                    View Profile
+                  </Button>
+
+
+                  {/* ASSIGN */}
+
+                  {!isRejected && (
+
+                    <Button
+                      variant={
+                        isAssigned
+                          ? "success"
+                          : "primary"
+                      }
+                      className="w-100"
+                      disabled={isAssigned}
+                      onClick={() =>
+                        onAssign(
+                          applicationId
+                        )
+                      }
+                    >
+
+                      <BsCheckCircle className="me-2" />
+
+                      {isAssigned
+                        ? "Assigned"
+                        : "Assign"}
+
+                    </Button>
+
+                  )}
+
+
+                  {/* REJECT */}
+
+                  {!isAssigned &&
+                    !isRejected && (
+
+                      <Button
+                        variant="outline-danger"
+                        className="w-100"
+                        onClick={() =>
+                          onReject(
+                            projectId,
+                            applicationId
+                          )
+                        }
+                      >
+
+                        <BsXCircle className="me-2" />
+
+                        Reject
+
+                      </Button>
+
+                    )}
+
+                </div>
+
+              </Card.Body>
+
+            </Card>
+          );
+        })
+
+      )}
+
+    </div>
   );
 };
 

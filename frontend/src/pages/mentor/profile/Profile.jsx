@@ -1,498 +1,2418 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
 import {
-  Container,
-  Row,
-  Col,
-  Card,
-  Badge,
-  Button,
-  Modal,
-  Form,
+    Container,
+    Row,
+    Col,
+    Card,
+    Button,
+    Badge,
+    Spinner,
+    Alert,
+    Modal,
+    Form,
+    Image,
 } from "react-bootstrap";
+
+import axios from "axios";
+
 import {
-  BsSpeedometer2,
-  BsFolderCheck,
-  BsPeople,
-  BsChatDots,
-  BsBell,
-  BsGear,
-  BsQuestionCircle,
-  BsPencil,
-  BsPerson,
-  BsStarFill,
-  BsGeoAlt,
-  BsLinkedin,
-  BsCheckCircleFill,
-  BsBoxArrowUpRight
-} from 'react-icons/bs';
-import '../../../assets/css/pages/mentor/Profile.css';
+    BsPeople,
+    BsBriefcase,
+    BsMortarboard,
+    BsPencil,
+    BsGeoAlt,
+    BsEnvelope,
+    BsTelephone,
+    BsLinkedin,
+    BsFileEarmarkText,
+    BsCodeSlash,
+    BsDatabase,
+    BsLaptop,
+    BsArrowUpRight,
+    BsCheckCircle,
+    BsClock,
+} from "react-icons/bs";
+
+import { useNavigate, useParams } from "react-router-dom";
+
+import "../../../assets/css/pages/mentor/Mentorprofile.css";
+
 
 const MentorProfile = () => {
 
-  const [show, setShow] = useState(false);
-
-  const handleShow = () => setShow(true);
-  const handleClose = () => setShow(false);
-
-  return (
-    <div className="mentor-page-container">
+    const navigate = useNavigate();
+    const { id } = useParams();
+    const isOwner = !id;
 
 
-      {/* Main Content Area */}
-      <div className="flex-grow-1 overflow-auto">
-        {/* Header Bar */}
+    // =====================================================
+    // API URL
+    // =====================================================
+
+    const API_URL =
+        "http://localhost:8080/api/mentor";
+
+    const PROJECT_API_URL =
+        "http://localhost:8080/api/project";
+
+    const REQUEST_API_URL =
+        "http://localhost:8080/api/mentor-requests";
 
 
-        <Container fluid className="p-3 p-md-4">
-          {/* Main Hero Card Banner */}
-          <Card className="mentor-banner-card border-0 mb-4  shadow-sm">
-            <Card.Body className="p-4">
-              <Row className="align-items-center g-3">
-                {/* Profile Image & Main Info */}
-                <Col lg={8} md={12} className="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-start">
-                  <div className="mentor-avatar-lg rounded-circle bg-secondary d-flex align-items-center justify-content-center me-sm-4 mb-3 mb-sm-0 flex-shrink-0">
-                    <BsPerson size={60} className="text-light" />
-                  </div>
-                  <div>
-                    <div className="d-flex align-items-center justify-content-center justify-content-sm-start gap-2 mb-2">
-                      <Badge className="top-rated-badge px-3 py-1">★ Top Rated Mentor</Badge>
-                    </div>
-                    <div className="d-flex align-items-center justify-content-center justify-content-sm-start gap-2">
-                      <h3 className="fw-bold mb-0">Vijay Singhania</h3>
-                      <BsCheckCircleFill className="text-primary" size={18} />
-                    </div>
-                    <p className=" mb-2 small">Senior Full Stack Developer @ Google</p>
-                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-3  text-xs mb-3">
-                      <span>🎓 8+ Years of Experience | Mentoring since 2021</span>
-                    </div>
-                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-3  text-xs mb-3">
-                      <span><BsGeoAlt /> Bengaluru, Karnataka, India</span>
-                      <span><BsLinkedin /> linkedin.com/in/arjunmehta</span>
-                    </div>
+    // =====================================================
+    // GENERATE PROFILE INITIALS
+    // =====================================================
 
-                    {/* Skill Tags */}
-                    <div className="d-flex flex-wrap justify-content-center justify-content-sm-start gap-2">
-                      <span className="skill-tag-pill">Full Stack Development</span>
-                      <span className="skill-tag-pill">System Design</span>
-                      <span className="skill-tag-pill">AI/ML</span>
-                      <span className="skill-tag-pill">Career Guidance</span>
-                      <span className="skill-tag-pill">+2</span>
-                    </div>
-                  </div>
-                </Col>
+    const getInitials = (name = "") => {
 
-                {/* Right Action Buttons & Rating Box */}
-                <Col lg={4} md={12} className="d-flex flex-column align-items-lg-end justify-content-center">
-                  <div className="d-flex gap-2 mb-3 w-100 justify-content-lg-end">
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="fw-medium px-3"
-                      onClick={handleShow}
-                    >
-                      <BsPencil className="me-1" size={12} />
-                      Edit Profile
-                    </Button>
-                  </div>
+        const words = name
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
 
-                  {/* Rating Badge */}
-                  <div className="rating-box p-3 text-center text-lg-end w-100" style={{ maxWidth: '240px' }}>
-                    <div className="d-flex align-items-center justify-content-center justify-content-lg-end gap-1 mb-1">
-                      <BsStarFill className="text-warning" size={14} />
-                      <span className="fw-bold fs-5">4.9 / 5</span>
-                    </div>
-                    <div className="text-white-50 text-xs mb-1">(128 Reviews)</div>
-                    <div className="text-warning text-xs">★★★★★</div>
-                  </div>
-                </Col>
-              </Row>
-            </Card.Body>
-          </Card>
 
-          {/* Quick Metrics Bar */}
-          <Row className="g-2 g-md-3 mb-4">
-            {[
-              { label: 'Mentors Guided', val: '128', icon: '👥', bg: '#eef2ff' },
-              { label: 'Projects Mentored', val: '64', icon: '📁', bg: '#e6f4ea' },
-              { label: 'Rating', val: '4.9', icon: '⭐', bg: '#fef7e0' },
-              { label: 'Response Rate', val: '98%', icon: '👁️', bg: '#f3e8ff' },
-              { label: 'Years on Platform', val: '2', icon: '🕒', bg: '#fce8e6' }
-            ].map((stat, idx) => (
-              <Col key={idx} xs={6} sm={4} md={2.4} style={{ flex: '1 0 18%' }}>
-                <Card className="border-0 shadow-sm text-center p-2 h-100">
-                  <Card.Body className="p-2">
-                    <div className="stat-card-icon" style={{ backgroundColor: stat.bg }}>
-                      <span>{stat.icon}</span>
-                    </div>
-                    <h5 className="fw-bold mb-0">{stat.val}</h5>
-                    <div className="text-muted text-xs">{stat.label}</div>
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
+        if (!words.length) {
+            return "M";
+        }
 
-          {/* Main 2-Column Section */}
-          <Row className="g-3 mb-4">
-            {/* Left Main Side: About & Core Expertise */}
-            <Col lg={8}>
-              <Row className="g-3">
-                {/* About Me */}
-                <Col md={6}>
-                  <Card className="border-0 shadow-sm h-100">
-                    <Card.Body className="p-4">
-                      <h6 className="fw-bold mb-3">About Me</h6>
-                      <p className="text-muted text-xs mb-4">
-                        Passionate developer and mentor with 8+ years of experience building
-                        scalable web applications and leading engineering teams. I love helping
-                        students turn their ideas into real-world products and grow their careers in tech.
-                      </p>
-                      <div className="d-flex flex-column gap-3 text-xs">
-                        <div className="d-flex justify-content-between">
-                          <span className="text-muted">💼 Experience:</span>
-                          <span className="fw-semibold">8+ Years</span>
-                        </div>
-                        <div className="d-flex justify-content-between">
-                          <span className="text-muted">👤 Current Role:</span>
-                          <span className="fw-semibold">Senior Full Stack Developer @ Google</span>
-                        </div>
-                        <div className="d-flex justify-content-between">
-                          <span className="text-muted">🎓 Education:</span>
-                          <span className="fw-semibold">B.Tech in Computer Science<br />IIT Bombay</span>
-                        </div>
-                        <div className="d-flex justify-content-between">
-                          <span className="text-muted">🎯 Specialization:</span>
-                          <span className="fw-semibold">Web Development, System Design, AI/ML</span>
-                        </div>
-                        <div className="d-flex justify-content-between">
-                          <span className="text-muted">🌐 Languages:</span>
-                          <span className="fw-semibold">English, Hindi</span>
-                        </div>
-                        <div className="d-flex justify-content-between">
-                          <span className="text-muted">⏳ Mentoring Since:</span>
-                          <span className="fw-semibold">2021</span>
-                        </div>
-                      </div>
-                    </Card.Body>
-                  </Card>
-                </Col>
 
-                {/* Core Expertise */}
-                <Col md={6}>
-                  <Card className="border-0 shadow-sm h-100">
-                    <Card.Body className="p-4">
-                      <div className="d-flex justify-content-between align-items-center mb-3">
-                        <h6 className="fw-bold mb-0">Core Expertise</h6>
-                        <Button variant="link" className="p-0 text-primary text-xs text-decoration-none">
-                          Edit
-                        </Button>
-                      </div>
+        if (words.length === 1) {
 
-                      <div className="d-flex flex-column gap-2 text-xs">
-                        {[
-                          { title: 'Full Stack Development', color: '#2563eb' },
-                          { title: 'React.js', color: '#06b6d4' },
-                          { title: 'Node.js', color: '#16a34a' },
-                          { title: 'System Design', color: '#d97706' },
-                          { title: 'Database Design', color: '#6366f1' },
-                          { title: 'REST APIs', color: '#22c55e' },
-                          { title: 'AI / Machine Learning', color: '#ec4899' },
-                          { title: 'DevOps Basics', color: '#0284c7' }
-                        ].map((skill, idx) => (
-                          <div key={idx} className="expertise-item d-flex align-items-center gap-2">
-                            <span className="color-dot" style={{ backgroundColor: skill.color }}></span>
-                            <span className="fw-medium text-dark">{skill.title}</span>
-                          </div>
-                        ))}
-                      </div>
-                      <Button variant="link" className="p-0 mt-3 text-primary text-xs text-decoration-none fw-medium">
-                        View All Expertise →
-                      </Button>
-                    </Card.Body>
-                  </Card>
-                </Col>
-              </Row>
-            </Col>
+            return words[0]
+                .charAt(0)
+                .toUpperCase();
 
-            {/* Right Side Column: Education & Personal Details */}
-            <Col lg={4}>
-              <div className="d-flex flex-column gap-3 h-100">
-                {/* Education */}
-                <Card className="border-0 shadow-sm">
-                  <Card.Body className="p-4">
-                    <h6 className="fw-bold mb-3">Education</h6>
-                    <div className="text-xs">
-                      <strong className="d-block text-dark">Pune Institute of Technology</strong>
-                      <span className="text-muted d-block mb-2">B.E. Computer Engineering</span>
-                      <span className="text-muted d-block mb-2">2020 – 2024</span>
-                      <span className="text-muted">CGPA: 8.45 / 10</span>
-                    </div>
-                  </Card.Body>
-                </Card>
+        }
 
-                {/* Personal Details */}
-                <Card className="border-0 shadow-sm flex-grow-1">
-                  <Card.Body className="p-4">
-                    <div className="d-flex justify-content-between align-items-center mb-3">
-                      <h6 className="fw-bold mb-0">Personal Details</h6>
-                      <Button variant="link" className="p-0 text-primary text-xs text-decoration-none">
-                        Edit
-                      </Button>
-                    </div>
 
-                    <div className="d-flex flex-column gap-3 text-xs">
-                      <div>
-                        <span className="text-muted d-block">Email</span>
-                        <span className="text-dark fw-medium">sachinkumar@gmail.com</span>
-                      </div>
-                      <div>
-                        <span className="text-muted d-block">Phone</span>
-                        <span className="text-dark fw-medium">+91 98765 43210</span>
-                      </div>
-                      <div>
-                        <span className="text-muted d-block">Address</span>
-                        <span className="text-dark fw-medium">Pune, Maharashtra, India</span>
-                      </div>
-                      <div>
-                        <span className="text-muted d-block">Gender</span>
-                        <span className="text-dark fw-medium">Male</span>
-                      </div>
-                      <div>
-                        <span className="text-muted d-block">LinkedIn</span>
-                        <a href="#" className="text-primary text-decoration-none">linkedin.com/in/sachinkumar</a>
-                      </div>
-                      <div>
-                        <span className="text-muted d-block">GitHub</span>
-                        <a href="#" className="text-primary text-decoration-none">github.com/sachinkumar</a>
-                      </div>
-                    </div>
-                  </Card.Body>
-                </Card>
-              </div>
-            </Col>
-          </Row>
+        return (
+            words[0].charAt(0) +
+            words[words.length - 1].charAt(0)
+        ).toUpperCase();
 
-          {/* Featured Mentored Projects */}
-          <div className="mb-4">
-            <h6 className="fw-bold mb-3">Featured Mentored Projects</h6>
-            <Row className="g-3">
-              {[
-                {
-                  title: 'Campus Connect Platform',
-                  tech: ['React', 'Node.js', 'MongoDB'],
-                  desc: 'A platform connecting students and mentors for project collaboration.',
-                  team: 'Team Project • 3 Mentees'
-                },
-                {
-                  title: 'AI Resume Analyzer',
-                  tech: ['Python', 'NLP', 'Flask'],
-                  desc: 'AI-powered resume analyzer with smart suggestions and scoring.',
-                  team: 'Team Project • 4 Mentees'
-                },
-                {
-                  title: 'Task Management App',
-                  tech: ['React Native', 'Firebase'],
-                  desc: 'Cross-platform task management app with real-time sync.',
-                  team: 'Team Project • 2 Mentees'
-                }
-              ].map((proj, idx) => (
-                <Col key={idx} md={4} sm={6}>
-                  <Card className="border-0 shadow-sm h-100 overflow-hidden">
-                    <div className="project-card-image"></div>
-                    <Card.Body className="p-3">
-                      <h6 className="fw-bold mb-2">{proj.title}</h6>
-                      <div className="d-flex gap-1 mb-2">
-                        {proj.tech.map((t, i) => (
-                          <span key={i} className="tech-badge">{t}</span>
-                        ))}
-                      </div>
-                      <p className="text-muted text-xs mb-3">{proj.desc}</p>
-                      <div className="text-muted text-xs">{proj.team}</div>
-                    </Card.Body>
-                  </Card>
-                </Col>
-              ))}
-            </Row>
-          </div>
+    };
 
-          {/* Reviews & Recommendations */}
-          <div>
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <h6 className="fw-bold mb-0">Reviews & Recommendations</h6>
-              <Button variant="link" className="p-0 text-primary text-xs text-decoration-none">
-                View all reviews
-              </Button>
+
+    // =====================================================
+    // PROFILE STATE
+    // =====================================================
+
+    const [profile, setProfile] =
+        useState(null);
+
+    const [loading, setLoading] =
+        useState(true);
+
+    const [error, setError] =
+        useState("");
+
+    const [success, setSuccess] =
+        useState("");
+
+
+    // =====================================================
+    // PROJECT STATE
+    // =====================================================
+
+    const [projects, setProjects] =
+        useState([]);
+
+    const [projectsLoading, setProjectsLoading] =
+        useState(true);
+
+
+    // =====================================================
+    // DASHBOARD STATISTICS
+    // =====================================================
+
+    const [activeProjects, setActiveProjects] =
+        useState(0);
+
+    const [completedProjects, setCompletedProjects] =
+        useState(0);
+
+    const [pendingRequests, setPendingRequests] =
+        useState(0);
+
+
+    // =====================================================
+    // EDIT MODAL STATE
+    // =====================================================
+
+    const [showEditModal, setShowEditModal] =
+        useState(false);
+
+    const [saving, setSaving] =
+        useState(false);
+
+    const [editError, setEditError] =
+        useState("");
+
+
+    // =====================================================
+    // FORM STATE
+    // =====================================================
+
+    const [formData, setFormData] = useState({
+
+        name: "",
+        email: "",
+
+        designation: "",
+        bio: "",
+        phone: "",
+        location: "",
+
+        experience: "",
+        education: "",
+        specialization: "",
+
+        skills: "",
+        expertise: "",
+
+        linkedIn: "",
+        resume: "",
+
+        profileImage: "",
+
+    });
+
+
+    // =====================================================
+    // AUTH CONFIG
+    // =====================================================
+
+    const getAuthConfig = () => {
+
+        const token =
+            localStorage.getItem("token");
+
+
+        if (!token) {
+
+            throw new Error(
+                "Authentication token not found."
+            );
+
+        }
+
+
+        return {
+
+            headers: {
+
+                Authorization:
+                    `Bearer ${token}`,
+
+            },
+
+        };
+
+    };
+
+
+    // =====================================================
+    // FETCH MENTOR PROFILE
+    // =====================================================
+
+    const fetchMentorProfile = async () => {
+
+        try {
+
+            const config =
+                getAuthConfig();
+
+            const endpoint = isOwner
+                ? `${API_URL}/profile`
+                : `${API_URL}/${id}`;
+
+            const response =
+                await axios.get(
+                    endpoint,
+                    config
+                );
+
+
+            setProfile(
+                response.data?.data || null
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Failed to fetch mentor profile:",
+                error
+            );
+
+
+            setError(
+
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to load mentor profile."
+
+            );
+
+        }
+
+    };
+
+
+    // =====================================================
+    // FETCH MENTOR PROJECTS
+    // =====================================================
+
+    const fetchMentorProjects = async () => {
+
+        try {
+
+            setProjectsLoading(true);
+
+
+            const config =
+                getAuthConfig();
+
+
+            const endpoint = isOwner
+                ? `${PROJECT_API_URL}/mentor`
+                : `${PROJECT_API_URL}/mentor/${id}`;
+
+            const response =
+                await axios.get(
+                    endpoint,
+                    config
+                );
+
+
+            const projectData =
+                response.data?.data || [];
+
+
+            setProjects(projectData);
+
+
+            // ============================================
+            // CALCULATE PROJECT COUNTS
+            // ============================================
+
+            const active =
+                projectData.filter(
+                    (project) =>
+                        project.status === "Active"
+                ).length;
+
+
+            const completed =
+                projectData.filter(
+                    (project) =>
+                        project.status === "Completed"
+                ).length;
+
+
+            setActiveProjects(active);
+
+            setCompletedProjects(completed);
+
+
+        } catch (error) {
+
+            console.error(
+                "Failed to fetch mentor projects:",
+                error
+            );
+
+
+        } finally {
+
+            setProjectsLoading(false);
+
+        }
+
+    };
+
+
+    // =====================================================
+    // FETCH PENDING REQUESTS
+    // =====================================================
+
+    const fetchPendingRequests = async () => {
+
+        try {
+
+            const config =
+                getAuthConfig();
+
+
+            const response =
+                await axios.get(
+                    `${REQUEST_API_URL}/`,
+                    config
+                );
+
+
+            setPendingRequests(
+
+                response.data?.count ??
+                response.data?.data?.length ??
+                0
+
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Failed to fetch mentor requests:",
+                error
+            );
+
+
+            // Do not break the profile
+            setPendingRequests(0);
+
+        }
+
+    };
+
+
+    // =====================================================
+    // INITIAL DATA LOAD
+    // =====================================================
+
+    useEffect(() => {
+
+        const loadProfileData = async () => {
+
+            try {
+
+                setLoading(true);
+
+                setError("");
+
+
+                await Promise.all([
+
+                    fetchMentorProfile(),
+
+                    fetchMentorProjects(),
+
+                    isOwner
+                        ? fetchPendingRequests()
+                        : Promise.resolve(),
+
+                ]);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Failed to load mentor profile data:",
+                    error
+                );
+
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+
+        loadProfileData();
+
+    }, [id]);
+
+
+    // =====================================================
+    // OPEN EDIT MODAL
+    // =====================================================
+
+    const handleOpenEdit = () => {
+
+        if (!isOwner || !profile) {
+            return;
+        }
+
+
+        const user =
+            profile.user || {};
+
+
+        setFormData({
+
+            name:
+                user.name || "",
+
+            email:
+                user.email || "",
+
+
+            designation:
+                profile.designation || "",
+
+            bio:
+                profile.bio || "",
+
+            phone:
+                profile.phone || "",
+
+            location:
+                profile.location || "",
+
+
+            experience:
+                profile.experience || "",
+
+            education:
+                profile.education || "",
+
+            specialization:
+                profile.specialization || "",
+
+
+            skills:
+                profile.skills?.join(", ") || "",
+
+            expertise:
+                profile.expertise?.join(", ") || "",
+
+
+            linkedIn:
+                profile.linkedIn || "",
+
+            resume:
+                profile.resume || "",
+
+            profileImage:
+                profile.profileImage || "",
+
+        });
+
+
+        setEditError("");
+
+        setShowEditModal(true);
+
+    };
+
+
+    // =====================================================
+    // CLOSE EDIT MODAL
+    // =====================================================
+
+    const handleCloseEdit = () => {
+
+        if (saving) {
+            return;
+        }
+
+
+        setShowEditModal(false);
+
+        setEditError("");
+
+    };
+
+
+    // =====================================================
+    // HANDLE FORM INPUT
+    // =====================================================
+
+    const handleChange = (event) => {
+
+        const {
+            name,
+            value,
+        } = event.target;
+
+
+        setFormData((previous) => ({
+
+            ...previous,
+
+            [name]: value,
+
+        }));
+
+    };
+
+
+    // =====================================================
+    // UPDATE PROFILE
+    // =====================================================
+
+    const handleUpdateProfile = async (event) => {
+
+        event.preventDefault();
+
+        if (!isOwner) {
+            return;
+        }
+
+
+        try {
+
+            setSaving(true);
+
+            setEditError("");
+
+            setSuccess("");
+
+
+            const config =
+                getAuthConfig();
+
+
+            // ============================================
+            // CONVERT SKILLS
+            // ============================================
+
+            const skills =
+                formData.skills
+                    .split(",")
+                    .map((item) =>
+                        item.trim()
+                    )
+                    .filter(Boolean);
+
+
+            // ============================================
+            // CONVERT EXPERTISE
+            // ============================================
+
+            const expertise =
+                formData.expertise
+                    .split(",")
+                    .map((item) =>
+                        item.trim()
+                    )
+                    .filter(Boolean);
+
+
+            // ============================================
+            // UPDATE DATA
+            // ============================================
+
+            const updatedData = {
+
+                name:
+                    formData.name.trim(),
+
+                email:
+                    formData.email.trim(),
+
+                designation:
+                    formData.designation.trim(),
+
+                bio:
+                    formData.bio.trim(),
+
+                phone:
+                    formData.phone.trim(),
+
+                location:
+                    formData.location.trim(),
+
+                experience:
+                    formData.experience.trim(),
+
+                education:
+                    formData.education.trim(),
+
+                specialization:
+                    formData.specialization.trim(),
+
+                skills,
+
+                expertise,
+
+                linkedIn:
+                    formData.linkedIn.trim(),
+
+                resume:
+                    formData.resume.trim(),
+
+                profileImage:
+                    formData.profileImage.trim(),
+
+            };
+
+
+            // ============================================
+            // PUT REQUEST
+            // ============================================
+
+            const response =
+                await axios.put(
+                    `${API_URL}/profile`,
+                    updatedData,
+                    config
+                );
+
+
+            // ============================================
+            // UPDATE PROFILE STATE
+            // ============================================
+
+            setProfile(
+                response.data?.data
+            );
+
+
+            // ============================================
+            // CLOSE MODAL
+            // ============================================
+
+            setShowEditModal(false);
+
+
+            // ============================================
+            // SUCCESS MESSAGE
+            // ============================================
+
+            setSuccess(
+                "Profile updated successfully."
+            );
+
+
+            setTimeout(() => {
+
+                setSuccess("");
+
+            }, 3000);
+
+
+        } catch (error) {
+
+            console.error(
+                "Failed to update mentor profile:",
+                error
+            );
+
+
+            setEditError(
+
+                error.response?.data?.message ||
+                "Failed to update profile."
+
+            );
+
+
+        } finally {
+
+            setSaving(false);
+
+        }
+
+    };
+
+
+    // =====================================================
+    // LOADING STATE
+    // =====================================================
+
+    if (loading) {
+
+        return (
+
+            <div className="mentor-profile-state">
+
+                <Spinner
+                    animation="border"
+                    className="mentor-loading-spinner"
+                />
+
+                <p>
+                    Loading mentor profile...
+                </p>
+
             </div>
 
-            <Row className="g-3">
-              {[
-                {
-                  name: 'Neha Sharma',
-                  role: 'Project Manager at TCS',
-                  bg: '#fee2e2',
-                  color: '#ef4444',
-                  initials: 'NS',
-                  comment: 'Excellent communication and teamwork. Delivered the project on time with high quality.',
-                  date: 'Reviewed on 28 Apr 2024'
-                },
-                {
-                  name: 'Arjun Mehta',
-                  role: 'Senior ML Engineer at Microsoft',
-                  bg: '#dbeafe',
-                  color: '#3b82f6',
-                  initials: 'AM',
-                  badge: 'Mentor',
-                  comment: 'Sachin is a quick learner and shows great problem-solving skills. Very proactive and dedicated to his work.',
-                  date: 'Reviewed on 28 Apr 2024'
-                },
-                {
-                  name: 'Neha Sharma',
-                  role: 'Project Manager at TCS',
-                  bg: '#fee2e2',
-                  color: '#ef4444',
-                  initials: 'NS',
-                  badge: 'Team Lead',
-                  sub: 'Backend Developer',
-                  comment: 'Excellent communication and teamwork. Delivered the project on time with high quality.',
-                  date: 'Reviewed on 28 Apr 2024'
-                }
-              ].map((rev, idx) => (
-                <Col key={idx} md={4} sm={12}>
-                  <Card className="border-0 shadow-sm h-100">
-                    <Card.Body className="p-3">
-                      <div className="d-flex align-items-center justify-content-between mb-2">
-                        <div className="d-flex align-items-center gap-2">
-                          <div className="review-avatar" style={{ backgroundColor: rev.bg, color: rev.color }}>
-                            {rev.initials}
-                          </div>
-                          <div>
-                            <strong className="d-block text-dark text-xs">{rev.name}</strong>
-                            <span className="text-muted text-xs">{rev.role}</span>
-                          </div>
-                        </div>
-                        {rev.badge && <Badge bg="light" className="text-success border text-xs">{rev.badge}</Badge>}
-                      </div>
-                      <div className="text-warning text-xs mb-2">★★★★★</div>
-                      <p className="text-muted text-xs mb-3">{rev.comment}</p>
-                      <div className="text-muted text-xs" style={{ fontSize: '0.68rem' }}>{rev.date}</div>
+        );
+
+    }
+
+
+    // =====================================================
+    // ERROR STATE
+    // =====================================================
+
+    if (error) {
+
+        return (
+
+            <Container
+                className="mentor-error-container"
+            >
+
+                <Alert variant="danger">
+
+                    {error}
+
+                </Alert>
+
+            </Container>
+
+        );
+
+    }
+
+
+    // =====================================================
+    // PROFILE NOT FOUND
+    // =====================================================
+
+    if (!profile) {
+
+        return (
+
+            <Container
+                className="mentor-error-container"
+            >
+
+                <Alert variant="warning">
+
+                    Mentor profile not found.
+
+                </Alert>
+
+            </Container>
+
+        );
+
+    }
+
+
+    // =====================================================
+    // USER DATA
+    // =====================================================
+
+    const user =
+        profile.user || {};
+
+
+    // =====================================================
+    // PROFILE INITIALS
+    // =====================================================
+
+    const profileInitials =
+        getInitials(user.name);
+
+
+    // =====================================================
+    // PROJECT COUNTS
+    // =====================================================
+
+    const totalProjects =
+        projects.length;
+
+
+    // =====================================================
+    // STATISTICS
+    // =====================================================
+
+    const statistics = [
+
+        {
+            value: totalProjects,
+            label: "Projects Guided",
+            icon: <BsBriefcase />,
+            color: "purple",
+        },
+
+        {
+            value: activeProjects,
+            label: "Active Projects",
+            icon: <BsClock />,
+            color: "blue",
+        },
+
+        {
+            value: completedProjects,
+            label: "Completed Projects",
+            icon: <BsCheckCircle />,
+            color: "green",
+        },
+
+        {
+            value:
+                profile.experience || "0",
+            label: "Experience",
+            icon: <BsMortarboard />,
+            color: "yellow",
+        },
+
+    ];
+
+
+    // =====================================================
+    // EXPERTISE ICONS
+    // =====================================================
+
+    const expertiseIcons = [
+
+        <BsLaptop />,
+        <BsCodeSlash />,
+        <BsDatabase />,
+        <BsMortarboard />,
+
+    ];
+
+
+    const expertiseColors = [
+
+        "purple",
+        "blue",
+        "green",
+        "yellow",
+
+    ];
+
+
+    // =====================================================
+    // DISPLAY PROJECTS
+    // =====================================================
+    const completedProjectsList = projects
+        .filter(
+            (project) => project.status === "Completed"
+        )
+        .slice(0, 3);
+
+
+    // =====================================================
+    // MAIN UI
+    // =====================================================
+
+    return (
+
+        <div className="mentor-page-container">
+
+
+            <Container
+                fluid
+                className="mentor-container"
+            >
+
+
+                {/* =================================================
+                    SUCCESS MESSAGE
+                ================================================= */}
+
+                {success && (
+
+                    <Alert
+                        variant="success"
+                        className="mentor-success-alert"
+                    >
+
+                        <BsCheckCircle
+                            className="me-2"
+                        />
+
+                        {success}
+
+                    </Alert>
+
+                )}
+
+
+                {/* =================================================
+                    PROFILE BANNER
+                ================================================= */}
+
+                <Card className="mentor-banner-card">
+
+                    <Card.Body>
+
+                        <Row
+                            className="align-items-center"
+                        >
+
+
+                            {/* PROFILE IMAGE / INITIALS */}
+
+                            <Col
+                                xs={12}
+                                md={2}
+                                className="text-center"
+                            >
+
+                                <div className="profile-avatar">
+
+                                    {profile.profileImage ? (
+
+                                        <Image
+                                            src={
+                                                profile.profileImage
+                                            }
+                                            roundedCircle
+                                            className="profile-img"
+                                            alt={
+                                                user.name ||
+                                                "Mentor profile"
+                                            }
+                                        />
+
+                                    ) : (
+
+                                        <div
+                                            className="profile-initials"
+                                        >
+
+                                            {profileInitials}
+
+                                        </div>
+
+                                    )}
+
+                                </div>
+
+                            </Col>
+
+
+                            {/* PROFILE INFORMATION */}
+
+                            <Col
+                                xs={12}
+                                md={7}
+                                className="mentor-banner-info"
+                            >
+
+                                <h2 className="mentor-name">
+
+                                    {
+                                        user.name ||
+                                        "Mentor"
+                                    }
+
+                                </h2>
+
+
+                                <p className="mentor-designation">
+
+                                    {
+                                        profile.designation ||
+                                        "Mentor"
+                                    }
+
+                                </p>
+
+
+                                <p className="mentor-bio">
+
+                                    {
+                                        profile.bio ||
+                                        "No bio added yet."
+                                    }
+
+                                </p>
+
+
+                                {/* CONTACT INFORMATION */}
+
+                                <div
+                                    className="mentor-contact-info"
+                                >
+
+                                    {user.email && (
+
+                                        <span>
+
+                                            <BsEnvelope />
+
+                                            {user.email}
+
+                                        </span>
+
+                                    )}
+
+
+                                    {profile.phone && (
+
+                                        <span>
+
+                                            <BsTelephone />
+
+                                            {profile.phone}
+
+                                        </span>
+
+                                    )}
+
+
+                                    {profile.location && (
+
+                                        <span>
+
+                                            <BsGeoAlt />
+
+                                            {profile.location}
+
+                                        </span>
+
+                                    )}
+
+                                </div>
+
+
+                                {/* SKILLS */}
+
+                                {profile.skills?.length > 0 && (
+
+                                    <div
+                                        className="skills-container"
+                                    >
+
+                                        {profile.skills.map(
+                                            (
+                                                skill,
+                                                index
+                                            ) => (
+
+                                                <span
+                                                    className="skill-tag-pill"
+                                                    key={index}
+                                                >
+
+                                                    {skill}
+
+                                                </span>
+
+                                            )
+                                        )}
+
+                                    </div>
+
+                                )}
+
+                            </Col>
+
+
+                            {/* EDIT BUTTON */}
+
+                            <Col
+                                xs={12}
+                                md={3}
+                                className="mentor-banner-action"
+                            >
+
+                                {isOwner && (
+                                    <Button
+                                        className="edit-profile-btn"
+                                        onClick={
+                                            handleOpenEdit
+                                        }
+                                    >
+
+                                        <BsPencil />
+
+                                        <span>
+                                            Edit Profile
+                                        </span>
+
+                                    </Button>
+                                )}
+
+                            </Col>
+
+
+                        </Row>
+
                     </Card.Body>
-                  </Card>
-                </Col>
-              ))}
-            </Row>
-          </div>
-        </Container>
-      </div>
-      <Modal show={show} onHide={handleClose} centered size="lg">
-        <Modal.Header closeButton>
-          <Modal.Title>Edit Mentor Profile</Modal.Title>
-        </Modal.Header>
 
-        <Modal.Body>
-          <Form>
-            <Row>
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Full Name</Form.Label>
-                  <Form.Control defaultValue="Vijay Singhania" />
-                </Form.Group>
-              </Col>
+                </Card>
 
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Email</Form.Label>
-                  <Form.Control defaultValue="vijay@gmail.com" />
-                </Form.Group>
-              </Col>
 
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Phone</Form.Label>
-                  <Form.Control defaultValue="+91 9876543210" />
-                </Form.Group>
-              </Col>
+                {/* =================================================
+                    STATISTICS
+                ================================================= */}
 
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Location</Form.Label>
-                  <Form.Control defaultValue="Bengaluru, Karnataka" />
-                </Form.Group>
-              </Col>
+                <Row className="mentor-stats-row">
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Current Role</Form.Label>
-                  <Form.Control defaultValue="Senior Full Stack Developer @ Google" />
-                </Form.Group>
-              </Col>
+                    {statistics.map(
+                        (
+                            stat,
+                            index
+                        ) => (
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Education</Form.Label>
-                  <Form.Control defaultValue="B.Tech in Computer Science - IIT Bombay" />
-                </Form.Group>
-              </Col>
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={3}
+                                key={index}
+                            >
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Experience</Form.Label>
-                  <Form.Control defaultValue="8+ Years" />
-                </Form.Group>
-              </Col>
+                                <Card
+                                    className="mentor-stat-card"
+                                >
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Specialization</Form.Label>
-                  <Form.Control defaultValue="Web Development, System Design, AI/ML" />
-                </Form.Group>
-              </Col>
+                                    <Card.Body>
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Languages</Form.Label>
-                  <Form.Control defaultValue="English, Hindi" />
-                </Form.Group>
-              </Col>
+                                        <div
+                                            className={`stat-card-icon ${stat.color}`}
+                                        >
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>LinkedIn</Form.Label>
-                  <Form.Control defaultValue="linkedin.com/in/arjunmehta" />
-                </Form.Group>
-              </Col>
+                                            {stat.icon}
 
-              <Col md={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>About Me</Form.Label>
-                  <Form.Control
-                    as="textarea"
-                    rows={4}
-                    defaultValue="Passionate developer and mentor with 8+ years of experience building scalable web applications and helping students grow in their careers."
-                  />
-                </Form.Group>
-              </Col>
-            </Row>
-          </Form>
-        </Modal.Body>
+                                        </div>
 
-        <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
-            Cancel
-          </Button>
 
-          <Button
-            variant="primary"
-            onClick={() => {
-              alert("Profile Updated Successfully!");
-              handleClose();
-            }}
-          >
-            Save Changes
-          </Button>
-        </Modal.Footer>
-      </Modal>
-    </div>
-  );
+                                        <div
+                                            className="stat-content"
+                                        >
+
+                                            <h5>
+                                                {stat.value}
+                                            </h5>
+
+                                            <p>
+                                                {stat.label}
+                                            </p>
+
+                                        </div>
+
+                                    </Card.Body>
+
+                                </Card>
+
+                            </Col>
+
+                        )
+                    )}
+
+                </Row>
+
+
+                {/* =================================================
+                    ABOUT + PERSONAL INFORMATION
+                ================================================= */}
+
+                <Row className="mentor-section-row">
+
+
+                    {/* ABOUT */}
+
+                    <Col
+                        xs={12}
+                        lg={7}
+                    >
+
+                        <Card
+                            className="mentor-content-card h-100"
+                        >
+
+                            <Card.Body>
+
+                                <span
+                                    className="section-label"
+                                >
+                                    PROFILE
+                                </span>
+
+
+                                <h5
+                                    className="section-title"
+                                >
+                                    About Mentor
+                                </h5>
+
+
+                                <p
+                                    className="about-text"
+                                >
+
+                                    {
+                                        profile.bio ||
+                                        "No information has been added yet."
+                                    }
+
+                                </p>
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+
+                    {/* PERSONAL INFORMATION */}
+
+                    <Col
+                        xs={12}
+                        lg={5}
+                    >
+
+                        <Card
+                            className="mentor-content-card h-100"
+                        >
+
+                            <Card.Body>
+
+                                <span
+                                    className="section-label"
+                                >
+                                    DETAILS
+                                </span>
+
+
+                                <h5
+                                    className="section-title"
+                                >
+                                    Personal Information
+                                </h5>
+
+
+                                <div
+                                    className="personal-info-list"
+                                >
+
+                                    <div
+                                        className="personal-info-item"
+                                    >
+
+                                        <span
+                                            className="personal-info-label"
+                                        >
+                                            Experience
+                                        </span>
+
+
+                                        <span
+                                            className="personal-info-value"
+                                        >
+
+                                            {
+                                                profile.experience ||
+                                                "Not added"
+                                            }
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div
+                                        className="personal-info-item"
+                                    >
+
+                                        <span
+                                            className="personal-info-label"
+                                        >
+                                            Education
+                                        </span>
+
+
+                                        <span
+                                            className="personal-info-value"
+                                        >
+
+                                            {
+                                                profile.education ||
+                                                "Not added"
+                                            }
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div
+                                        className="personal-info-item"
+                                    >
+
+                                        <span
+                                            className="personal-info-label"
+                                        >
+                                            Specialization
+                                        </span>
+
+
+                                        <span
+                                            className="personal-info-value"
+                                        >
+
+                                            {
+                                                profile.specialization ||
+                                                "Not added"
+                                            }
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div
+                                        className="personal-info-item"
+                                    >
+
+                                        <span
+                                            className="personal-info-label"
+                                        >
+                                            Location
+                                        </span>
+
+
+                                        <span
+                                            className="personal-info-value"
+                                        >
+
+                                            {profile.location && (
+
+                                                <BsGeoAlt
+                                                    className="location-icon"
+                                                />
+
+                                            )}
+
+                                            {
+                                                profile.location ||
+                                                "Not added"
+                                            }
+
+                                        </span>
+
+                                    </div>
+
+
+                                </div>
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+                </Row>
+
+
+                {/* =================================================
+                    EXPERTISE + PROFESSIONAL LINKS
+                ================================================= */}
+
+                <Row className="mentor-section-row">
+
+
+                    {/* CORE EXPERTISE */}
+
+                    <Col
+                        xs={12}
+                        lg={7}
+                    >
+
+                        <Card
+                            className="mentor-content-card h-100"
+                        >
+
+                            <Card.Body>
+
+                                <span
+                                    className="section-label"
+                                >
+                                    SPECIALIZATION
+                                </span>
+
+
+                                <h5
+                                    className="section-title"
+                                >
+                                    Core Expertise
+                                </h5>
+
+
+                                {profile.expertise?.length > 0 ? (
+
+                                    <Row className="g-3">
+
+                                        {profile.expertise.map(
+                                            (
+                                                item,
+                                                index
+                                            ) => (
+
+                                                <Col
+                                                    xs={12}
+                                                    sm={6}
+                                                    key={index}
+                                                >
+
+                                                    <div
+                                                        className="expertise-item"
+                                                    >
+
+                                                        <span
+                                                            className={`expertise-icon ${expertiseColors[index % expertiseColors.length]}`}
+                                                        >
+
+                                                            {
+                                                                expertiseIcons[
+                                                                index %
+                                                                expertiseIcons.length
+                                                                ]
+                                                            }
+
+                                                        </span>
+
+
+                                                        <span>
+                                                            {item}
+                                                        </span>
+
+                                                    </div>
+
+                                                </Col>
+
+                                            )
+                                        )}
+
+                                    </Row>
+
+                                ) : (
+
+                                    <div
+                                        className="empty-section"
+                                    >
+                                        No expertise added yet.
+                                    </div>
+
+                                )}
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+
+                    {/* PROFESSIONAL LINKS */}
+
+                    <Col
+                        xs={12}
+                        lg={5}
+                    >
+
+                        <Card
+                            className="mentor-content-card h-100"
+                        >
+
+                            <Card.Body>
+
+                                <span
+                                    className="section-label"
+                                >
+                                    ONLINE PRESENCE
+                                </span>
+
+
+                                <h5
+                                    className="section-title"
+                                >
+                                    Professional Links
+                                </h5>
+
+
+                                <div
+                                    className="professional-links"
+                                >
+
+
+                                    {/* LINKEDIN */}
+
+                                    <div
+                                        className="professional-link-item"
+                                    >
+
+                                        <div
+                                            className="professional-link-icon linkedin"
+                                        >
+
+                                            <BsLinkedin />
+
+                                        </div>
+
+
+                                        <div
+                                            className="professional-link-content"
+                                        >
+
+                                            <span>
+                                                LinkedIn
+                                            </span>
+
+
+                                            {profile.linkedIn ? (
+
+                                                <a
+                                                    href={
+                                                        profile.linkedIn
+                                                    }
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                >
+
+                                                    View Profile
+
+                                                    <BsArrowUpRight />
+
+                                                </a>
+
+                                            ) : (
+
+                                                <small>
+                                                    Not added
+                                                </small>
+
+                                            )}
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {/* RESUME */}
+
+                                    <div
+                                        className="professional-link-item"
+                                    >
+
+                                        <div
+                                            className="professional-link-icon resume"
+                                        >
+
+                                            <BsFileEarmarkText />
+
+                                        </div>
+
+
+                                        <div
+                                            className="professional-link-content"
+                                        >
+
+                                            <span>
+                                                Resume
+                                            </span>
+
+
+                                            {profile.resume ? (
+
+                                                <a
+                                                    href={
+                                                        profile.resume
+                                                    }
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                >
+
+                                                    View Resume
+
+                                                    <BsArrowUpRight />
+
+                                                </a>
+
+                                            ) : (
+
+                                                <small>
+                                                    Not added
+                                                </small>
+
+                                            )}
+
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+                </Row>
+
+
+                {/* =================================================
+                    PROJECTS
+                ================================================= */}
+
+                <Row className="mentor-section-row">
+
+                    <Col xs={12}>
+
+                        <Card className="mentor-content-card">
+
+                            <Card.Body>
+
+                                {/* PROJECT HEADER */}
+
+                                <div className="section-header">
+
+                                    <div>
+
+                                        <span className="section-label">
+                                            WORK
+                                        </span>
+
+                                        <h5 className="section-title mb-0">
+                                            Completed Projects
+                                        </h5>
+
+                                    </div>
+
+                                </div>
+
+
+                                {/* PROJECT CONTENT */}
+
+                                {projectsLoading ? (
+
+                                    <div className="text-center py-4">
+
+                                        <Spinner
+                                            animation="border"
+                                            size="sm"
+                                        />
+
+                                    </div>
+
+                                ) : completedProjectsList.length > 0 ? (
+
+                                    <Row className="g-3">
+
+                                        {completedProjectsList.map(
+                                            (project, index) => (
+
+                                                <Col
+                                                    xs={12}
+                                                    md={6}
+                                                    lg={4}
+                                                    key={
+                                                        project._id ||
+                                                        project.id ||
+                                                        index
+                                                    }
+                                                >
+
+                                                    <div className="mentor-project-card">
+
+                                                        {/* PROJECT ICON */}
+
+                                                        <div className="project-card-top">
+
+                                                            <div className="project-icon">
+
+                                                                <BsCheckCircle />
+
+                                                            </div>
+
+                                                        </div>
+
+
+                                                        {/* TITLE */}
+
+                                                        <h6 className="project-title">
+
+                                                            {
+                                                                project.title ||
+                                                                project.name ||
+                                                                "Untitled Project"
+                                                            }
+
+                                                        </h6>
+
+
+                                                        {/* DESCRIPTION */}
+
+                                                        <p className="project-description">
+
+                                                            {
+                                                                project.description
+                                                                    ? project.description.length > 120
+                                                                        ? `${project.description.substring(
+                                                                            0,
+                                                                            120
+                                                                        )}...`
+                                                                        : project.description
+                                                                    : "No project description available."
+                                                            }
+
+                                                        </p>
+
+
+                                                        {/* TECHNOLOGIES */}
+
+                                                        <div className="project-technologies">
+
+                                                            {project.technologies?.length > 0 ? (
+
+                                                                project.technologies
+                                                                    .slice(0, 3)
+                                                                    .map(
+                                                                        (
+                                                                            tech,
+                                                                            techIndex
+                                                                        ) => (
+
+                                                                            <span
+                                                                                key={
+                                                                                    techIndex
+                                                                                }
+                                                                            >
+
+                                                                                {
+                                                                                    typeof tech ===
+                                                                                        "string"
+                                                                                        ? tech
+                                                                                        : tech.name ||
+                                                                                        tech.title ||
+                                                                                        "Technology"
+                                                                                }
+
+                                                                            </span>
+
+                                                                        )
+                                                                    )
+
+                                                            ) : (
+
+                                                                <span>
+                                                                    Completed Project
+                                                                </span>
+
+                                                            )}
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </Col>
+
+                                            )
+                                        )}
+
+                                    </Row>
+
+                                ) : (
+
+                                    <div className="empty-section text-center py-4">
+
+                                        <BsBriefcase
+                                            size={30}
+                                            className="mb-2"
+                                        />
+
+                                        <p className="mb-0">
+                                            No completed projects yet.
+                                        </p>
+
+                                    </div>
+
+                                )}
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+                </Row>
+
+
+            </Container>
+
+
+            {/* =====================================================
+                EDIT PROFILE MODAL
+            ====================================================== */}
+
+            {isOwner && (
+                <Modal
+                    show={showEditModal}
+                    onHide={handleCloseEdit}
+                    centered
+                    size="lg"
+                    className="mentor-edit-modal"
+                >
+
+                <Modal.Header closeButton>
+
+                    <Modal.Title>
+                        Edit Mentor Profile
+                    </Modal.Title>
+
+                </Modal.Header>
+
+
+                <Form
+                    onSubmit={
+                        handleUpdateProfile
+                    }
+                >
+
+                    <Modal.Body
+                        className="mentor-edit-modal-body"
+                    >
+
+
+                        {editError && (
+
+                            <Alert
+                                variant="danger"
+                            >
+                                {editError}
+                            </Alert>
+
+                        )}
+
+
+                        {/* =====================================
+                            BASIC INFORMATION
+                        ===================================== */}
+
+                        <h6
+                            className="edit-section-title"
+                        >
+                            Basic Information
+                        </h6>
+
+
+                        <Row className="g-3">
+
+
+                            {/* NAME */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Full Name
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="name"
+                                        value={
+                                            formData.name
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                        required
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* EMAIL */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Email
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="email"
+                                        name="email"
+                                        value={
+                                            formData.email
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                        required
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* PHONE */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Phone
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="phone"
+                                        minLength={10}
+                                        maxLength={10}
+                                        value={
+                                            formData.phone
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* LOCATION */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Location
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="location"
+                                        value={
+                                            formData.location
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+                        </Row>
+
+
+                        <hr />
+
+
+                        {/* =====================================
+                            PROFESSIONAL INFORMATION
+                        ===================================== */}
+
+                        <h6
+                            className="edit-section-title"
+                        >
+                            Professional Information
+                        </h6>
+
+
+                        <Row className="g-3">
+
+
+                            {/* DESIGNATION */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Designation
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="designation"
+                                        value={
+                                            formData.designation
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                        required
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* EXPERIENCE */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Experience
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="experience"
+                                        placeholder="e.g. 5+ Years"
+                                        value={
+                                            formData.experience
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* EDUCATION */}
+
+                            <Col xs={12}>
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Education
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="education"
+                                        value={
+                                            formData.education
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* SPECIALIZATION */}
+
+                            <Col xs={12}>
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Specialization
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="specialization"
+                                        value={
+                                            formData.specialization
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* BIO */}
+
+                            <Col xs={12}>
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        About / Bio
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        as="textarea"
+                                        rows={4}
+                                        name="bio"
+                                        value={
+                                            formData.bio
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+                        </Row>
+
+
+                        <hr />
+
+
+                        {/* =====================================
+                            SKILLS & EXPERTISE
+                        ===================================== */}
+
+                        <h6
+                            className="edit-section-title"
+                        >
+                            Skills & Expertise
+                        </h6>
+
+
+                        <Row className="g-3">
+
+
+                            {/* SKILLS */}
+
+                            <Col xs={12}>
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Skills
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="skills"
+                                        placeholder="React, Node.js, MongoDB, JavaScript"
+                                        value={
+                                            formData.skills
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                    <Form.Text>
+                                        Separate skills with commas.
+                                    </Form.Text>
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* EXPERTISE */}
+
+                            <Col xs={12}>
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Core Expertise
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="text"
+                                        name="expertise"
+                                        placeholder="Frontend Development, Backend Development"
+                                        value={
+                                            formData.expertise
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                    <Form.Text>
+                                        Separate expertise with commas.
+                                    </Form.Text>
+
+                                </Form.Group>
+
+                            </Col>
+
+                        </Row>
+
+
+                        <hr />
+
+
+                        {/* =====================================
+                            PROFESSIONAL LINKS
+                        ===================================== */}
+
+                        <h6
+                            className="edit-section-title"
+                        >
+                            Professional Links
+                        </h6>
+
+
+                        <Row className="g-3">
+
+
+                            {/* LINKEDIN */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        LinkedIn URL
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="url"
+                                        name="linkedIn"
+                                        placeholder="https://linkedin.com/in/..."
+                                        value={
+                                            formData.linkedIn
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* RESUME */}
+
+                            <Col
+                                xs={12}
+                                md={6}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Resume URL
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="url"
+                                        name="resume"
+                                        placeholder="https://..."
+                                        value={
+                                            formData.resume
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            {/* PROFILE IMAGE */}
+
+                            <Col xs={12}>
+
+                                <Form.Group>
+
+                                    <Form.Label>
+                                        Profile Image URL
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="url"
+                                        name="profileImage"
+                                        placeholder="https://..."
+                                        value={
+                                            formData.profileImage
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                        </Row>
+
+
+                    </Modal.Body>
+
+
+                    {/* =====================================
+                        FOOTER
+                    ===================================== */}
+
+                    <Modal.Footer>
+
+                        <Button
+                            variant="secondary"
+                            type="button"
+                            onClick={
+                                handleCloseEdit
+                            }
+                            disabled={saving}
+                        >
+                            Cancel
+                        </Button>
+
+
+                        <Button
+                            type="submit"
+                            className="save-profile-btn"
+                            disabled={saving}
+                        >
+
+                            {saving ? (
+
+                                <>
+
+                                    <Spinner
+                                        size="sm"
+                                        animation="border"
+                                        className="me-2"
+                                    />
+
+                                    Saving...
+
+                                </>
+
+                            ) : (
+
+                                "Save Changes"
+
+                            )}
+
+                        </Button>
+
+                    </Modal.Footer>
+
+                    </Form>
+
+                </Modal>
+            )}
+
+        </div>
+
+    );
+
 };
+
 
 export default MentorProfile;

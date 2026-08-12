@@ -7,6 +7,7 @@ import Platform from "./Platform"
 const HomePage = () => {
     return (
         <>
+        
             <NavBar />
             <Hero />
             <About />

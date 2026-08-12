@@ -17,7 +17,7 @@ const Hero = () => {
     <section id="Home">
       <section className="hero">
 
-        <Container>
+        <Container fluid className="px-5 pt-4">
 
           <Row className="align-items-center">
 

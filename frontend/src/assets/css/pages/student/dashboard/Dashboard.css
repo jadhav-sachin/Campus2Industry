@@ -1,0 +1,90 @@
+.dashboard-page {
+  padding: 0% !important;
+  margin: 0%;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+  background: linear-gradient(135deg, #f4f3ff 0%, #ffffff 100%);
+  border: 1px solid #e9e8f9;
+}
+
+.profile-avatar-large {
+  width: 80px;
+  height: 80px;
+}
+
+.welcome-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Icon Wrappers */
+.icon-wrapper {
+  min-width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom Colors mapping to the image */
+.icon-purple {
+  background-color: #f3f0ff;
+  color: #6a58f6;
+}
+
+.icon-green {
+  background-color: #e6f7eb;
+  color: #21a162;
+}
+
+.icon-orange {
+  background-color: #fff3e5;
+  color: #fd7e14;
+}
+
+.icon-blue {
+  background-color: #eaf1ff;
+  color: #3d7eff;
+}
+
+.icon-purple-solid {
+  background-color: #e5e1fc;
+  color: #5a4bda !important;
+}
+
+/* Quick Action Buttons */
+.quick-action-btn {
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent !important;
+  cursor: pointer;
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+  border: 1px solid #e9e8f9 !important;
+}
+
+/* Tip Banner */
+.tip-banner {
+  background-color: #f6f5ff;
+  border: 1px solid #e9e8f9;
+}
+
+.tip-title {
+  color: #5a4bda;
+}
+
+.tip-btn {
+  border-color: #5a4bda;
+  color: #5a4bda;
+  white-space: nowrap;
+}
+
+.tip-btn:hover {
+  background-color: #5a4bda;
+  color: white;
+}

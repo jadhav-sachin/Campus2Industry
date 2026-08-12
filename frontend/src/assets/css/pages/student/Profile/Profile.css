@@ -1,0 +1,922 @@
+/* =====================================================
+   STUDENT PROFILE
+===================================================== */
+
+.student-profile-page {
+    width: 100%;
+    padding: 5px 0 40px;
+    color: #14213d;
+}
+
+
+/* =====================================================
+   PROFILE HEADER
+===================================================== */
+
+.student-profile-header {
+    min-height: 270px;
+    padding: 38px 48px;
+    margin-bottom: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 38px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        110deg,
+        #11102f 0%,
+        #25205f 48%,
+        #40358f 100%
+    );
+
+    color: white;
+
+    box-shadow:
+        0 14px 32px rgba(52, 45, 130, 0.16);
+}
+
+
+/* Avatar */
+
+.student-profile-avatar {
+    width: 155px;
+    height: 155px;
+    min-width: 155px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #5b45f5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+    font-weight: 700;
+
+    overflow: hidden;
+
+    border: 5px solid rgba(255, 255, 255, 0.18);
+}
+
+.student-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Main profile information */
+
+.student-profile-main {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Header title */
+
+.student-profile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+.student-profile-heading h1 {
+    margin: 0;
+
+    font-size: 32px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+.student-profile-heading p {
+    margin: 6px 0 18px;
+
+    font-size: 17px;
+
+    color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* Edit button */
+
+.student-edit-profile-btn {
+    background: #0d6efd;
+    border: none;
+
+    padding: 10px 17px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    white-space: nowrap;
+}
+
+.student-edit-profile-btn:hover {
+    background: #0b5ed7;
+}
+
+
+/* Profile information */
+
+.student-profile-info {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px 26px;
+
+    margin-bottom: 17px;
+}
+
+.student-profile-info span {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.student-profile-info svg {
+    font-size: 14px;
+}
+
+
+/* Skill pills */
+
+.student-profile-skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.student-profile-skill-pills span {
+    padding: 6px 15px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.student-profile-stats {
+    margin-bottom: 30px;
+}
+
+.profile-stat-card {
+    height: 100%;
+    min-height: 155px;
+
+    border: 1px solid #dce1eb;
+
+    border-radius: 9px;
+
+    text-align: center;
+
+    box-shadow:
+        0 6px 18px rgba(24, 37, 65, 0.05);
+}
+
+.profile-stat-card .card-body {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Stat icons */
+
+.profile-stat-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+
+    margin-bottom: 12px;
+}
+
+.profile-stat-icon.active {
+    background: #e8f0ff;
+    color: #2864dc;
+}
+
+.profile-stat-icon.completed {
+    background: #e7faef;
+    color: #13a052;
+}
+
+.profile-stat-icon.certificate {
+    background: #fff2e3;
+    color: #f27a18;
+}
+
+
+/* Stat numbers */
+
+.profile-stat-card h2 {
+    margin: 0;
+
+    font-size: 30px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    color: #14213d;
+}
+
+.profile-stat-card p {
+    margin: 5px 0 0;
+
+    color: #60708c;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   COMMON PROFILE CARD
+===================================================== */
+
+.student-profile-card {
+    border: 1px solid #d9dee8;
+
+    border-radius: 8px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 5px 16px rgba(25, 35, 60, 0.035);
+
+    background: #ffffff;
+}
+
+.student-profile-card .card-body {
+    padding: 25px;
+}
+
+
+/* Section heading */
+
+.student-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 21px;
+}
+
+.student-section-heading h3 {
+    margin: 0;
+
+    font-size: 25px;
+
+    line-height: 1.25;
+
+    font-weight: 650;
+
+    color: #14213d;
+}
+
+.section-icon {
+    margin-right: 9px;
+
+    color: #2864dc;
+
+    font-size: 20px;
+}
+
+.certificate-heading-icon {
+    color: #f27a18;
+}
+
+
+/* =====================================================
+   ABOUT ME
+===================================================== */
+
+.student-about-text {
+    min-height: 40px;
+
+    margin-bottom: 24px;
+
+    color: #60708c;
+
+    font-size: 15px;
+
+    line-height: 1.65;
+}
+
+
+/* Languages */
+
+.language-box {
+    min-height: 88px;
+
+    padding: 18px 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    border-radius: 17px;
+
+    background: #f6f8fd;
+}
+
+.language-icon {
+    width: 52px;
+    height: 52px;
+
+    min-width: 52px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #6547f5;
+
+    color: white;
+
+    font-size: 19px;
+}
+
+.language-box div:last-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.language-box span {
+    color: #8492aa;
+
+    font-size: 14px;
+}
+
+.language-box strong {
+    font-size: 16px;
+
+    color: #14213d;
+}
+
+
+/* =====================================================
+   TECHNICAL SKILLS
+===================================================== */
+
+.skill-display-card {
+    min-height: 105px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    border-radius: 17px;
+
+    background: #f6f8fd;
+}
+
+.skill-display-icon {
+    width: 54px;
+    height: 54px;
+
+    min-width: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: white;
+
+    color: #5367db;
+
+    font-size: 22px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.045);
+}
+
+.skill-display-card strong {
+    font-size: 16px;
+
+    color: #14213d;
+}
+
+
+/* =====================================================
+   EDUCATION / CERTIFICATES / SOCIAL
+   EQUAL HEIGHT ROW
+===================================================== */
+
+.profile-bottom-row {
+    display: flex;
+
+    align-items: stretch;
+}
+
+
+/*
+   Every Bootstrap column becomes a flex
+   container so its card can stretch.
+*/
+
+.profile-bottom-row > [class*="col-"] {
+    display: flex;
+    align-items: stretch;
+}
+
+
+/*
+   Every card fills the complete height
+   of its column.
+*/
+
+.profile-bottom-row .equal-profile-card {
+    width: 100%;
+    height: 100%;
+
+    margin-bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*
+   Card body also fills the card.
+*/
+
+.profile-bottom-row .equal-profile-card .card-body {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================================
+   EDUCATION
+===================================================== */
+
+.education-item {
+    display: flex;
+
+    gap: 16px;
+
+    min-height: 150px;
+}
+
+.education-line {
+    position: relative;
+
+    width: 22px;
+    min-width: 22px;
+}
+
+.education-line::after {
+    content: "";
+
+    position: absolute;
+
+    left: 9px;
+    top: 17px;
+
+    width: 3px;
+
+    height: calc(100% - 17px);
+
+    background: #5c4ee5;
+}
+
+.education-dot {
+    position: relative;
+
+    z-index: 2;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 4px solid #6547f5;
+
+    box-shadow:
+        0 0 0 4px #ebe9ff;
+}
+
+.education-item h4 {
+    margin: 0 0 6px;
+
+    font-size: 19px;
+
+    font-weight: 700;
+}
+
+.education-item p {
+    margin: 0 0 12px;
+
+    color: #6547f5;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+.education-item span {
+    color: #697891;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CERTIFICATES
+===================================================== */
+
+.certificate-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.certificate-display-item {
+    padding: 18px;
+
+    border-radius: 16px;
+
+    background: #f6f8fd;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.certificate-display-item strong {
+    font-size: 16px;
+
+    color: #14213d;
+}
+
+.certificate-display-item span {
+    color: #6547f5;
+
+    font-size: 14px;
+}
+
+.certificate-display-item a {
+    width: fit-content;
+
+    margin-top: 2px;
+
+    color: #2864dc;
+
+    font-size: 13px;
+
+    text-decoration: none;
+}
+
+.certificate-display-item a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   SOCIAL LINKS
+===================================================== */
+
+.social-link-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.social-link-item {
+    min-height: 68px;
+
+    padding: 10px 13px;
+
+    border-radius: 15px;
+
+    background: #f6f8fd;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.social-link-icon {
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1769aa;
+
+    color: white;
+
+    font-size: 20px;
+}
+
+.social-link-item:nth-child(2)
+.social-link-icon {
+    background: #24292f;
+}
+
+.social-link-item:nth-child(3)
+.social-link-icon {
+    background: #6547f5;
+}
+
+.social-link-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.social-link-content strong {
+    font-size: 15px;
+}
+
+.social-link-content span {
+    color: #7b879b;
+
+    font-size: 13px;
+}
+
+.social-link-content a {
+    color: #2864dc;
+
+    font-size: 13px;
+
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-profile-state {
+    min-height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #7d8aa0;
+
+    background: #f8f9fc;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   FEATURED PROJECTS
+===================================================== */
+
+.student-featured-projects {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/*
+   If FeaturedProjects uses .section-title
+*/
+
+.student-featured-projects .section-title {
+    margin-bottom: 20px;
+}
+
+.student-featured-projects .section-title h4 {
+    font-size: 25px;
+
+    font-weight: 650;
+
+    color: #14213d;
+}
+
+
+/* =====================================================
+   EDIT PROFILE MODAL
+===================================================== */
+
+.edit-profile-section {
+    padding: 21px 0;
+
+    border-bottom: 1px solid #e6e9ef;
+}
+
+.edit-profile-section:last-child {
+    border-bottom: none;
+}
+
+.edit-profile-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 18px;
+
+    color: #14213d;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+.edit-profile-heading svg {
+    color: #5367db;
+}
+
+.certificate-edit-item {
+    padding: 18px;
+
+    margin-bottom: 14px;
+
+    border-radius: 11px;
+
+    background: #f7f8fc;
+}
+
+
+/* =====================================================
+   LOADING / ERROR
+===================================================== */
+
+.student-profile-loading {
+    min-height: 400px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #64748b;
+}
+
+.student-profile-message {
+    padding: 25px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .student-profile-header {
+        padding: 32px;
+
+        gap: 28px;
+    }
+
+    .student-profile-avatar {
+        width: 135px;
+        height: 135px;
+
+        min-width: 135px;
+    }
+
+    .student-profile-heading h1 {
+        font-size: 29px;
+    }
+
+    .student-profile-heading p {
+        font-size: 16px;
+    }
+
+    .student-section-heading h3 {
+        font-size: 23px;
+    }
+
+    /*
+       At tablet size the bottom cards
+       can remain equal height.
+    */
+
+    .profile-bottom-row > [class*="col-"] {
+        display: flex;
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .student-profile-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 28px 22px;
+    }
+
+    .student-profile-avatar {
+        align-self: center;
+    }
+
+    .student-profile-main {
+        width: 100%;
+    }
+
+    .student-profile-heading {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .student-edit-profile-btn {
+        width: 100%;
+    }
+
+    .student-profile-heading h1 {
+        font-size: 27px;
+    }
+
+    .student-profile-info {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .student-profile-card .card-body {
+        padding: 21px;
+    }
+
+    .student-section-heading h3 {
+        font-size: 22px;
+    }
+
+    /*
+       On mobile, cards stack naturally.
+    */
+
+    .profile-bottom-row > [class*="col-"] {
+        display: block;
+    }
+
+    .profile-bottom-row .equal-profile-card {
+        height: auto;
+    }
+}

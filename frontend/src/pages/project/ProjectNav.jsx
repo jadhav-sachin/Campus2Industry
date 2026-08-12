@@ -1,23 +1,38 @@
 import Nav from "react-bootstrap/Nav";
+
 import "./ProjectNav.css";
 
-const NavTabs = ({ tabs, activeTab, onTabChange }) => {
+const ProjectNav = ({
+  tabs,
+  activeTab,
+  onTabChange,
+}) => {
+
   return (
-    <Nav className="nav-tabs-custom">
+    <Nav className="project-nav">
+
       {tabs.map((tab) => (
         <Nav.Item key={tab.key}>
+
           <Nav.Link
-            className={`nav-tab ${
-              activeTab === tab.key ? "active-tab" : ""
-            }`}
-            onClick={() => onTabChange(tab.key)}
+            href="#"
+            className={`nav-tab ${activeTab === tab.key
+                ? "active-tab"
+                : ""
+              }`}
+            onClick={(e) => {
+              e.preventDefault();
+              onTabChange(tab.key);
+            }}
           >
             {tab.label}
           </Nav.Link>
+
         </Nav.Item>
       ))}
+
     </Nav>
   );
 };
 
-export default NavTabs;
+export default ProjectNav;

@@ -1,423 +1,1464 @@
-/* ===============================
-   PAGE
-=================================*/
-.mentor-page-container{
-    min-height:100vh;
-    background:#eef3f9;
-    padding-bottom:40px;
+/* =========================================================
+   MENTOR PROFILE PAGE
+========================================================= */
+
+.mentor-page-container {
+    min-height: 100vh;
+    background: #f6f7fb;
+    padding: 28px 0 50px;
 }
 
-/* ===============================
-   CARDS
-=================================*/
+.mentor-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
 
-.card{
-    border:none !important;
-    border-radius:22px !important;
-    overflow:hidden;
-    transition:.35s;
+
+/* =========================================================
+   SUCCESS ALERT
+========================================================= */
+
+.mentor-success-alert {
+    margin-bottom: 18px;
+
+    border: 0;
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   PROFILE BANNER
+========================================================= */
+
+.mentor-banner-card {
+    border: 0;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    background: linear-gradient(135deg,
+            #101126 0%,
+            #242052 55%,
+            #39317d 100%);
+
     box-shadow:
-    0 8px 25px rgba(15,23,42,.06);
+        0 8px 30px rgba(25, 28, 58, 0.12);
 }
 
-.card:hover{
-    transform:translateY(-6px);
+.mentor-banner-card .card-body {
+    padding: 30px;
+}
+
+
+/* =========================================================
+   PROFILE IMAGE
+========================================================= */
+
+.mentor-avatar-lg {
+    width: 125px;
+    height: 125px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: #6040db;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 58px;
+
+    overflow: hidden;
+
+    border: 4px solid rgba(255, 255, 255, 0.2);
+}
+
+.mentor-profile-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   BANNER INFORMATION
+========================================================= */
+
+.mentor-banner-info {
+    padding: 8px 15px;
+}
+
+.mentor-name {
+    margin: 0 0 6px;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+.mentor-designation {
+    margin: 0 0 12px;
+
+    color: #d9d6f7;
+
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+.mentor-bio {
+    max-width: 700px;
+
+    margin: 0 0 15px;
+
+    color: #dddcef;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CONTACT INFORMATION
+========================================================= */
+
+.mentor-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-bottom: 15px;
+}
+
+.mentor-contact-info span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #dcd9f4;
+
+    font-size: 13px;
+}
+
+.mentor-contact-info svg {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BANNER SKILLS
+========================================================= */
+
+.skills-container {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+.skill-tag-pill {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   EDIT PROFILE BUTTON
+========================================================= */
+
+.mentor-banner-action {
+    display: flex;
+
+    justify-content: flex-end;
+}
+
+.edit-profile-btn {
+    width: auto;
+
+    min-width: 145px;
+
+    padding: 11px 18px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #2d2765;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.edit-profile-btn:hover,
+.edit-profile-btn:focus {
+    background: #f0edff;
+
+    color: #5138bd;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.mentor-stats-row {
+    margin-top: 30px !important;
+    margin-bottom: 24px;
+
+    row-gap: 14px;
+}
+
+.mentor-stat-card {
+    height: 100%;
+
+    border: 0;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
     box-shadow:
-    0 18px 40px rgba(15,23,42,.12);
+        0 5px 20px rgba(29, 32, 57, 0.06);
+
+    transition: 0.2s ease;
+}
+
+.mentor-stat-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(29, 32, 57, 0.09);
+}
+
+.mentor-stat-card .card-body {
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
 }
 
 
-/* ===============================
-   HERO BANNER
-=================================*/
+/* =========================================================
+   STAT ICONS
+========================================================= */
 
-.mentor-banner-card{
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
 
-background:
-linear-gradient(130deg,#1d4ed8,#2563eb,#4338ca);
+    flex-shrink: 0;
 
-color:white;
-border-radius:26px !important;
-overflow:hidden;
-position:relative;
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
 }
 
-.mentor-banner-card::before{
-
-content:"";
-
-position:absolute;
-
-width:350px;
-height:350px;
-
-background:rgba(255,255,255,.08);
-
-border-radius:50%;
-
-right:-100px;
-
-top:-120px;
-
+.stat-card-icon.purple {
+    background: #eeeaff;
+    color: #7040ed;
 }
 
-.mentor-banner-card::after{
-
-content:"";
-
-position:absolute;
-
-width:220px;
-height:220px;
-
-background:rgba(255,255,255,.05);
-
-left:-60px;
-bottom:-80px;
-
-border-radius:50%;
-
+.stat-card-icon.blue {
+    background: #e8f0ff;
+    color: #3678df;
 }
 
-
-/* ===============================
-PROFILE IMAGE
-================================*/
-
-.mentor-avatar-lg{
-
-width:130px;
-height:130px;
-
-background:white !important;
-
-border:5px solid rgba(255,255,255,.25);
-
-box-shadow:
-
-0 12px 30px rgba(0,0,0,.25);
-
+.stat-card-icon.green {
+    background: #e1f8ee;
+    color: #18a978;
 }
 
-.mentor-avatar-lg svg{
+.stat-card-icon.yellow {
+    background: #fff4d7;
+    color: #d69608;
+}
 
-color:#2563eb !important;
+.stat-content h5 {
+    margin: 0 0 3px;
 
+    color: #1c2740;
+
+    font-size: 23px;
+
+    font-weight: 700;
+}
+
+.stat-content p {
+    margin: 0;
+
+    color: #7a8498;
+
+    font-size: 12px;
 }
 
 
-/* ===============================
-TOP BADGE
-================================*/
+/* =========================================================
+   CONTENT SECTIONS
+========================================================= */
 
-.top-rated-badge{
+.mentor-section-row {
+    margin-bottom: 24px;
 
-background:#FFD54F !important;
+    row-gap: 20px;
+}
 
-color:#000;
+.mentor-content-card {
+    height: 100%;
 
-font-weight:700;
+    border: 0;
 
-font-size:.75rem;
+    border-radius: 16px;
 
-border-radius:30px;
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 20px rgba(29, 32, 57, 0.05);
+}
+
+.mentor-content-card .card-body {
+    padding: 24px;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.section-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #8068df;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 0 0 18px;
+
+    color: #1c2740;
+
+    font-size: 19px;
+
+    font-weight: 700;
+}
+
+.about-text {
+    margin: 0;
+
+    color: #69758b;
+
+    font-size: 14px;
+
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   PERSONAL INFORMATION
+========================================================= */
+
+.personal-info-list {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.personal-info-item {
+    min-height: 48px;
+
+    padding: 12px 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.personal-info-item:first-child {
+    padding-top: 0;
+}
+
+.personal-info-item:last-child {
+    padding-bottom: 0;
+
+    border-bottom: 0;
+}
+
+.personal-info-label {
+    color: #8992a5;
+
+    font-size: 13px;
+}
+
+.personal-info-value {
+    max-width: 60%;
+
+    color: #303c55;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-align: right;
+
+    word-break: break-word;
+}
+
+.location-icon {
+    margin-right: 5px;
+
+    color: #6841e8;
+}
+
+
+/* =========================================================
+   CORE EXPERTISE
+========================================================= */
+
+.expertise-item {
+    min-height: 62px;
+
+    padding: 13px 14px;
+
+    border: 1px solid #edf0f5;
+
+    border-radius: 11px;
+
+    background: #fafbfc;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    color: #3d4b64;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.expertise-item:hover {
+    border-color: #ddd5ff;
+
+    background: #faf8ff;
+}
+
+.expertise-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.expertise-icon.purple {
+    background: #eeeaff;
+
+    color: #7040ed;
+}
+
+.expertise-icon.blue {
+    background: #e8f0ff;
+
+    color: #3678df;
+}
+
+.expertise-icon.green {
+    background: #e1f8ee;
+
+    color: #18a978;
+}
+
+.expertise-icon.yellow {
+    background: #fff4d7;
+
+    color: #d69608;
+}
+
+.empty-section {
+    padding: 20px;
+
+    border: 1px dashed #dfe3eb;
+
+    border-radius: 10px;
+
+    color: #8b94a6;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   PROFESSIONAL LINKS
+========================================================= */
+
+.professional-links {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.professional-link-item {
+    padding: 13px;
+
+    border: 1px solid #edf0f5;
+
+    border-radius: 11px;
+
+    background: #fafbfc;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.professional-link-icon {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.professional-link-icon.linkedin {
+    background: #e8f1ff;
+
+    color: #2877d4;
+}
+
+.professional-link-icon.resume {
+    background: #eeeaff;
+
+    color: #7040ed;
+}
+
+.professional-link-content {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.professional-link-content>span {
+    color: #334059;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.professional-link-content a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #6741d9;
+
+    font-size: 12px;
+
+    text-decoration: none;
+}
+
+.professional-link-content a:hover {
+    color: #4926ae;
+}
+
+.professional-link-content a svg {
+    font-size: 10px;
+}
+
+.professional-link-content small {
+    color: #9aa2b2;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+
+.section-header {
+    margin-bottom: 18px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+.view-all-btn {
+    padding: 0;
+
+    border: 0;
+
+    color: #6741d9;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.view-all-btn:hover {
+    color: #4926ae;
+}
+
+.view-all-btn svg {
+    font-size: 11px;
+}
+
+.mentor-project-card {
+    height: 100%;
+
+    padding: 18px;
+
+    border: 1px solid #e9edf3;
+
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    transition: 0.2s ease;
+}
+
+.mentor-project-card:hover {
+    border-color: #dcd4ff;
+
+    box-shadow:
+        0 6px 18px rgba(38, 35, 82, 0.06);
+
+    transform: translateY(-2px);
+}
+
+.project-card-top {
+    margin-bottom: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.project-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    background: #eeeaff;
+
+    color: #7040ed;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.project-status {
+    padding: 6px 9px;
+
+    border: 0 !important;
+
+    border-radius: 20px;
+
+    background: #e1f8ee !important;
+
+    color: #14825d !important;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.project-status.active {
+    background: #e8f0ff !important;
+
+    color: #3473d1 !important;
+}
+
+.project-title {
+    margin-bottom: 8px;
+
+    color: #24304a;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.project-description {
+    min-height: 44px;
+
+    margin-bottom: 15px;
+
+    color: #778197;
+
+    font-size: 12.5px;
+
+    line-height: 1.65;
+}
+
+.project-technologies {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+.project-technologies span {
+    padding: 5px 8px;
+
+    border-radius: 5px;
+
+    background: #f4f5f8;
+
+    color: #69758b;
+
+    font-size: 10px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.mentor-profile-state {
+    min-height: 450px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #778197;
+}
+
+.mentor-profile-state p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+.mentor-loading-spinner {
+    color: #6841e8;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.mentor-error-container {
+    padding-top: 30px;
+}
+
+
+/* =========================================================
+   =========================================================
+   EDIT PROFILE MODAL
+   =========================================================
+========================================================= */
+
+
+/* =========================================================
+   MODAL DIALOG
+========================================================= */
+
+.mentor-edit-modal .modal-dialog {
+    width: 100%;
+
+    max-width: 850px;
+
+    height: calc(100vh - 40px);
+
+    margin: 20px auto;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+/* =========================================================
+   MODAL CONTENT
+========================================================= */
+
+.mentor-edit-modal .modal-content {
+    width: 100%;
+
+    height: 100%;
+
+    max-height: 100%;
+
+    border: none;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.mentor-edit-modal .modal-header {
+    flex: 0 0 auto;
+
+    padding: 18px 22px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.mentor-edit-modal .modal-title {
+    color: #202b44;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   IMPORTANT
+   FORM MUST BE FLEX CONTAINER
+========================================================= */
+
+.mentor-edit-modal form {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   MODAL BODY
+   ONLY THIS PART SCROLLS
+========================================================= */
+
+.mentor-edit-modal .modal-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding: 24px;
+
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   MODAL BODY SCROLLBAR
+========================================================= */
+
+.mentor-edit-modal .modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mentor-edit-modal .modal-body::-webkit-scrollbar-track {
+    background: #f5f6f9;
+}
+
+.mentor-edit-modal .modal-body::-webkit-scrollbar-thumb {
+    background: #c8c3df;
+
+    border-radius: 10px;
+}
+
+.mentor-edit-modal .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #a9a2c5;
+}
+
+
+/* =========================================================
+   MODAL FOOTER
+   ALWAYS VISIBLE
+========================================================= */
+
+.mentor-edit-modal .modal-footer {
+    flex: 0 0 auto;
+
+    padding: 14px 22px;
+
+    background: #ffffff;
+
+    border-top: 1px solid #edf0f5;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   MODAL SECTION TITLES
+========================================================= */
+
+.mentor-edit-modal .edit-section-title {
+    margin: 0 0 15px;
+
+    color: #293650;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   MODAL DIVIDERS
+========================================================= */
+
+.mentor-edit-modal hr {
+    margin: 25px 0;
+
+    border: 0;
+
+    border-top: 1px solid #edf0f5;
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   MODAL FORM LABEL
+========================================================= */
+
+.mentor-edit-modal .form-label {
+    margin-bottom: 6px;
+
+    color: #45516a;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MODAL INPUTS
+========================================================= */
+
+.mentor-edit-modal .form-control {
+    min-height: 42px;
+
+    padding: 9px 12px;
+
+    border: 1px solid #dfe3eb;
+
+    border-radius: 8px;
+
+    color: #303b53;
+
+    background: #ffffff;
+
+    font-size: 13px;
+
+    box-shadow: none;
+}
+
+.mentor-edit-modal textarea.form-control {
+    min-height: 90px;
+
+    resize: vertical;
+}
+
+.mentor-edit-modal .form-control:focus {
+    border-color: #7655df;
+
+    box-shadow:
+        0 0 0 3px rgba(118, 85, 223, 0.1);
+}
+
+
+/* =========================================================
+   FORM HELP TEXT
+========================================================= */
+
+.mentor-edit-modal .form-text {
+    color: #8a94a7;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   SAVE BUTTON
+========================================================= */
+
+.mentor-edit-modal .save-profile-btn {
+    min-width: 125px;
+
+    min-height: 38px;
+
+    padding: 8px 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #6841d9;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.mentor-edit-modal .save-profile-btn:hover,
+.mentor-edit-modal .save-profile-btn:focus {
+    background: #5530c3;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.mentor-edit-modal .btn-secondary {
+    min-width: 85px;
+
+    min-height: 38px;
+
+    padding: 8px 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   MODAL ERROR
+========================================================= */
+
+.mentor-edit-modal .alert {
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .mentor-container {
+        padding: 0 22px;
+    }
+
+    .mentor-banner-card .card-body {
+        padding: 25px;
+    }
+
+    .mentor-avatar-lg {
+        width: 110px;
+        height: 110px;
+    }
+
+    .mentor-name {
+        font-size: 27px;
+    }
+
+    .mentor-banner-action {
+        margin-top: 20px;
+
+        justify-content: center;
+    }
+
+    .edit-profile-btn {
+        width: 100%;
+    }
 
 }
 
 
-/* ===============================
-SKILLS
-================================*/
+/* =========================================================
+   MOBILE
+========================================================= */
 
-.skill-tag-pill{
+@media (max-width: 767.98px) {
 
-background:rgba(255,255,255,.18);
+    .mentor-page-container {
+        padding: 18px 0 35px;
+    }
 
-backdrop-filter:blur(12px);
+    .mentor-container {
+        padding: 0 14px;
+    }
 
-padding:8px 16px;
 
-border-radius:40px;
+    /* -----------------------------------------
+       BANNER
+    ----------------------------------------- */
 
-font-size:.75rem;
+    .mentor-banner-card {
+        border-radius: 16px;
+    }
 
-font-weight:600;
+    .mentor-banner-card .card-body {
+        padding: 22px 18px;
+    }
 
-color:white;
+    .mentor-avatar-lg {
+        width: 100px;
+        height: 100px;
 
-transition:.3s;
+        margin-bottom: 5px;
+    }
 
-}
+    .mentor-banner-info {
+        padding: 15px 0 0;
 
-.skill-tag-pill:hover{
+        text-align: center;
+    }
 
-background:white;
+    .mentor-name {
+        font-size: 24px;
+    }
 
-color:#2563eb;
+    .mentor-designation {
+        font-size: 14px;
+    }
 
-cursor:pointer;
+    .mentor-bio {
+        font-size: 13px;
+    }
 
-}
+    .mentor-contact-info {
+        justify-content: center;
 
+        gap: 8px 14px;
+    }
 
-/* ===============================
-BUTTON
-================================*/
+    .mentor-contact-info span {
+        font-size: 11px;
+    }
 
-.btn-light{
+    .skills-container {
+        justify-content: center;
+    }
 
-border-radius:14px;
+    .mentor-banner-action {
+        margin-top: 20px;
+    }
 
-font-weight:600;
 
-padding:10px 22px;
+    /* -----------------------------------------
+       STATISTICS
+    ----------------------------------------- */
 
-transition:.3s;
+    .mentor-stats-row {
+        margin-top: 14px;
 
-}
+        margin-bottom: 20px;
+    }
 
-.btn-light:hover{
+    .mentor-stat-card .card-body {
+        padding: 17px;
+    }
 
-transform:translateY(-2px);
+    .stat-card-icon {
+        width: 43px;
+        height: 43px;
 
-}
+        font-size: 18px;
+    }
 
+    .stat-content h5 {
+        font-size: 21px;
+    }
 
-/* ===============================
-RATING BOX
-================================*/
 
-.rating-box{
+    /* -----------------------------------------
+       CONTENT
+    ----------------------------------------- */
 
-background:rgba(255,255,255,.18);
+    .mentor-section-row {
+        margin-bottom: 20px;
+    }
 
-backdrop-filter:blur(18px);
+    .mentor-content-card .card-body {
+        padding: 19px;
+    }
 
-border-radius:20px;
+    .section-title {
+        font-size: 17px;
+    }
 
-border:1px solid rgba(255,255,255,.25);
+    .about-text {
+        font-size: 13px;
 
-}
+        line-height: 1.75;
+    }
 
 
-/* ===============================
-STAT CARDS
-================================*/
+    /* -----------------------------------------
+       PERSONAL INFORMATION
+    ----------------------------------------- */
 
-.stat-card-icon{
+    .personal-info-item {
+        align-items: flex-start;
 
-width:60px;
-height:60px;
+        flex-direction: column;
 
-font-size:24px;
+        gap: 4px;
+    }
 
-border-radius:18px;
+    .personal-info-value {
+        max-width: 100%;
 
-display:flex;
+        text-align: left;
+    }
 
-align-items:center;
 
-justify-content:center;
+    /* -----------------------------------------
+       PROJECT HEADER
+    ----------------------------------------- */
 
-margin:auto;
+    .section-header {
+        align-items: flex-start;
+    }
 
-margin-bottom:15px;
 
-}
+    /* -----------------------------------------
+       MODAL
+    ----------------------------------------- */
 
-.card h5{
+    .mentor-edit-modal .modal-dialog {
+        width: auto;
 
-font-size:1.5rem;
+        height: calc(100vh - 20px);
 
-font-weight:700;
+        margin: 10px;
+    }
 
-}
+    .mentor-edit-modal .modal-header {
+        padding: 15px 18px;
+    }
 
+    .mentor-edit-modal .modal-title {
+        font-size: 18px;
+    }
 
-/* ===============================
-ABOUT CARD
-================================*/
+    .mentor-edit-modal .modal-body {
+        padding: 18px;
+    }
 
-.text-xs{
-
-font-size:.82rem;
-
-line-height:1.8;
-
-}
-
-
-/* ===============================
-EXPERTISE
-================================*/
-
-.expertise-item{
-
-background:#f8fafc;
-
-padding:14px 18px;
-
-border-radius:15px;
-
-transition:.35s;
-
-}
-
-.expertise-item:hover{
-
-background:#2563eb;
-
-transform:translateX(6px);
-
-}
-
-.expertise-item:hover span{
-
-color:white !important;
-
-}
-
-.color-dot{
-
-width:14px;
-
-height:14px;
-
-border-radius:50%;
-
-}
-
-
-/* ===============================
-PROJECTS
-================================*/
-
-.project-card-image{
-
-height:150px;
-
-background:
-
-linear-gradient(140deg,#3b82f6,#2563eb,#4f46e5);
-
-}
-
-.tech-badge{
-
-background:#e0e7ff;
-
-color:#1e40af;
-
-padding:5px 12px;
-
-border-radius:30px;
-
-font-size:.72rem;
-
-font-weight:600;
+    .mentor-edit-modal .modal-footer {
+        padding: 12px 18px;
+    }
 
 }
 
 
-/* ===============================
-REVIEWS
-================================*/
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
 
-.review-avatar{
+@media (max-width: 400px) {
 
-width:55px;
+    .mentor-container {
+        padding: 0 10px;
+    }
 
-height:55px;
+    .mentor-name {
+        font-size: 22px;
+    }
 
-font-size:18px;
+    .mentor-content-card .card-body {
+        padding: 16px;
+    }
 
-font-weight:bold;
-
-border-radius:50%;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-}
-
-.review-avatar{
-
-box-shadow:0 6px 18px rgba(0,0,0,.15);
-
-}
+    .mentor-stat-card .card-body {
+        padding: 15px;
+    }
 
 
-/* ===============================
-LINKS
-================================*/
+    /* Modal buttons */
 
-a{
+    .mentor-edit-modal .modal-footer {
+        justify-content: stretch;
+    }
 
-text-decoration:none;
-
-font-weight:600;
+    .mentor-edit-modal .modal-footer button {
+        flex: 1;
+    }
 
 }
 
-a:hover{
+.profile-initials {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
 
-color:#2563eb !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-}
+    background: #ffffff;
+    color: #5b3df5;
 
+    border: 5px solid rgba(255, 255, 255, 0.9);
 
-/* ===============================
-FORM MODAL
-================================*/
-
-.modal-content{
-
-border-radius:22px;
-
-border:none;
-
-}
-
-.form-control{
-
-border-radius:12px;
-
-padding:12px;
-
-}
-
-.form-control:focus{
-
-border-color:#2563eb;
-
-box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
-
-}
-
-
-/* ===============================
-SCROLLBAR
-================================*/
-
-::-webkit-scrollbar{
-
-width:8px;
-
-}
-
-::-webkit-scrollbar-thumb{
-
-background:#cbd5e1;
-
-border-radius:30px;
-
-}
-
-::-webkit-scrollbar-thumb:hover{
-
-background:#94a3b8;
-
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }

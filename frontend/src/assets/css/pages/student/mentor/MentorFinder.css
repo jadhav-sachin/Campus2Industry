@@ -1,0 +1,228 @@
+/* =====================================================
+   STUDENT - MENTOR FINDER
+   ===================================================== */
+
+.mentor-finder-page {
+    min-height: 100vh;
+    background: #f7f8fc;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.mentor-finder-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mentor-back-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 1px solid #e5e7eb;
+}
+
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+
+.mentor-search-wrapper {
+    position: relative;
+}
+
+.mentor-search-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: #6b7280;
+
+    z-index: 2;
+}
+
+.mentor-search-input {
+    min-height: 46px;
+
+    padding-left: 44px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+}
+
+.mentor-search-input:focus {
+    border-color: #6c5ce7;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(108, 92, 231, 0.12);
+}
+
+
+/* =====================================================
+   MENTOR CARD
+   ===================================================== */
+
+.mentor-card {
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.mentor-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.09) !important;
+}
+
+
+/* =====================================================
+   MENTOR AVATAR
+   ===================================================== */
+
+.mentor-avatar {
+    width: 58px;
+    height: 58px;
+
+    flex: 0 0 58px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+.mentor-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eeeaff;
+
+    color: #5b3cc4;
+}
+
+
+/* =====================================================
+   MENTOR INFORMATION
+   ===================================================== */
+
+.mentor-info-row {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #4b5563;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mentor-info-row svg {
+    flex-shrink: 0;
+
+    color: #5b3cc4;
+}
+
+.mentor-bio {
+    min-height: 42px;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   SKILLS
+   ===================================================== */
+
+.mentor-skill {
+    padding: 6px 9px !important;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 6px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.mentor-card .btn {
+    min-height: 40px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 767.98px) {
+
+    .mentor-finder-page {
+        padding-bottom: 20px;
+    }
+
+    .mentor-finder-header {
+        align-items: flex-start;
+    }
+
+    .mentor-finder-header h2 {
+        font-size: 24px;
+    }
+
+    .mentor-finder-header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .mentor-card .card-body {
+        padding: 18px !important;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .mentor-finder-header h2 {
+        font-size: 21px;
+    }
+
+    .mentor-card .btn {
+        font-size: 12px;
+    }
+
+}

@@ -5,214 +5,148 @@ const About = () => {
     return (
         <>
             {/* Statistics */}
+            <Container fluid className="px-5">
+                <section className="stats-section">
 
-            <section className="stats-section">
+                    <Container fluid className="px-5">
 
-                <Container>
+                        <Row>
 
-                    <Row>
+                            <Col md={3}>
+                                <div className="stat-box">
+                                    <h2>5000+</h2>
+                                    <p>Registered Students</p>
+                                </div>
+                            </Col>
 
-                        <Col md={3}>
-                            <div className="stat-box">
-                                <h2>5000+</h2>
-                                <p>Registered Students</p>
-                            </div>
-                        </Col>
+                            <Col md={3}>
+                                <div className="stat-box">
+                                    <h2>250+</h2>
+                                    <p>Industry Mentors</p>
+                                </div>
+                            </Col>
 
-                        <Col md={3}>
-                            <div className="stat-box">
-                                <h2>250+</h2>
-                                <p>Industry Mentors</p>
-                            </div>
-                        </Col>
+                            <Col md={3}>
+                                <div className="stat-box">
+                                    <h2>150+</h2>
+                                    <p>Partner Companies</p>
+                                </div>
+                            </Col>
 
-                        <Col md={3}>
-                            <div className="stat-box">
-                                <h2>150+</h2>
-                                <p>Partner Companies</p>
-                            </div>
-                        </Col>
+                            <Col md={3}>
+                                <div className="stat-box">
+                                    <h2>800+</h2>
+                                    <p>Projects Completed</p>
+                                </div>
+                            </Col>
 
-                        <Col md={3}>
-                            <div className="stat-box">
-                                <h2>800+</h2>
-                                <p>Projects Completed</p>
-                            </div>
-                        </Col>
+                        </Row>
 
-                    </Row>
+                    </Container>
 
-                </Container>
+                </section>
 
-            </section>
+                {/* About */}
 
-            {/* About */}
+                <section id="About">
+                    <section className="about">
 
-            <section id="About">
-                <section className="about">
+                        <Container fluid className="px-5 pt-5">
 
-                <Container>
+                            <Row className="align-items-center">
 
-                    <Row className="align-items-center">
+                                <Col lg={5}>
 
-                        <Col lg={5}>
+                                    <span className="about-tag">
 
-                            <span className="about-tag">
+                                        ABOUT C2I
 
-                                ABOUT C2I
+                                    </span>
 
-                            </span>
+                                    <h5 className="EF">
 
-                            <h5 className="EF">
-
-                                Empowering Future
-                                <br />
+                                        Empowering Future
+                                        <br />
 
 
-                                <span className="Leaders"> Leaders </span>
+                                        <span className="Leaders"> Leaders </span>
 
-                                Today
+                                        Today
 
-                            </h5>
+                                    </h5>
 
-                            <p>
+                                    <p>
 
-                                C2I is a unified platform that connects students, mentors, and <br />
-                                companies to build skills, share knowledge, and create <br />  real-world
-                                impact together.
+                                        C2I is a unified platform that connects students, mentors, and <br />
+                                        companies to build skills, share knowledge, and create <br />  real-world
+                                        impact together.
 
-                            </p>
-
-                        </Col>
-
-                        <Col lg={7}>
-
-                            {/* <Row>
-
-                                <Col md={6}>
-
-                                    <Card className="about-card">
-
-                                        <Card.Body>
-
-                                            <div className="icon">
-
-                                                🎯
-
-                                            </div>
-
-                                            <h4>
-
-                                                Our Mission
-
-                                            </h4>
-
-                                            <p>
-
-                                                Empower students with practical
-                                                skills, mentorship and industry
-                                                exposure.
-
-                                            </p>
-
-                                        </Card.Body>
-
-                                    </Card>
+                                    </p>
 
                                 </Col>
 
-                                <Col md={6}>
+                                <Col lg={7}>
 
-                                    <Card className="about-card">
+                                    <Row className="h-100">
 
-                                        <Card.Body>
+                                        <Col md={6} className="mb-4 d-flex">
 
-                                            <div className="icon">
+                                            <Card className="about-card w-100">
 
-                                                🌎
+                                                <Card.Body>
+                                                    <div className="icon">🎯</div>
 
-                                            </div>
+                                                    <h4>
+                                                        Our Mission
+                                                    </h4>
 
-                                            <h4>
+                                                    <p>
+                                                        Empower students with practical
+                                                        skills, mentorship and industry
+                                                        exposure.
+                                                    </p>
 
-                                                Our Vision
+                                                </Card.Body>
 
-                                            </h4>
+                                            </Card>
 
-                                            <p>
-
-                                                Build a collaborative ecosystem
-                                                connecting colleges with the
-                                                professional world.
-
-                                            </p>
-
-                                        </Card.Body>
-
-                                    </Card>
-
-                                </Col>
-
-                            </Row> */}
-                            <Row className="h-100">
-
-                                <Col md={6} className="mb-4 d-flex">
-
-                                    <Card className="about-card w-100">
-
-                                        <Card.Body>
-                                            <div className="icon">🎯</div>
-
-                                            <h4>
-                                                Our Mission
-                                            </h4>
-
-                                            <p>
-                                                Empower students with practical
-                                                skills, mentorship and industry
-                                                exposure.
-                                            </p>
-
-                                        </Card.Body>
-
-                                    </Card>
-
-                                </Col>
+                                        </Col>
 
 
-                                <Col md={6} className="mb-4 d-flex">
+                                        <Col md={6} className="mb-4 d-flex">
 
-                                    <Card className="about-card w-100">
+                                            <Card className="about-card w-100">
 
-                                        <Card.Body>
+                                                <Card.Body>
 
-                                            <div className="icon">🌎</div>
+                                                    <div className="icon">🌎</div>
 
-                                            <h4>
-                                                Our Vision
-                                            </h4>
+                                                    <h4>
+                                                        Our Vision
+                                                    </h4>
 
-                                            <p>
-                                                Build a collaborative ecosystem
-                                                connecting colleges with the
-                                                professional world.
-                                            </p>
+                                                    <p>
+                                                        Build a collaborative ecosystem
+                                                        connecting colleges with the
+                                                        professional world.
+                                                    </p>
 
-                                        </Card.Body>
+                                                </Card.Body>
 
-                                    </Card>
+                                            </Card>
 
+                                        </Col>
+
+                                    </Row>
                                 </Col>
 
                             </Row>
-                        </Col>
 
-                    </Row>
+                        </Container>
 
-                </Container>
-
-            </section>
-            </section>
+                    </section>
+                    </section >
+            </Container>
 
         </>
     );

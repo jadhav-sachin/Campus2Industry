@@ -2,8 +2,32 @@ import { Button, Badge } from "react-bootstrap";
 import { BsArrowLeft } from "react-icons/bs";
 
 const ProjectHeader = ({ project, onBack }) => {
+
+  const clientName =
+    project.client?.name || "Client";
+
+  const getStatusVariant = () => {
+    switch (project.status) {
+      case "Available":
+        return "primary";
+
+      case "Active":
+        return "success";
+
+      case "Completed":
+        return "secondary";
+
+      default:
+        return "secondary";
+    }
+  };
+
   return (
-    <div className="workspace-header">
+    <div className="d-flex justify-content-between align-items-center">
+
+      {/* =========================
+                Back + Project Information
+            ========================= */}
 
       <div className="d-flex align-items-center gap-3">
 
@@ -22,21 +46,20 @@ const ProjectHeader = ({ project, onBack }) => {
           </h3>
 
           <p className="text-muted mb-0">
-            {project.client.company}
+            {clientName}
           </p>
 
         </div>
 
       </div>
 
+
+      {/* =========================
+                Project Status
+            ========================= */}
+
       <Badge
-        bg={
-          project.status === "available"
-            ? "primary"
-            : project.status === "active"
-            ? "success"
-            : "secondary"
-        }
+        bg={getStatusVariant()}
         className="text-capitalize px-3 py-2"
       >
         {project.status}

@@ -15,7 +15,9 @@ const WorkspaceLayout = ({
 
         <Container fluid className="py-4">
 
-            {/* Header */}
+            {/* ========================================
+                Header
+            ======================================== */}
 
             <Row className="mb-4">
 
@@ -30,28 +32,58 @@ const WorkspaceLayout = ({
 
             </Row>
 
-            {/* Content */}
 
-            <Row className="g-4">
+            {/* ========================================
+                Project Information
+                Summary + Participants
+            ======================================== */}
 
-                <Col lg={8}>
+            <Row className="g-4 align-items-stretch">
 
-                    <ProjectSummary
-                        project={project}
-                    />
+                {/* ------------------------------------
+                    Project Summary
+                ------------------------------------ */}
 
-                    {/* Student / Client / Mentor */}
-
-                    {children}
-
+                <Col
+                    lg={8}
+                >
+                    <div className="w-100 h-100">
+                        <ProjectSummary
+                            project={project}
+                        />
+                    </div>
                 </Col>
 
-                <Col lg={4}>
 
-                    <ParticipantsCard
-                        project={project}
-                        role={role}
-                    />
+                {/* ------------------------------------
+                    Participants
+                ------------------------------------ */}
+
+                <Col
+                    lg={4}
+                    className="d-flex"
+                >
+                    <div className="w-100 h-100">
+                        <ParticipantsCard
+                            project={project}
+                            role={role}
+                        />
+                    </div>
+                </Col>
+
+            </Row>
+
+
+            {/* ========================================
+                Role Dashboard
+                Full Width
+            ======================================== */}
+
+            <Row className="mt-0">
+
+                <Col xs={12}>
+
+                    {children}
 
                 </Col>
 

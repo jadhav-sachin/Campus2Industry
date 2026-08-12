@@ -1,37 +1,58 @@
-/* Core Structural Wrapper */
-.dashboard-layout {
-    display: flex;
-    position: relative;
-    /* FIX: Force container to fit exactly inside the remaining viewport height below navbar */
-    height: calc(100vh - 65px); 
-    width: 100vw;
-    overflow: hidden; /* Blocks outer window page body from tracking scrollbars */
-}
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
 
-/* THE SCROLLABLE WINDOW ONLY */
-.dashboard-content {
-    flex: 1;
-    padding: 25px;
-    background: #f7f8fa;
-    /* FIX: Force content area to fill 100% of the parent box and isolate scrolling here */
-    height: 100%; 
-    overflow-y: auto; 
-    transition: .3s;
-    -webkit-overflow-scrolling: touch; /* Ensures smooth acceleration physics on mobile browsers */
-}
-
-.sidebar-overlay {
-    position: fixed;
-    top: 65px;
+.navbar {
+    position: fixed !important;
+    top: 0;
     left: 0;
-    width: 100vw;
-    height: calc(100vh - 65px);
-    background: rgba(0, 0, 0, .4);
-    z-index: 998;
+
+    width: 100%;
+    height: 72px;
+
+    z-index: 9999;
 }
 
-@media (max-width: 991px) {
+
+/* ==============================
+   CONTENT
+============================== */
+.dashboard-content {
+    width: 100%;
+    min-height: calc(100vh - 72px);
+
+    padding: 102px 0 30px !important;
+
+    background: #f7f8fa;
+
+    overflow-x: hidden;
+}
+
+.dashboard-content>* {
+    width: 95%;
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: 65px;
+    }
+
     .dashboard-content {
-        padding: 15px;
+        min-height: calc(100vh - 65px);
+
+        padding: 85px 15px 20px !important;
+    }
+
+    .dashboard-content>* {
+        max-width: 100%;
     }
 }

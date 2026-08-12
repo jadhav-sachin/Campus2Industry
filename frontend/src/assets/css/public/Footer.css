@@ -1,0 +1,103 @@
+/* ========================================
+   DASHBOARD FOOTER
+======================================== */
+
+.dashboard-footer {
+    width: 100%;
+    min-height: 58px;
+
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        90deg,
+        #07071a 0%,
+        #15133b 50%,
+        #312b80 100%
+    );
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 13px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ========================================
+   LEFT
+======================================== */
+
+.footer-left {
+    white-space: nowrap;
+
+    font-weight: 500;
+}
+
+
+/* ========================================
+   RIGHT
+======================================== */
+
+.footer-right {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+    font-weight: 600;
+
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+.footer-dot {
+    color: #8175ff;
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   HOVER
+======================================== */
+
+.footer-right span:not(.footer-dot) {
+    transition: color 0.2s ease;
+}
+
+.footer-right span:not(.footer-dot):hover {
+    color: #ffffff;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .dashboard-footer {
+        min-height: 72px;
+
+        padding: 12px 18px;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 6px;
+
+        text-align: center;
+    }
+
+    .footer-left {
+        white-space: normal;
+    }
+
+}

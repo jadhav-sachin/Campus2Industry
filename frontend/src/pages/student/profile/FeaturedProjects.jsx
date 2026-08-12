@@ -1,100 +1,329 @@
-import React from "react";
-import { Card, Row, Col, Badge, Button } from "react-bootstrap";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import {
+    Card,
+    Row,
+    Col,
+    Badge,
+    Button,
+    Spinner,
+    Alert,
+} from "react-bootstrap";
+
+import {
+    FaGithub,
+    FaExternalLinkAlt,
+} from "react-icons/fa";
+
+import axios from "axios";
 
 import "../../../assets/CSS/Pages/Student/Profile/FeaturedProjects.css";
 
-const projects = [
-  {
-    id: 1,
-    title: "Campus2Industry",
-    tech: "MERN Stack",
-    status: "Completed",
-    description:
-      "A platform connecting students, mentors and companies for projects and internships.",
-  },
-  {
-    id: 2,
-    title: "Student Attendance",
-    tech: "React + Firebase",
-    status: "In Progress",
-    description:
-      "Attendance management system with authentication and dashboard.",
-  },
-  {
-    id: 3,
-    title: "Portfolio Website",
-    tech: "React",
-    status: "Completed",
-    description:
-      "Personal portfolio showcasing projects, skills and achievements.",
-  },
-];
 
-const FeaturedProjects = () => {
-  return (
-    <div className="featured-projects">
+const FeaturedProjects = ({ profile }) => {
 
-      <div className="section-title mb-4">
-        <h4>Featured Projects</h4>
-      </div>
+    const [projects, setProjects] = useState([]);
 
-      <Row className="g-4">
-        {projects.map((project) => (
-          <Col lg={4} md={6} key={project.id}>
+    const [loading, setLoading] =
+        useState(true);
 
-            <Card className="project-card h-100">
+    const [error, setError] =
+        useState("");
 
-              <Card.Body>
 
-                <div className="project-top">
+    // ========================================
+    // Fetch Student Completed Projects
+    // ========================================
 
-                  <h5>{project.title}</h5>
+    useEffect(() => {
 
-                  <Badge
-                    bg={
-                      project.status === "Completed"
-                        ? "success"
-                        : "warning"
-                    }
-                  >
-                    {project.status}
-                  </Badge>
+        const fetchProjects = async () => {
 
-                </div>
+            try {
 
-                <span className="tech-badge">
-                  {project.tech}
-                </span>
+                setLoading(true);
+                setError("");
 
-                <p className="project-desc">
-                  {project.description}
-                </p>
 
-                <div className="project-buttons">
+                const token =
+                    localStorage.getItem("token");
 
-                  <Button variant="outline-primary" size="sm">
-                    <FaGithub className="me-2" />
-                    Code
-                  </Button>
 
-                  <Button variant="primary" size="sm">
-                    <FaExternalLinkAlt className="me-2" />
-                    Demo
-                  </Button>
+                if (!token) {
 
-                </div>
+                    setError(
+                        "You are not authenticated."
+                    );
 
-              </Card.Body>
+                    return;
+                }
 
-            </Card>
 
-          </Col>
-        ))}
-      </Row>
+                /*
+                 * profile.user._id = User ID
+                 *
+                 * This is the student whose
+                 * profile we are viewing.
+                 */
 
-    </div>
-  );
+                const userId =
+                    profile?.user?._id;
+
+
+                if (!userId) {
+
+                    setProjects([]);
+
+                    return;
+                }
+
+
+                const response =
+                    await axios.get(
+                        `http://localhost:8080/api/project/student/${userId}?status=Completed`,
+                        {
+                            headers: {
+                                Authorization:
+                                    `Bearer ${token}`,
+                            },
+                        }
+                    );
+
+
+                const completedProjects =
+                    response.data?.data || [];
+
+
+                setProjects(
+                    completedProjects.slice(0, 3)
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Failed to fetch featured projects:",
+                    error
+                );
+
+                setError(
+                    error.response?.data?.message ||
+                    "Failed to load featured projects."
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+
+        if (profile) {
+            fetchProjects();
+        }
+
+    }, [profile]);
+
+
+    // ========================================
+    // Loading
+    // ========================================
+
+    if (loading) {
+
+        return (
+            <div className="text-center py-4">
+
+                <Spinner animation="border" />
+
+            </div>
+        );
+
+    }
+
+
+    // ========================================
+    // Error
+    // ========================================
+
+    if (error) {
+
+        return (
+            <Alert variant="danger">
+                {error}
+            </Alert>
+        );
+
+    }
+
+
+    // ========================================
+    // Render
+    // ========================================
+
+    return (
+
+        <div>
+
+            <div className="section-title mb-4">
+
+                <h4>
+                    Featured Projects
+                </h4>
+
+            </div>
+
+
+            {projects.length === 0 ? (
+
+                <Alert variant="light">
+
+                    No completed projects yet.
+
+                </Alert>
+
+            ) : (
+
+                <Row className="g-4">
+
+                    {projects.map((project) => (
+
+                        <Col
+                            lg={4}
+                            md={6}
+                            key={project._id}
+                        >
+
+                            <Card className="project-card h-100">
+
+                                <Card.Body>
+
+                                    <div className="project-top">
+
+                                        <h5>
+                                            {project.title}
+                                        </h5>
+
+                                        <Badge bg="success">
+                                            {project.status}
+                                        </Badge>
+
+                                    </div>
+
+
+                                    <div className="mb-3">
+
+                                        {project.requiredSkills?.length > 0 ? (
+
+                                            project.requiredSkills.map(
+                                                (skill, index) => (
+
+                                                    <span
+                                                        className="tech-badge me-2"
+                                                        key={`${skill}-${index}`}
+                                                    >
+                                                        {skill}
+                                                    </span>
+
+                                                )
+                                            )
+
+                                        ) : (
+
+                                            <span className="tech-badge">
+                                                Skills not specified
+                                            </span>
+
+                                        )}
+
+                                    </div>
+
+
+                                    <p className="project-desc">
+
+                                        {project.description ||
+                                            "No description available."}
+
+                                    </p>
+
+
+                                    <div className="project-buttons">
+
+                                        {project.delivery?.githubUrl ? (
+
+                                            <Button
+                                                variant="outline-primary"
+                                                size="sm"
+                                                href={
+                                                    project.delivery.githubUrl
+                                                }
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                <FaGithub className="me-2" />
+                                                Code
+                                            </Button>
+
+                                        ) : (
+
+                                            <Button
+                                                variant="outline-primary"
+                                                size="sm"
+                                                disabled
+                                            >
+                                                <FaGithub className="me-2" />
+                                                Code
+                                            </Button>
+
+                                        )}
+
+
+                                        {project.delivery?.liveUrl ? (
+
+                                            <Button
+                                                variant="primary"
+                                                size="sm"
+                                                href={
+                                                    project.delivery.liveUrl
+                                                }
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                <FaExternalLinkAlt className="me-2" />
+                                                Demo
+                                            </Button>
+
+                                        ) : (
+
+                                            <Button
+                                                variant="primary"
+                                                size="sm"
+                                                disabled
+                                            >
+                                                <FaExternalLinkAlt className="me-2" />
+                                                Demo
+                                            </Button>
+
+                                        )}
+
+                                    </div>
+
+                                </Card.Body>
+
+                            </Card>
+
+                        </Col>
+
+                    ))}
+
+                </Row>
+
+            )}
+
+        </div>
+    );
 };
+
 
 export default FeaturedProjects;
