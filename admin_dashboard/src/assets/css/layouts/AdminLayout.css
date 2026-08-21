@@ -1,0 +1,112 @@
+/* ==============================
+   ADMIN LAYOUT
+============================== */
+
+.admin-layout {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #f7f8fa;
+}
+
+
+/* ==============================
+   FIXED NAVBAR
+============================== */
+
+.admin-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    z-index: 9999;
+}
+
+
+/* ==============================
+   SCROLLABLE CONTENT AREA
+============================== */
+
+.admin-scroll-area {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #f7f8fa;
+}
+
+
+/* ==============================
+   PAGE CONTENT
+============================== */
+
+.admin-page-content {
+    width: 95%;
+    max-width: 95%;
+    margin: 0 auto;
+
+    flex: 1 0 auto;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.admin-scroll-area > footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+
+/* ==============================
+   SCROLLBAR
+============================== */
+
+.admin-scroll-area::-webkit-scrollbar {
+    width: 7px;
+}
+
+.admin-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.admin-scroll-area::-webkit-scrollbar-thumb {
+    background: #c7c9d1;
+    border-radius: 10px;
+}
+
+.admin-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: #9fa2ad;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+    .admin-navbar {
+        height: 65px;
+    }
+
+    .admin-scroll-area {
+        top: 65px;
+    }
+
+    .admin-page-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 15px;
+    }
+}

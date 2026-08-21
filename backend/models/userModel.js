@@ -26,7 +26,7 @@ const userSchema = new mongoose.Schema(
         },
         role: {
             type: String,
-            enum: ["student", "mentor", "client"],
+            enum: ["student", "mentor", "client", "admin"],
             default: null,
         },
         isVerified: {

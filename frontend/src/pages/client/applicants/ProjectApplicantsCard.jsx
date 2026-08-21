@@ -157,7 +157,7 @@ const ProjectApplicantsCard = ({
 
           {/* VIEW PROJECT */}
 
-          <Button
+          {/* <Button
             variant="outline-primary"
             className="view-project-btn"
           >
@@ -165,7 +165,7 @@ const ProjectApplicantsCard = ({
 
             <BsArrowRight />
 
-          </Button>
+          </Button> */}
 
         </div>
 

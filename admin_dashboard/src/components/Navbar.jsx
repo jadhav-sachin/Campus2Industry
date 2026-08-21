@@ -1,44 +1,121 @@
 import React from "react";
-import { Container, Navbar, Image } from "react-bootstrap";
-import { List, PersonCircle } from "react-bootstrap-icons";
+import { Container, Image, Button } from "react-bootstrap";
+import { PersonCircle } from "react-bootstrap-icons";
+import { NavLink, useNavigate } from "react-router-dom";
 
-import campus2industry_logo from "../assets/images/campus2industry_logo.png";
+import SidebarMenu from "../config/sidebarMenu";
+
+import campus2industry_logo from "../assets/images/FinalLogo.png";
 import "../assets/css/components/Navbar.css";
 
-const NavBar = ({ toggleSidebar }) => {
-  return (
-    <Navbar className="navbar">
-      <Container fluid className="navbar-container">
+const NavBar = () => {
 
-        {/* Left Section */}
-        <div className="navbar-left">
-          <button
-            className="menu-btn"
-            onClick={toggleSidebar}
-            aria-label="Toggle Sidebar"
-          >
-            <List size={26} />
-          </button>
+    const menu = SidebarMenu();
+    const navigate = useNavigate();
 
-          <Image
-            src={campus2industry_logo}
-            alt="Campus2Industry"
-            className="brand-logo"
-          />
-        </div>
+    // =========================
+    // LOGOUT
+    // =========================
+    const handleLogout = () => {
 
-        {/* Right Section */}
-        <div className="navbar-right">
-          <PersonCircle size={34} />
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
 
-          <span className="user-name">
-            Sachin Jadhav
-          </span>
-        </div>
+        navigate("/admin/login", {
+            replace: true
+        });
+    };
 
-      </Container>
-    </Navbar>
-  );
+    // =========================
+    // ADMIN PROFILE
+    // =========================
+    const handleProfile = () => {
+        navigate("/admin/profile");
+    };
+
+    return (
+        <header className="admin-navbar">
+
+            <Container fluid className="admin-navbar-container">
+
+                {/* Logo */}
+                {/* Logo + Project Name */}
+                <div className="navbar-brand-section">
+
+                    <Image
+                        src={campus2industry_logo}
+                        alt="Campus2Industry"
+                        className="brand-logo"
+                    />
+
+                    <span className="project-name">
+                        Campus2Industry
+                    </span>
+
+                </div>
+
+
+                {/* Menu Items */}
+                <nav className="navbar-menu">
+
+                    {menu.map((item) => (
+
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            className={({ isActive }) =>
+                                `navbar-menu-item ${isActive ? "active" : ""
+                                }`
+                            }
+                        >
+                            <span>
+                                {item.title}
+                            </span>
+                        </NavLink>
+
+                    ))}
+
+                </nav>
+
+
+                {/* Admin User Section */}
+                <div className="navbar-user">
+
+                    {/* Profile */}
+                    <div
+                        className="admin-profile"
+                        onClick={handleProfile}
+                        title="Admin Profile"
+                    >
+
+                        <PersonCircle
+                            size={34}
+                            className="admin-profile-icon"
+                        />
+
+                        <span>
+                            Admin
+                        </span>
+
+                    </div>
+
+
+                    {/* Logout */}
+                    <Button
+                        variant="outline-light"
+                        size="sm"
+                        className="logout-btn"
+                        onClick={handleLogout}
+                    >
+                        Logout
+                    </Button>
+
+                </div>
+
+            </Container>
+
+        </header>
+    );
 };
 
 export default NavBar;

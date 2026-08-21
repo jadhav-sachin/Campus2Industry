@@ -1,13 +1,14 @@
-import React from 'react'
-import './App.css'
-import 'bootstrap/dist/css/bootstrap.min.css';
-import AppRoutes from './routes/AppRoutes'
-const App = () => {
-  return (
-    <>
-        <AppRoutes/>
-    </>
-  )
-}
+import React from "react";
+import "./App.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./assets/css/global.css";
 
-export default App
+import AppRoutes from "./routes/AppRoutes";
+
+const App = () => {
+    return (
+        <AppRoutes />
+    );
+};
+
+export default App;

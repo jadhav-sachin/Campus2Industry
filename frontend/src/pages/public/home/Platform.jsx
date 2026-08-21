@@ -159,48 +159,47 @@ export default function PlatformSection() {
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        console.log("Submitting Form");
-
-        const newData = {
-            name,
-            email,
-            mobileNo,
-            subject,
-            message
-        };
-
-        console.log(newData);
-
-        setLoading(true);
-
-        try {
-            const data = await axios.post(
-                "http://localhost:8080/addContactForm",
-                newData
-            );
-
-            console.log(data);
-
-            if (data.status === 200 || data.status === 201) {
-                alert("Contact Added Successfully!!");
-
-                setName("");
-                setEmail("");
-                setMobileNo("");
-                setSubject("");
-                setMessage("");
-            } else {
-                alert("Something went wrong!");
-            }
-        } catch (error) {
-            console.log(error);
-            alert("An error occurred while submitting the form!");
-        } finally {
-            setLoading(false);
-        }
+    const newData = {
+        name,
+        email,
+        mobileNo,
+        subject,
+        message,
     };
+
+    setLoading(true);
+
+    try {
+        const response = await axios.post(
+            "http://localhost:8080/api/contact/addContact",
+            newData
+        );
+
+        console.log("Contact Response:", response.data);
+
+        if (response.status === 201) {
+            alert("Contact request sent successfully!");
+
+            setName("");
+            setEmail("");
+            setMobileNo("");
+            setSubject("");
+            setMessage("");
+        }
+    } catch (error) {
+        console.error("Contact Form Error:", error);
+
+        if (error.response) {
+            console.error("Server Error:", error.response.data);
+        }
+
+        alert("Failed to send contact request.");
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <>

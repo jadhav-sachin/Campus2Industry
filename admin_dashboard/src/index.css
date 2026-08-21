@@ -1,0 +1,18 @@
+* {
+    margin: 80px;
+    padding: 80px;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #172033;
+}

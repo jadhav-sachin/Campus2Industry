@@ -14,6 +14,7 @@ import { FaGithub, FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import logo from "../../assets/images/CommonImages/FinalLogo.png";
+import img from "../../assets/images/CommonImages/Login_img.png";
 
 
 import "../../assets/CSS/Public/Login.css";
@@ -118,12 +119,11 @@ const Login = () => {
               </p>
             </div>
 
-            <div className="illustration-wrapper text-center my-3">
-              {/* Fallback image wrapper */}
+            <div className="illustration-wrapper">
               <img
-                src="https://via.placeholder.com/450x250/1d2671/ffffff?text=Campus2Industry+Portal"
+                src={img}
                 alt="Campus to Industry Illustration"
-                className="img-fluid rounded illustration-img"
+                className="illustration-img"
               />
             </div>
 
@@ -206,13 +206,13 @@ const Login = () => {
                 </Link>
               </p>
 
-              <div className="divider d-flex align-items-center my-3">
+              {/* <div className="divider d-flex align-items-center my-3">
                 <span className="flex-grow-1 border-bottom"></span>
                 <span className="px-3 text-muted small">OR</span>
                 <span className="flex-grow-1 border-bottom"></span>
-              </div>
+              </div> */}
 
-              <div className="d-grid gap-2">
+              {/* <div className="d-grid gap-2">
                 <Button
                   variant="outline-secondary"
                   className="py-2 d-flex align-items-center justify-content-center gap-2 social-btn"
@@ -228,7 +228,7 @@ const Login = () => {
                   <FaGithub size={20} />
                   <span>Continue with GitHub</span>
                 </Button>
-              </div>
+              </div> */}
             </Form>
           </Col>
 

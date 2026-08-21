@@ -1,308 +1,439 @@
+/* ================= GENERAL ================= */
 
-
-body{
-    background:#F5F7FF;
+body {
+    background: #F5F7FF;
+    margin: 0;
+    padding: 0;
 }
+
 
 /* ================= NAVBAR ================= */
 
-.topbar{
-    background:#0A0D2C;
-    padding:15px 0;
-    height: 100px
+.topbar {
+    background: #0A0D2C;
+    padding: 15px 0;
+    height: 100px;
 }
 
-.logo{
-    width:180px;
-    height:auto;
+.logo {
+    width: 180px;
+    height: auto;
 }
+
 
 /* ================= HEADING ================= */
 
-.welcome{
-    color:#6C63FF;
-    font-weight:600;
-    letter-spacing:2px;
-    font-size:15px;
-    margin-bottom:10px;
+.welcome {
+    color: #6C63FF;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 15px;
+    margin-bottom: 10px;
 }
 
-.mainHeading{
-    font-size:48px;
-    font-weight:700;
-    color:#1E1E2F;
+.mainHeading {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1E1E2F;
 }
 
-.subText{
-    color:#6c757d;
-    font-size:18px;
-    margin-top:15px;
+.subText {
+    color: #6C757D;
+    font-size: 18px;
+    margin-top: 15px;
 }
 
-/* ================= CARDS ================= */
-
-.roleCard{
-    border:none;
-    border-radius:20px;
-    background:white;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:.3s;
-    height:100%;
+.headingLine {
+    width: 70px;
+    height: 4px;
+    background: #6C63FF;
+    border-radius: 20px;
+    margin: 18px auto;
 }
 
-.roleCard:hover{
-    transform:translateY(-10px);
-    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+/* ================= STEPPER ================= */
+
+.stepper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0;
 }
 
-.roleCard .card-body{
-    padding:35px 25px;
+.step {
+    text-align: center;
 }
 
-/* ================= ICON ================= */
+.stepCircle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #D9D9D9;
 
-.iconBox{
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:34px;
-    margin:auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: 600;
+    color: white;
+
+    margin: auto;
 }
 
-/* ================= TITLE ================= */
-
-.roleCard h4{
-    text-align:center;
-    font-weight:600;
-    margin:20px 0;
-    color:#222;
+.activeStep .stepCircle {
+    background: #6C63FF;
 }
+
+.step p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #555;
+}
+
+.stepLine {
+    width: 100px;
+    height: 2px;
+    background: #D9D9D9;
+    margin: 0 15px;
+}
+
+
+/* ================= ROLE CARDS ================= */
+
+.roleCard {
+    border: none;
+    border-radius: 20px;
+    background: white;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+
+    height: 100%;
+}
+
+.roleCard:hover {
+    transform: translateY(-10px);
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.roleCard .card-body {
+    padding: 35px 25px;
+}
+
+
+/* ================= ROLE ICON ================= */
+
+.iconBox {
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 34px;
+
+    margin: auto;
+}
+
+
+/* ================= ROLE TITLE ================= */
+
+.roleCard h4 {
+    text-align: center;
+
+    font-weight: 600;
+
+    margin: 20px 0;
+
+    color: #222;
+}
+
+
+/* ================= ROLE LIST ================= */
+
+/*
+   Centers the entire list underneath
+   the Student / Mentor / Client heading.
+*/
 
 /* ================= LIST ================= */
 
-.list{
-    list-style:none;
-    padding:0;
-    margin:0;
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 25px auto;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.list li{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:15px;
-    color:#555;
-    font-size:15px;
+.list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: #555;
+
+    font-size: 15px;
+
+    width: 100%;
 }
 
-.tick{
-    color:#6C63FF;
-    font-size:15px;
-}
+.tick {
+    color: #6C63FF;
+    font-size: 15px;
 
-/* ================= BUTTON ================= */
-
-.roleCard .btn{
-    border-radius:12px;
-    padding:10px;
-    font-weight:500;
-    font-size:16px;
-    transition:.3s;
-}
-
-.roleCard .btn:hover{
-    transform:scale(1.03);
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:992px){
-
-    .mainHeading{
-        font-size:38px;
-    }
-
-    .roleCard{
-        margin-bottom:20px;
-    }
-
-}
-
-@media(max-width:768px){
-
-    .logo{
-        width:150px;
-    }
-
-    .mainHeading{
-        font-size:32px;
-    }
-
-    .subText{
-        font-size:16px;
-    }
-
-    .iconBox{
-        width:70px;
-        height:70px;
-        font-size:28px;
-    }
-
-}
-
-@media(max-width:576px){
-
-    .welcome{
-        font-size:13px;
-    }
-
-    .mainHeading{
-        font-size:28px;
-    }
-
-    .subText{
-        font-size:15px;
-    }
-
-}
-/* ================= STEPPER ================= */
-
-.stepper{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin:40px 0;
-}
-
-.step{
-    text-align:center;
-}
-
-.stepCircle{
-    width:42px;
-    height:42px;
-    border-radius:50%;
-    background:#d9d9d9;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-weight:600;
-    color:white;
-    margin:auto;
-}
-
-.activeStep .stepCircle{
-    background:#6C63FF;
-}
-
-.step p{
-    margin-top:8px;
-    font-size:14px;
-    color:#555;
-}
-
-.stepLine{
-    width:100px;
-    height:2px;
-    background:#d9d9d9;
-    margin:0 15px;
-}
-
-/* ================= HEADING LINE ================= */
-
-.headingLine{
-    width:70px;
-    height:4px;
-    background:#6C63FF;
-    border-radius:20px;
-    margin:18px auto;
+    flex-shrink: 0;
 }
 
 /* ================= CONTINUE BUTTON ================= */
 
-.continueBtn{
-    background:#6C63FF;
-    border:none;
-    border-radius:12px;
-    padding:12px 40px;
-    font-size:17px;
-    font-weight:600;
+.roleCard .btn {
+    display: block;
+
+    width: 100%;
+
+    border-radius: 12px;
+
+    padding: 10px;
+
+    font-weight: 500;
+
+    font-size: 16px;
+
+    transition: 0.3s;
 }
 
-.continueBtn:hover{
-    background:#5648e8;
+.roleCard .btn:hover {
+    transform: scale(1.03);
 }
+
+
+/* ================= OPTIONAL CONTINUE BUTTON ================= */
+
+.continueBtn {
+    background: #6C63FF;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 12px 40px;
+
+    font-size: 17px;
+
+    font-weight: 600;
+}
+
+.continueBtn:hover {
+    background: #5648E8;
+}
+
 
 /* ================= FOOTER ================= */
 
-.footer{
-    margin-top:70px;
-    text-align:center;
-    color:#666;
-    font-size:15px;
-    padding-bottom:30px;
+.footer {
+    background: linear-gradient(
+        90deg,
+        #080A23,
+        #151A4A
+    );
+
+    padding: 30px 0;
+
+    margin-top: 70px;
+
+    color: white;
+
+    border-top: 2px solid #6C63FF;
 }
 
-/* ================= DECORATION ================= */
+.footer p {
+    color: rgba(255, 255, 255, 0.75);
 
-body::before{
-    content:"";
-    position:fixed;
-    width:300px;
-    height:300px;
-    background:#6C63FF15;
-    border-radius:50%;
-    top:-120px;
-    left:-120px;
-    z-index:-1;
+    font-size: 15px;
+
+    margin: 0;
 }
 
-body::after{
-    content:"";
-    position:fixed;
-    width:250px;
-    height:250px;
-    background:#30C67C10;
-    border-radius:50%;
-    right:-80px;
-    bottom:-80px;
-    z-index:-1;
-}
-.footer{
-    margin-top:70px;
-    padding:25px 0;
-    border-top:1px solid #e6e6e6;
-    background:#fff;
+.footer span {
+    color: #6C63FF;
+
+    font-weight: 600;
 }
 
-.footer p{
-    color:#666;
-    font-size:15px;
-    margin:0;
+.footer a {
+    text-decoration: none;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    transition: 0.3s;
 }
 
-.footer span{
-    color:#6C63FF;
-    font-weight:600;
+.footer a:hover {
+    color: #6C63FF;
 }
 
-.footer a{
-    text-decoration:none;
-    color:#666;
-    transition:.3s;
+
+/* ================= BACKGROUND DECORATION ================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    background: #6C63FF15;
+
+    border-radius: 50%;
+
+    top: -120px;
+    left: -120px;
+
+    z-index: -1;
 }
 
-.footer a:hover{
-    color:#6C63FF;
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 250px;
+    height: 250px;
+
+    background: #30C67C10;
+
+    border-radius: 50%;
+
+    right: -80px;
+    bottom: -80px;
+
+    z-index: -1;
 }
-.footer{
-    background:linear-gradient(90deg,#080A23,#151A4A);
-    padding:30px 0;
-    margin-top:70px;
-    color:white;
-    border-top:2px solid #6C63FF;
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+
+    .mainHeading {
+        font-size: 38px;
+    }
+
+    .roleCard {
+        margin-bottom: 20px;
+    }
+
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        height: 90px;
+    }
+
+    .logo {
+        width: 150px;
+    }
+
+    .mainHeading {
+        font-size: 32px;
+    }
+
+    .subText {
+        font-size: 16px;
+    }
+
+    .iconBox {
+        width: 70px;
+        height: 70px;
+
+        font-size: 28px;
+    }
+
+    .stepLine {
+        width: 60px;
+        margin: 0 10px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 576px) {
+
+    .topbar {
+        height: 80px;
+    }
+
+    .welcome {
+        font-size: 13px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .mainHeading {
+        font-size: 28px;
+    }
+
+    .subText {
+        font-size: 15px;
+    }
+
+    .stepper {
+        margin: 30px 0;
+    }
+
+    .stepCircle {
+        width: 36px;
+        height: 36px;
+
+        font-size: 13px;
+    }
+
+    .step p {
+        font-size: 12px;
+    }
+
+    .stepLine {
+        width: 30px;
+
+        margin: 0 5px;
+    }
+
+    .roleCard .card-body {
+        padding: 30px 20px;
+    }
+
+    .list li {
+        font-size: 14px;
+
+        margin-bottom: 12px;
+    }
+
+    .footer {
+        padding: 25px 15px;
+    }
+
 }

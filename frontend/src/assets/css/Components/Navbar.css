@@ -120,7 +120,31 @@
         transform 0.2s ease;
 }
 
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
 
+.project-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+
+    .project-name {
+        font-size: 1rem;
+    }
+
+    .navbar-brand {
+        gap: 8px;
+    }
+}
 /* =====================================================
    NAV HOVER
 ===================================================== */

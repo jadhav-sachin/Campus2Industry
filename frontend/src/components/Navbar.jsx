@@ -6,6 +6,7 @@ import React, {
 import {
     NavLink,
     useLocation,
+    useNavigate,
 } from "react-router-dom";
 
 import {
@@ -36,6 +37,8 @@ const API_URL =
 const NavBar = () => {
 
     const { pathname } = useLocation();
+
+    const navigate = useNavigate();
 
     const role =
         pathname.split("/")[1] || "";
@@ -175,14 +178,18 @@ const NavBar = () => {
 
     const handleLogout = () => {
 
-        console.log(
-            "Logout clicked"
-        );
+        // Remove authentication data
+        localStorage.removeItem("token");
+        localStorage.removeItem("email");
+        localStorage.removeItem("role");
 
-        // Logout API will be added here
+        // Close mobile menu
+        setMobileMenu(false);
+
+        // Redirect to login page
+        navigate("/login", { replace: true });
 
     };
-
 
     return (
 
@@ -217,21 +224,19 @@ const NavBar = () => {
                 {/* ================= LOGO ================= */}
 
                 <NavLink
-                    to={`/${role}/dashboard`}
-                    className="navbar-brand"
-                    onClick={() =>
-                        setMobileMenu(false)
-                    }
-                >
+    to={`/${role}/dashboard`}
+    className="navbar-brand"
+    onClick={() => setMobileMenu(false)}
+>
+    <Image
+        src={campus2industry_logo}
+        className="brand-name"
+    />
 
-                    <Image
-                        src={
-                            campus2industry_logo
-                        }
-                        className="brand-name"
-                    />
-
-                </NavLink>
+    <span className="project-name">
+        Campus2Industry
+    </span>
+</NavLink>
 
 
                 {/* ================= DESKTOP NAVIGATION ================= */}
@@ -251,10 +256,9 @@ const NavBar = () => {
                                 className={({
                                     isActive,
                                 }) =>
-                                    `nav-item ${
-                                        isActive
-                                            ? "active"
-                                            : ""
+                                    `nav-item ${isActive
+                                        ? "active"
+                                        : ""
                                     }`
                                 }
                             >
@@ -345,10 +349,9 @@ const NavBar = () => {
                                 className={({
                                     isActive,
                                 }) =>
-                                    `mobile-nav-item ${
-                                        isActive
-                                            ? "active"
-                                            : ""
+                                    `mobile-nav-item ${isActive
+                                        ? "active"
+                                        : ""
                                     }`
                                 }
                                 onClick={() =>

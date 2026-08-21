@@ -1,171 +1,195 @@
-/* ==========================
-   Navbar
-========================== */
+/* =========================================
+   ADMIN NAVBAR
+========================================= */
 
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-
+.admin-navbar {
     width: 100%;
-    height: 65px;
+    height: 90px;
+    background: linear-gradient(90deg, #0d0b2b, #29266d);
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
 
-    padding: 0;
 
-    z-index: 1050;
+/* =========================================
+   NAVBAR CONTAINER
+========================================= */
 
+.admin-navbar-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.navbar-brand-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.project-name {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+    padding-top: 14px;
+}
+
+@media (max-width: 768px) {
+    .project-name {
+        font-size: 1rem;
+    }
+
+    .navbar-brand-section {
+        gap: 8px;
+    }
+}
+
+.brand-logo {
+    width: 65px !important;
+    height: 65px !important;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* =========================================
+   MENU
+========================================= */
+
+.navbar-menu {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    height: 100%;
+    flex: 1;
+    gap: 5px;
+}
+
+.navbar-menu-item {
+    height: 100%;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white !important;
+    text-decoration: none !important;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.navbar-menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white !important;
+}
+
+.navbar-menu-item.active {
+    background: rgba(255, 255, 255, 0.12);
+    border-bottom: 3px solid #9b6cff;
+}
+
+
+/* =========================================
+   ADMIN USER
+========================================= */
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   ADMIN PROFILE
+========================================= */
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: white !important;
+
+    cursor: pointer;
+
+    padding: 8px 10px;
+    border-radius: 8px;
+
+    transition: background 0.2s ease;
+}
+
+.admin-profile:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-profile-icon {
     color: white;
-
-    background: linear-gradient(
-        180deg,
-        #05050A 0%,
-        #111235 48%,
-        #312E80 100%
-    );
-
-    border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
 
-/* ==========================
-   Container
-========================== */
+/* =========================================
+   LOGOUT
+========================================= */
 
-.navbar-container{
-    height:100%;
+.logout-btn {
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    background: transparent !important;
 
-    padding:0 20px;
+    border-radius: 6px !important;
+
+    padding: 6px 14px !important;
+
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+.logout-btn:hover {
+    background: white !important;
+    color: #29266d !important;
 }
 
 
-/* ==========================
-   Left
-========================== */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-.navbar-left{
+@media (max-width: 900px) {
 
-    display:flex;
-    align-items:center;
-    gap:14px;
-
-    height:100%;
-}
-
-
-/* ==========================
-   Menu Button
-========================== */
-
-.menu-btn{
-
-    width:40px;
-    height:40px;
-
-    border:none;
-    outline:none;
-
-    background:transparent;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    color:white;
-
-    cursor:pointer;
-
-    border-radius:50%;
-
-    transition:.25s;
-}
-
-.menu-btn:hover{
-
-    background:rgba(255,255,255,.12);
-
-}
-
-
-/* ==========================
-   Logo
-========================== */
-
-.brand-logo{
-
-    height:36px;
-    width:auto;
-
-    display:block;
-    object-fit:contain;
-}
-
-
-/* ==========================
-   Right
-========================== */
-
-.navbar-right{
-
-    display:flex;
-    align-items:center;
-    gap:10px;
-
-    height:100%;
-
-    color:white;
-
-    cursor:pointer;
-}
-
-.user-name{
-
-    margin:0;
-
-    font-size:16px;
-    font-weight:500;
-
-    line-height:1;
-}
-
-
-/* ==========================
-   Responsive
-========================== */
-
-@media (max-width:360px){
-
-    .navbar-container{
-        padding:0 12px;
+    .admin-navbar-container {
+        padding: 0 15px;
     }
 
-    .brand-logo{
-        height:30px;
+    .navbar-brand-section {
+        width: 100px;
     }
 
-    .user-name{
-        display:none;
+    .navbar-menu-item {
+        padding: 0 10px;
+        font-size: 13px;
     }
 
-}
-
-
-@media (max-width:576px){
-
-    .menu-btn{
-
-        width:36px;
-        height:36px;
-
+    .navbar-user {
+        gap: 8px;
     }
 
-    .brand-logo{
-
-        height:28px;
-
+    .admin-profile span {
+        display: none;
     }
-
 }

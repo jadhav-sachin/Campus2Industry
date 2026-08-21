@@ -144,17 +144,17 @@ function Signup() {
                 Sign Up
               </Button>
 
-              <div className="text-center mb-3 small text-muted">
+              {/* <div className="text-center mb-3 small text-muted">
                 OR CONTINUE WITH
-              </div>
-
+              </div> */}
+{/* 
               <Button
                 variant="outline-secondary"
                 className="w-100 mb-3 d-flex align-items-center justify-content-center gap-2"
               >
                 <FcGoogle size={20} />
                 Continue with Google
-              </Button>
+              </Button> */}
 
               {/* <Button
     variant="outline-secondary"
