@@ -14,7 +14,7 @@ import StudentProfile from "../pages/student/profile/Profile";
 import StudentWorkspace from "../pages/student/projects/Workspace";
 import MentorFinder from "../pages/student/mentor/MentorFinder";
 
-import ClientDashboard from "../pages/client/dashboard/Dashboard";
+import ClientDashboard from "../pages/client/Dashboard/Dashboard";
 import ClientProjects from "../pages/client/projects/Projects";
 import ClientWorkspace from "../pages/client/projects/Workspace";
 import ClientProfile from "../pages/client/profile/Profile";
