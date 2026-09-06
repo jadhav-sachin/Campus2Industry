@@ -532,6 +532,57 @@ const AdminDashboard = () => {
 
         </div>
 
+        <Row style={{marginBottom:"2%"}}>
+          <Col lg={12} md={12}>
+
+            <Card
+              className="border-0 shadow-sm p-3 h-100"
+              style={{
+                borderRadius: "16px",
+              }}
+            >
+
+              <Card.Body>
+
+                <h6 className="fw-bold text-dark mb-4">
+
+                  Top Skills in Demand
+
+                </h6>
+
+
+                <Row>
+                  {skillsData.map((skill, index) => (
+                    <Col lg={6}>
+                      <div
+                        key={skill.name}
+                        className={
+                          index !== skillsData.length - 1
+                            ? "mb-3"
+                            : ""
+                        }
+                      >
+                        <span className="d-block text-secondary small mb-1 fw-semibold">
+                          {skill.name}
+                        </span>
+
+                        <ProgressBar
+                          now={skill.value}
+                          className="custom-progress"
+                        />
+                      </div>
+                    </Col>
+                  ))}
+                </Row>
+
+              </Card.Body>
+
+            </Card>
+
+          </Col>
+
+        </Row>
+
 
 
         {/* ========================================
@@ -545,7 +596,7 @@ const AdminDashboard = () => {
               QUICK ACCESS
           ======================================== */}
 
-          <Col lg={8} md={12}>
+          <Col lg={12} md={12}>
 
             <Card
               className="border-0 shadow-sm p-3 h-100"
@@ -555,7 +606,6 @@ const AdminDashboard = () => {
             >
 
               <Card.Body>
-
                 <h6 className="fw-bold text-dark mb-4 d-flex align-items-center gap-2">
 
                   <BsLightning
@@ -584,11 +634,11 @@ const AdminDashboard = () => {
                       const routes = {
                         "Manage Users": "/admin/users",
                         "Manage Projects": "/admin/projects",
-                        "Applications": "/admin/contact-requests",
+                        "View Queries": "/admin/contact-requests",
                       };
 
                       return (
-                        <Col key={id} md={6}>
+                        <Col key={id} md={4} lg={4} sm={4} >
 
                           <div
                             className={`quick-access-item ${bgClass} d-flex align-items-center justify-content-between`}
@@ -648,64 +698,12 @@ const AdminDashboard = () => {
                   )}
 
                 </Row>
-
               </Card.Body>
-
             </Card>
-
           </Col>
-
-
-
-          {/* ========================================
-              TOP SKILLS
-          ======================================== */}
-
-          <Col lg={4} md={12}>
-
-            <Card
-              className="border-0 shadow-sm p-3 h-100"
-              style={{
-                borderRadius: "16px",
-              }}
-            >
-
-              <Card.Body>
-
-                <h6 className="fw-bold text-dark mb-4">
-
-                  Top Skills in Demand
-
-                </h6>
-
-
-                {skillsData.map((skill, index) => (
-                  <div
-                    key={skill.name}
-                    className={
-                      index !== skillsData.length - 1
-                        ? "mb-3"
-                        : ""
-                    }
-                  >
-                    <span className="d-block text-secondary small mb-1 fw-semibold">
-                      {skill.name}
-                    </span>
-
-                    <ProgressBar
-                      now={skill.value}
-                      className="custom-progress"
-                    />
-                  </div>
-                ))}
-
-              </Card.Body>
-
-            </Card>
-
-          </Col>
-
         </Row>
+
+
 
       </Container>
 

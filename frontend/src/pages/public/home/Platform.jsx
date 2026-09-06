@@ -141,10 +141,10 @@ const steps = [
 
 
 const contactDetails = [
-    { title: 'Email Us', text: 'support@campus2industry.com', emoji: '✉️' },
-    { title: 'Call Us', text: '+91 98765 43210', emoji: '📞' },
-    { title: 'Address', text: '123 Innovation Hub, Tech Park, Bangalore, India - 560037', emoji: '📍' },
-    { title: 'Working Hours', text: 'Mon - Fri : 9:00 AM - 6:00 PM', emoji: '🕒' }
+    { title: 'Email Us', text: 'support@campus2industry.com',type:"email", emoji: '✉️' },
+    { title: 'Call Us', text: '+91 98765 43210',type:"phone", emoji: '📞' },
+    { title: 'Address', text: '123 Innovation Hub, Tech Park, Bangalore, India - 560037',type:"text", emoji: '📍' },
+    { title: 'Working Hours', text: 'Mon - Fri : 9:00 AM - 6:00 PM',type:"text", emoji: '🕒' }
 ];
 
 
@@ -159,47 +159,47 @@ export default function PlatformSection() {
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    const newData = {
-        name,
-        email,
-        mobileNo,
-        subject,
-        message,
+        const newData = {
+            name,
+            email,
+            mobileNo,
+            subject,
+            message,
+        };
+
+        setLoading(true);
+
+        try {
+            const response = await axios.post(
+                "http://localhost:8080/api/contact/addContact",
+                newData
+            );
+
+            console.log("Contact Response:", response.data);
+
+            if (response.status === 201) {
+                alert("Contact request sent successfully!");
+
+                setName("");
+                setEmail("");
+                setMobileNo("");
+                setSubject("");
+                setMessage("");
+            }
+        } catch (error) {
+            console.error("Contact Form Error:", error);
+
+            if (error.response) {
+                console.error("Server Error:", error.response.data);
+            }
+
+            alert("Failed to send contact request.");
+        } finally {
+            setLoading(false);
+        }
     };
-
-    setLoading(true);
-
-    try {
-        const response = await axios.post(
-            "http://localhost:8080/api/contact/addContact",
-            newData
-        );
-
-        console.log("Contact Response:", response.data);
-
-        if (response.status === 201) {
-            alert("Contact request sent successfully!");
-
-            setName("");
-            setEmail("");
-            setMobileNo("");
-            setSubject("");
-            setMessage("");
-        }
-    } catch (error) {
-        console.error("Contact Form Error:", error);
-
-        if (error.response) {
-            console.error("Server Error:", error.response.data);
-        }
-
-        alert("Failed to send contact request.");
-    } finally {
-        setLoading(false);
-    }
-};
 
     return (
         <>
@@ -414,8 +414,24 @@ export default function PlatformSection() {
                                                         <h3 className="h6 fw-bold mb-0 text-dark small" style={{ fontSize: '0.9rem' }}>
                                                             {detail.title}
                                                         </h3>
-                                                        <small className="text-muted d-block mt-1" style={{ wordBreak: 'break-word', fontSize: '0.82rem' }}>
-                                                            {detail.text}
+                                                        <small
+                                                            className="text-muted d-block mt-1 container-links"
+                                                            style={{
+                                                                wordBreak: "break-word",
+                                                                fontSize: "0.82rem"
+                                                            }}
+                                                        >
+                                                            {detail.type === "email" ? (
+                                                                <a href={`mailto:${detail.text}`}>
+                                                                    {detail.text}
+                                                                </a>
+                                                            ) : detail.type === "phone" ? (
+                                                                <a href={`tel:${detail.text}`}>
+                                                                    {detail.text}
+                                                                </a>
+                                                            ) : (
+                                                                detail.text
+                                                            )}
                                                         </small>
                                                     </div>
                                                 </div>

@@ -1,8 +1,7 @@
 const app = require('./app.js')
 const dotenv = require('dotenv')
-
-const connectDB = require('./config/db.js')
 dotenv.config();
+const connectDB = require('./config/db.js')
 
 const PORT = process.env.PORT || 8080;
 
